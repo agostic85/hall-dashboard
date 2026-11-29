@@ -792,6 +792,15 @@ body.night #wxfx{opacity:.5}
 .int-track { position:absolute; inset:0 0 auto; }
 .int-feed .int-row { height:var(--rowH,3rem); box-sizing:border-box; overflow:hidden; align-items:center; padding:.35rem 0; border-top:1px solid var(--line); }
 .int-feed .int-row:first-child { padding-top:.35rem; }
+/* === Kompakta flöden: 5 rader à 3,9rem, kortet krymper till innehållet === */
+[data-dashboard="portrait"] { --rowH:3.4rem; }
+[data-dashboard="portrait"] main > .col > #news, [data-dashboard="portrait"] main > .col > #ints { align-self:start; }
+[data-dashboard="portrait"] #news .nw-feed, .int-feed { flex:none; height:calc(var(--rowH) * 5); }
+[data-dashboard="portrait"] #news .nw-row { padding-block:.25rem; }
+[data-dashboard="portrait"] #news .nw-h b { -webkit-line-clamp:1; }
+[data-dashboard="portrait"] #news .nw-s { -webkit-line-clamp:1; }
+.int-feed .int-row { padding:.25rem 0; }
+.int-t { font-size:1.02rem; line-height:1.25; -webkit-line-clamp:1; }
 </style>
 </head>
 <body>
@@ -1956,7 +1965,6 @@ function renderNews(){
     tr.replaceChildren(group);
     var fitNewsLoop = function(){
       if(!f.isConnected){ newsResize.disconnect(); return; }
-      if(f.clientHeight) f.style.setProperty('--rowH', (f.clientHeight/5)+'px');   /* alltid 5 nyheter synliga */
       nLoop = group.offsetHeight;
       if(!nLoop || !f.clientHeight) return;
       var copies = Math.max(1, Math.ceil(f.clientHeight / nLoop));
@@ -2224,7 +2232,6 @@ function renderInts(){
   iOff = 0; iLoop = 0;
   var fit = function(){
     if(!f.isConnected){ ro.disconnect(); return; }
-    if(f.clientHeight) f.style.setProperty('--rowH', (f.clientHeight/5)+'px');   /* alltid 5 synliga */
     if(!scroll){ iLoop = 0; return; }
     iLoop = grp.offsetHeight; if(!iLoop || !f.clientHeight) return;
     var copies = Math.max(1, Math.ceil(f.clientHeight / iLoop));
