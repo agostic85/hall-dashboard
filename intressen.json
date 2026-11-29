@@ -1,6 +1,34 @@
 {
  "items": [
   {
+   "t": "Melting RTX 5090 cable sets off user’s air quality monitor alarm due to ‘hazardous airborne particles’",
+   "l": "https://www.tomshardware.com/pc-components/gpus/melting-rtx-5090-cable-sets-off-users-air-quality-monitor-alarm-due-to-hazardous-airborne-particles-alarm-came-too-late-to-save-the-gpu-but-potentially-prevented-a-house-fire",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1795961937000
+  },
+  {
+   "t": "3D Printed Pocket Watch For People With Big Pockets",
+   "l": "https://hackaday.com/2026/11/29/3d-printed-pocket-watch-for-people-with-big-pockets/",
+   "s": "Hackaday",
+   "c": "3D",
+   "ts": 1795953651000
+  },
+  {
+   "t": "3D-printed molar clip turns silent mouth movements into AI prompts",
+   "l": "https://www.tomshardware.com/peripherals/wearable-tech/this-tooth-mounted-device-recognizes-silent-speech-and-could-be-a-discreet-way-to-use-voice-commands-or-talk-to-ai-early-invisispeech-tests-finds-the-device-correctly-recognizes-speech-over-90-percent-of-the-time",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1795950000000
+  },
+  {
+   "t": "This $1799 MSI RTX 5080 is the cheapest we've seen all week [Updated]",
+   "l": "https://www.tomshardware.com/pc-components/this-usd1799-msi-rtx-5080-is-the-cheapest-weve-seen-all-week-get-epic-4k-gaming-performance-for-the-lowest-price-around",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1795945049000
+  },
+  {
    "t": "Volvo celebrates a half century of electric cars as Elbil turns 50",
    "l": "https://electrek.co/2026/11/28/volvo-celebrates-a-half-century-of-electric-cars-as-elbil-turns-50/",
    "s": "Electrek",
@@ -55,15 +83,8 @@
    "s": "Electrek",
    "c": "Elbil",
    "ts": 1795631488000
-  },
-  {
-   "t": "Bambu Lab P3C brings home its H3C technology at half the price",
-   "l": "https://blog.bambulab.com/bambu-lab-p3c-brings-home-its-h3c-technology-at-half-the-price/",
-   "s": "Bambu Lab",
-   "c": "3D",
-   "ts": 1795528869000
   }
  ],
  "errors": [],
- "updated": 1795942025062
+ "updated": 1795974669569
 }
