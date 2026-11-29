@@ -801,6 +801,36 @@ body.night #wxfx{opacity:.5}
 [data-dashboard="portrait"] #news .nw-s { -webkit-line-clamp:1; }
 .int-feed .int-row { padding:.25rem 0; }
 .int-t { font-size:1.02rem; line-height:1.25; -webkit-line-clamp:1; }
+/* === Prognos 24 h (ersätter Inomhusklimat), elpris + MakerWorld-trend nederst === */
+[data-dashboard="portrait"] #climate { display:none !important; }
+[data-dashboard="portrait"] main { grid-template-rows:none; grid-auto-rows:auto; align-content:start; }
+#fc24 { display:flex; flex-direction:column; }
+#fc24 .head { margin-bottom:.3rem; }
+.fc24-sum { font-size:.95rem; color:var(--muted); } .fc24-sum b { color:var(--text); font-weight:600; }
+#fc24c { height:11.5rem; position:relative; }
+#fc24c svg, #mwtc svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; stroke:none; fill:initial; }
+.fc-line { fill:none; stroke:var(--warm); stroke-width:2.4; stroke-linejoin:round; }
+.fc-dot { fill:var(--warm); }
+.fc-pr { fill:var(--blue); fill-opacity:.55; }
+.fc-ic use { color:var(--text); stroke:currentColor; fill:none; stroke-width:1.6; }
+.fc-tv { font-size:15px; font-weight:600; fill:var(--text); font-family:inherit; }
+.fc-h { font-size:13px; fill:var(--muted); font-family:inherit; }
+.fc-mid { stroke:var(--line); stroke-dasharray:3 3; }
+[data-dashboard="portrait"] main > .col > #fc24 { grid-column:1 / -1; }
+[data-dashboard="portrait"] main > .col > #price, [data-dashboard="portrait"] main > .col > #mwtrend { grid-column:auto; order:2; align-self:stretch; display:flex; flex-direction:column; }
+[data-dashboard="portrait"] #price .head { flex-wrap:wrap; row-gap:.2rem; }
+[data-dashboard="portrait"] #price .head .sub { font-size:.75rem; }
+[data-dashboard="portrait"] #price .price-top { flex-wrap:wrap; gap:.6rem 1rem; }
+[data-dashboard="portrait"] #pchart { min-height:9rem; }
+#mwtc { flex:1; min-height:9rem; position:relative; }
+
+.b-dl { fill:var(--good); } .b-pr { fill:var(--warm); } .b-co { fill:var(--blue); }
+.mwt-v { font-size:12px; font-weight:600; fill:var(--text); font-family:inherit; }
+.mwt-d { font-size:12px; fill:var(--muted); font-family:inherit; }
+.mwt-leg { font-size:.8rem; color:var(--muted); display:flex; align-items:center; gap:.35rem; }
+.mwt-leg i { width:.7rem; height:.7rem; border-radius:.2rem; display:inline-block; margin-left:.4rem; }
+.l-dl { background:var(--good); } .l-pr { background:var(--warm); } .l-co { background:var(--blue); }
+.mwt-foot { font-size:.9rem; color:var(--muted); margin-top:.4rem; } .mwt-foot b { color:var(--text); }
 </style>
 </head>
 <body>
@@ -811,6 +841,11 @@ body.night #wxfx{opacity:.5}
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
     <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+    <symbol id="i-partly" viewBox="0 0 24 24"><path d="M8 3.5v1.2M3.5 8h1.2M4.8 4.8l.9.9M11.3 4.8l-.9.9"/><path d="M5.3 10.5A3.2 3.2 0 0 1 11 7.6"/><path d="M9 20a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.3 1.2A3.5 3.5 0 0 1 18.5 20z"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-8A6 6 0 0 1 18 7a3.5 3.5 0 0 1 0 7"/><path d="M8 17.5h.01M12 17.5h.01M16 17.5h.01M10 20.5h.01M14 20.5h.01"/></symbol>
+    <symbol id="i-sleet" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-8A6 6 0 0 1 18 7a3.5 3.5 0 0 1 0 7"/><path d="M8 17l-1 2M16 17l-1 2M12 18h.01M10 21h.01M14 21h.01"/></symbol>
+    <symbol id="i-fog" viewBox="0 0 24 24"><path d="M7 12a4 4 0 0 1-.5-8A6 6 0 0 1 18 5a3.5 3.5 0 0 1 .5 7M4 16h16M6 20h12"/></symbol>
+    <symbol id="i-thunder" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.5-8A6 6 0 0 1 18 8a3.5 3.5 0 0 1 0 7"/><path d="M13 12l-3 5h4l-2 4"/></symbol>
     <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
     <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16h14M4 16v-3l2-5h12l2 5v3M6 16v2M18 16v2"/><circle cx="7.5" cy="13" r=".6"/><circle cx="16.5" cy="13" r=".6"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
@@ -865,6 +900,7 @@ body.night #wxfx{opacity:.5}
     <section class="col col-left">
       <div class="card car" id="car"></div>
       <div class="card weather" id="wxcard"><canvas id="wxfx"></canvas><div id="weather"></div></div>
+      <div class="card" id="fc24"></div>
       <div class="card" id="hw"></div>
       <div class="card" id="mw"></div>
       <div class="card" id="climate"></div>
@@ -892,6 +928,8 @@ body.night #wxfx{opacity:.5}
       </div>
       <div class="card news" id="news"></div>
       <div class="card" id="ints"></div>
+      <div class="card" id="price"></div>
+      <div class="card" id="mwtrend"></div>
     </section>
 
     <section class="col col-right">
@@ -988,7 +1026,10 @@ CONFIG = {
   calNewVar: 'df3f83f2-d593-42cd-a898-68f80a8e4e8e', // Homey-variabel kalender_ny
   u1Var:     '4326587a-6627-44d9-bd7c-c6aeffddfbfd', // Homey-variabel u1_status (flödet "Hall-dashboard: hämta U1-status (Moonraker)")
   nightFrom: 0, nightTo: 0,   // ingen nattdimning på datorn
-  fcLat: 63.156, fcLon: 14.700, // position för SMHI (Torvalla) – soltider och väderanimation
+  fcLat: 63.156, fcLon: 14.700, // position för SMHI (Torvalla) – soltider, väderanimation och 24 h-prognos
+  priceArea: 'SE2', priceVat: false,
+  tariff: {cap:80, handel:13.63, nat:32.4, vat:1.25},   // samma totalpris som hall-dashboarden (Jämtkraft takpris)
+  priceLevels: {low: null, high: null},
   dev: {
     outdoor:  '163a3cb4-367c-42c6-ba86-c6bd0af6430d', // Torvalla (väder)
     living:   '748fd5ad-ad70-4934-9ccc-670a799b7d68', // Närvarosensor FP300 vardagsrum
@@ -1268,7 +1309,12 @@ function loadWx(){
     var nowT = Date.now(), bd = 1e15, cur = null;
     (j.timeSeries||[]).forEach(function(x){ var dd = Math.abs(new Date(x.time) - nowT), s = x.data && x.data.symbol_code; if(s && s!==9999 && dd<bd){ bd = dd; cur = s; } });
     window.wxSym = cur; if(window.wxSet) wxSet(cur);
-  }).catch(function(){});
+    var h0 = new Date(); h0.setMinutes(0,0,0);
+    FC24 = (j.timeSeries||[]).filter(function(x){ var t = new Date(x.time).getTime(); return t >= h0.getTime() && t < h0.getTime()+25*3600000; })
+      .map(function(x){ var d = x.data||{}, ok = function(v){ return v!=null && v!==9999 ? v : null; };
+        return {t:new Date(x.time).getTime(), temp:ok(d.air_temperature), pr:ok(d.precipitation_amount_mean)||0, pop:ok(d.probability_of_precipitation)||0, sym:ok(d.symbol_code), wind:ok(d.wind_speed)}; });
+    FCerr = ''; renderFc24();
+  }).catch(function(e){ FCerr = e.message; renderFc24(); });
 }
 if(portraitDashboard){ setTimeout(loadWx, 1500); setInterval(loadWx, 30*60*1000); setInterval(function(){ if(D.outdoor) renderWeather(); }, 10*60*1000); }
 
@@ -2208,6 +2254,72 @@ function renderHW(){
   $('hw').innerHTML = h;
 }
 
+function wxIcon(c){ c=+c; return c<=2?'sun':c<=4?'partly':c<=6?'cloud':c===7?'fog':(c===11||c===21)?'thunder':(c>=12&&c<=14)||(c>=22&&c<=24)?'sleet':(c>=15&&c<=17)||c>=25?'snow':'rain'; }
+var WXTXT = {1:'Klart',2:'Mest klart',3:'Växlande moln',4:'Halvklart',5:'Molnigt',6:'Mulet',7:'Dimma',8:'Lätta regnskurar',9:'Regnskurar',10:'Kraftiga regnskurar',11:'Åska',12:'Lätta byar av snöblandat regn',13:'Snöblandade byar',14:'Kraftiga snöblandade byar',15:'Lätta snöbyar',16:'Snöbyar',17:'Kraftiga snöbyar',18:'Lätt regn',19:'Regn',20:'Kraftigt regn',21:'Åska',22:'Lätt snöblandat regn',23:'Snöblandat regn',24:'Kraftigt snöblandat regn',25:'Lätt snöfall',26:'Snöfall',27:'Kraftigt snöfall'};
+var FC24 = null, FCerr = '';
+function renderFc24(){
+  var el = $('fc24'); if(!el) return;
+  var head = '<div class="head"><h2>'+icon('partly')+'PROGNOS 24 H</h2>';
+  if(!FC24 || !FC24.length){ el.innerHTML = head+'</div><div class="sub">'+(FCerr ? 'Kunde inte hämta prognosen ('+esc(FCerr)+')' : 'Hämtar prognos…')+'</div>'; return; }
+  var T = FC24.filter(function(x){ return x.temp!=null; }).map(function(x){ return x.temp; });
+  var tmax = Math.max.apply(null,T), tmin = Math.min.apply(null,T), psum = FC24.slice(0,24).reduce(function(a,x){ return a+x.pr; },0);
+  head += '<span class="fc24-sum">Max <b>'+num(tmax,0)+'°</b> · Min <b>'+num(tmin,0)+'°</b> · Nederbörd <b>'+num(psum,1)+' mm</b></span></div>';
+  el.innerHTML = head + '<div id="fc24c"></div>';
+  drawFc24();
+}
+function drawFc24(){
+  var box = $('fc24c'); if(!box || !FC24) return;
+  var W = box.clientWidth, H = box.clientHeight; if(!W || !H) return;
+  var n = FC24.length, padL = 10, padR = 10, step = (W-padL-padR)/n, top = 52, bot = 20, ch = H-top-bot;
+  var T = FC24.map(function(x){ return x.temp; }), tv = T.filter(function(x){ return x!=null; });
+  var lo = Math.min.apply(null,tv), hi = Math.max.apply(null,tv); if(hi-lo < 4){ var m = (hi+lo)/2; lo = m-2; hi = m+2; }
+  var y = function(t){ return top + 8 + (hi-t)/(hi-lo)*(ch*.55); };
+  var pmax = Math.max(2, Math.max.apply(null, FC24.map(function(x){ return x.pr; })));
+  var s = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">', pts = [];
+  FC24.forEach(function(x,i){
+    var cx = padL + step*(i+.5), hr = new Date(x.t).getHours();
+    if(x.pr > 0){ var bh = Math.max(2, x.pr/pmax*ch*.35); s += '<rect x="'+(cx-step*.32).toFixed(1)+'" y="'+(top+ch-bh).toFixed(1)+'" width="'+(step*.64).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="2" class="fc-pr"/>'; }
+    if(x.temp!=null) pts.push([cx, y(x.temp)]);
+    if(i%3===0){
+      s += '<g transform="translate('+(cx-12).toFixed(1)+',2)" class="fc-ic"><use href="#i-'+wxIcon(x.sym)+'" width="24" height="24"/></g>';
+      if(x.temp!=null) s += '<text x="'+cx.toFixed(1)+'" y="'+(y(x.temp)-9).toFixed(1)+'" text-anchor="middle" class="fc-tv">'+num(Math.round(x.temp),0)+'°</text>';
+      s += '<text x="'+cx.toFixed(1)+'" y="'+(H-4)+'" text-anchor="middle" class="fc-h">'+(i===0?'nu':('0'+hr).slice(-2))+'</text>';
+    }
+    if(hr===0 && i>0) s += '<line x1="'+(cx-step/2).toFixed(1)+'" y1="'+(top-6)+'" x2="'+(cx-step/2).toFixed(1)+'" y2="'+(top+ch)+'" class="fc-mid"/>';
+  });
+  if(pts.length > 1){
+    s += '<path d="M'+pts.map(function(p){ return p[0].toFixed(1)+' '+p[1].toFixed(1); }).join(' L')+'" class="fc-line"/>';
+    pts.forEach(function(p,i){ if(i%3===0) s += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.2" class="fc-dot"/>'; });
+  }
+  box.innerHTML = s + '</svg>';
+}
+window.addEventListener('resize', function(){ drawFc24(); drawMwTrend(); });
+
+/* MakerWorld-trend: nya nedladdningar, utskrifter och sparade per dygn (historik från makerworld.ps1) */
+function drawMwTrend(){
+  var el = $('mwtrend'); if(!el) return;
+  var head = '<div class="head"><h2>'+icon('cube')+'MAKERWORLD · PER DYGN</h2><span class="mwt-leg"><i class="l-dl"></i>Nedl. <i class="l-pr"></i>Utskr. <i class="l-co"></i>Sparade</span></div>';
+  var D = MW && MW.days;
+  if(!D || !D.length){ el.innerHTML = head + '<div class="sub">'+(MWerr ? 'Ingen kontakt med MakerWorld-tjänsten.' : 'Historiken byggs upp…')+'</div>'; return; }
+  var rows = D.slice(-14);
+  el.innerHTML = head + '<div id="mwtc"></div><div class="mwt-foot">Senaste 7 dygnen: <b>+'+num(rows.slice(-7).reduce(function(a,x){ return a+x.dl; },0),0)+'</b> nedladdningar · <b>+'+num(rows.slice(-7).reduce(function(a,x){ return a+x.print; },0),0)+'</b> utskrifter · <b>+'+num(rows.slice(-7).reduce(function(a,x){ return a+x.coll; },0),0)+'</b> sparade</div>';
+  var box = $('mwtc'), W = box.clientWidth, H = box.clientHeight; if(!W || !H) return;
+  var n = Math.max(7, rows.length), top = 14, bot = 18, ch = H-top-bot, gw = W/n;
+  var mx = 1; rows.forEach(function(r){ mx = Math.max(mx, r.dl, r.print, r.coll); });
+  var s = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+  rows.forEach(function(r,i){
+    var x0 = (n-rows.length+i)*gw, bw = gw*.24;
+    [['dl','b-dl'],['print','b-pr'],['coll','b-co']].forEach(function(k,j){
+      var v = Math.max(0, r[k[0]]), bh = Math.max(v?2:0, v/mx*ch), xx = x0 + gw*.14 + j*bw;
+      s += '<rect x="'+xx.toFixed(1)+'" y="'+(top+ch-bh).toFixed(1)+'" width="'+(bw-1.5).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="2" class="'+k[1]+'"/>';
+      if(v && j!==1) s += '<text x="'+(xx+bw/2).toFixed(1)+'" y="'+(top+ch-bh-3).toFixed(1)+'" text-anchor="middle" class="mwt-v">'+v+'</text>';
+    });
+    var d = new Date(r.d+'T12:00:00');
+    s += '<text x="'+(x0+gw/2).toFixed(1)+'" y="'+(H-3)+'" text-anchor="middle" class="mwt-d">'+(r.d===ymd(new Date())?'idag':d.getDate()+'/'+(d.getMonth()+1))+'</text>';
+  });
+  box.innerHTML = s + '</svg>';
+}
+
 /* ===================== Mina intressen (intressen.json, uppdateras av GitHub Action varje timme) ===================== */
 var INT_URL = 'https://raw.githubusercontent.com/agostic85/hall-dashboard/main/intressen.json', INTS = null, INTerr = '';
 var INT_CLS = {'3D':'i3d', 'Elbil':'iev', 'Hem':'ihem', 'Dator':'ipc', 'Ljud':'iljud', 'iPhone':'iph'};
@@ -2256,8 +2368,8 @@ var MW_URL = 'http://localhost:8092/makerworld', MW = null, MWerr = '';
 var MW_NAMES = {3662825:'PlateClaw', 3399887:'Fönsterventil', 3487032:'Kyl- & frysdörrhandtag', 2982939:'Höjningsgenerator', 3221968:'Knivshult Gridfinity', 3120205:'VINDSTYRKA Skadis', 2637029:'Gridfinity Mileseey D5'};
 function mwPoll(){
   fetch(MW_URL, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-    .then(function(j){ MW = j; MWerr = ''; renderMW(); })
-    .catch(function(){ MWerr = 'offline'; renderMW(); });
+    .then(function(j){ MW = j; MWerr = ''; renderMW(); drawMwTrend(); })
+    .catch(function(){ MWerr = 'offline'; renderMW(); drawMwTrend(); });
 }
 function mwD(n){
   if(n==null) return '<span class="mw-eq">–</span>';
@@ -2305,6 +2417,7 @@ if(portraitDashboard){
   hwPoll(); setInterval(hwPoll, 2000);
   mwPoll(); setInterval(mwPoll, 60*1000);
   loadInts(); setInterval(loadInts, 10*60*1000);
+  loadPrices(); setInterval(loadPrices, 15*60*1000); setInterval(renderPrice, 5*60*1000);
 } else {
   audPoll(); setInterval(audPoll, 5000);
   spPoll(); setInterval(spPoll, 5000); spDevices(); setInterval(spDevices, 30000);
