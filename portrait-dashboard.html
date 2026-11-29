@@ -831,6 +831,9 @@ body.night #wxfx{opacity:.5}
 .mwt-leg i { width:.7rem; height:.7rem; border-radius:.2rem; display:inline-block; margin-left:.4rem; }
 .l-dl { background:var(--good); } .l-pr { background:var(--warm); } .l-co { background:var(--blue); }
 .mwt-foot { font-size:.9rem; color:var(--muted); margin-top:.4rem; } .mwt-foot b { color:var(--text); }
+/* Elpris + MakerWorld per dygn ovanför nyheter + intressen */
+[data-dashboard="portrait"] main > .col > #price, [data-dashboard="portrait"] main > .col > #mwtrend { order:1; }
+[data-dashboard="portrait"] main > .col > #news, [data-dashboard="portrait"] main > .col > #ints { order:2; }
 </style>
 </head>
 <body>
