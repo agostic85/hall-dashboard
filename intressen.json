@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Top-spec Corsair RTX 5090 gaming desktop drops by $2,400 and includes free MSI monitor",
+   "l": "https://www.tomshardware.com/desktops/gaming-pcs/top-spec-corsair-rtx-5090-gaming-desktop-drops-by-usd2-400-and-includes-free-msi-monitor-get-the-ultimate-gaming-pc-with-ryzen-9-9950x3d-64gb-ddr5-and-4tb-of-storage-for-less",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1795987502000
+  },
+  {
    "t": "Melting RTX 5090 cable sets off user’s air quality monitor alarm due to ‘hazardous airborne particles’",
    "l": "https://www.tomshardware.com/pc-components/gpus/melting-rtx-5090-cable-sets-off-users-air-quality-monitor-alarm-due-to-hazardous-airborne-particles-alarm-came-too-late-to-save-the-gpu-but-potentially-prevented-a-house-fire",
    "s": "Tom's Hardware",
@@ -86,5 +93,5 @@
   }
  ],
  "errors": [],
- "updated": 1795974669569
+ "updated": 1795997631907
 }
