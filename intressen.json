@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "t": "Rusning efter elbilar i Sverige",
+   "l": "https://www.m3.se/article/3302490/rusning-efter-elbilar-i-sverige.html",
+   "s": "M3",
+   "c": "Elbil",
+   "ts": 1796112986000
+  },
+  {
+   "t": "Alternativ Nvidia-drivrutin utlovar högre prestanda på Linux",
+   "l": "https://www.sweclockers.com/artikel/43489-alternativ-nvidia-drivrutin-utlovar-hogre-prestanda-pa-linux",
+   "s": "SweClockers",
+   "c": "Dator",
+   "ts": 1796101200000
+  },
+  {
    "t": "The Kia EV3 or Chevy Equinox EV — which offers more range for less?",
    "l": "https://electrek.co/2026/11/30/kia-ev3-or-chevy-equinox-ev-which-offers-more-range-for-less/",
    "s": "Electrek",
@@ -15,7 +29,7 @@
    "ts": 1796072010000
   },
   {
-   "t": "Grab this CyberPowerPC 9800X3D gaming rig at a nearly pre-AI shortage price",
+   "t": "Grab this CyberPowerPC 9800X3D gaming rig at a nearly pre-AI shortage price [Updated]",
    "l": "https://www.tomshardware.com/desktops/gaming-pcs/grab-this-cyberpowerpc-9800x3d-gaming-rig-at-a-nearly-pre-ai-shortage-price-radeon-rx-9070-gre-powered-gaming-pc-is-just-usd1599",
    "s": "Tom's Hardware",
    "c": "Dator",
@@ -34,13 +48,6 @@
    "s": "Tom's Hardware",
    "c": "Dator",
    "ts": 1795987502000
-  },
-  {
-   "t": "Melting RTX 5090 cable sets off user’s air quality monitor alarm due to ‘hazardous airborne particles’",
-   "l": "https://www.tomshardware.com/pc-components/gpus/melting-rtx-5090-cable-sets-off-users-air-quality-monitor-alarm-due-to-hazardous-airborne-particles-alarm-came-too-late-to-save-the-gpu-but-potentially-prevented-a-house-fire",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1795961937000
   },
   {
    "t": "Volvo celebrates a half century of electric cars as Elbil turns 50",
@@ -76,15 +83,8 @@
    "s": "Bambu Lab",
    "c": "3D",
    "ts": 1795701646000
-  },
-  {
-   "t": "Suzuki utmanar med ny liten elbil",
-   "l": "https://www.m3.se/article/3297956/suzuki-ignis.html",
-   "s": "M3",
-   "c": "Elbil",
-   "ts": 1795675517000
   }
  ],
  "errors": [],
- "updated": 1796078054165
+ "updated": 1796125841562
 }
