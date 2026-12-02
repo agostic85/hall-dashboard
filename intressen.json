@@ -1,6 +1,41 @@
 {
  "items": [
   {
+   "t": "Ford lägger ner elbilarna Capri och Explorer",
+   "l": "https://feber.se/bil/ford-lagger-ner-elbilarna-capri-och-explorer/500309/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Elbil",
+   "ts": 1796200200000
+  },
+  {
+   "t": "A 3D Printed Microscope Stage For Accurate Motion",
+   "l": "https://hackaday.com/2026/12/01/a-3d-printed-microscope-stage-for-accurate-motion/",
+   "s": "Hackaday",
+   "c": "3D",
+   "ts": 1796158857000
+  },
+  {
+   "t": "Kia notches its seventh straight month of US sales growth, thanks to electrified models",
+   "l": "https://electrek.co/2026/12/01/kia-notches-seventh-straight-month-us-sales-growth-electrified-models/",
+   "s": "Electrek",
+   "c": "Elbil",
+   "ts": 1796143435000
+  },
+  {
+   "t": "Grab an RTX 5070 gaming PC with 32GB DDR5 for $1,899.99 right now, saving $400",
+   "l": "https://www.tomshardware.com/desktops/gaming-pcs/grab-an-rtx-5070-gaming-pc-with-32gb-ddr5-for-usd1-899-99-right-now-saving-usd400-abs-pre-built-from-newegg-ships-with-a-20-core-intel-cpu-and-a-1tb-ssd",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1796134870000
+  },
+  {
+   "t": "Enthusiast creates 3D-printed FPV drone for sabotaging Flock cameras",
+   "l": "https://www.tomshardware.com/tech-industry/drones/enthusiast-creates-3d-printed-fpv-drone-for-sabotaging-flock-cameras-completely-normal-spray-painting-drone-hilariously-disguised-as-cosmetic-repair-vehicle-for-ai-powered-mass-surveillance-camera",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1796131336000
+  },
+  {
    "t": "Rusning efter elbilar i Sverige",
    "l": "https://www.m3.se/article/3302490/rusning-efter-elbilar-i-sverige.html",
    "s": "M3",
@@ -13,6 +48,13 @@
    "s": "SweClockers",
    "c": "Dator",
    "ts": 1796101200000
+  },
+  {
+   "t": "Companion app: Ending support for Android 6.0",
+   "l": "https://www.home-assistant.io/blog/2026/12/01/companion-app-ending-support-for-android-6/",
+   "s": "Home Assistant",
+   "c": "Hem",
+   "ts": 1796083200000
   },
   {
    "t": "The Kia EV3 or Chevy Equinox EV — which offers more range for less?",
@@ -43,13 +85,6 @@
    "ts": 1796034600000
   },
   {
-   "t": "Top-spec Corsair RTX 5090 gaming desktop drops by $2,400 and includes free MSI monitor",
-   "l": "https://www.tomshardware.com/desktops/gaming-pcs/top-spec-corsair-rtx-5090-gaming-desktop-drops-by-usd2-400-and-includes-free-msi-monitor-get-the-ultimate-gaming-pc-with-ryzen-9-9950x3d-64gb-ddr5-and-4tb-of-storage-for-less",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1795987502000
-  },
-  {
    "t": "Volvo celebrates a half century of electric cars as Elbil turns 50",
    "l": "https://electrek.co/2026/11/28/volvo-celebrates-a-half-century-of-electric-cars-as-elbil-turns-50/",
    "s": "Electrek",
@@ -69,22 +104,8 @@
    "s": "Electrek",
    "c": "Elbil",
    "ts": 1795792293000
-  },
-  {
-   "t": "Nvidia-uppdatering fixar SSD-bugg men ger svart skärm",
-   "l": "https://www.sweclockers.com/artikel/43479-nvidia-uppdatering-fixar-ssd-bugg-men-ger-svart-skarm",
-   "s": "SweClockers",
-   "c": "Dator",
-   "ts": 1795770000000
-  },
-  {
-   "t": "Easy in Hand, Pro in Every Scan: Bambu Lab introduces the S1 3D scanner",
-   "l": "https://blog.bambulab.com/easy-in-hand-pro-in-every-scan-bambu-lab-introduces-the-s1-3d-scanner/",
-   "s": "Bambu Lab",
-   "c": "3D",
-   "ts": 1795701646000
   }
  ],
  "errors": [],
- "updated": 1796125841562
+ "updated": 1796208758426
 }
