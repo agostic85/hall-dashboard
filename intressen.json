@@ -1,18 +1,39 @@
 {
  "items": [
   {
-   "t": "Ford lägger ner elbilarna Capri och Explorer",
-   "l": "https://feber.se/bil/ford-lagger-ner-elbilarna-capri-och-explorer/500309/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
+   "t": "Volvos försäljning rasar – men elbilarna går mot strömmen",
+   "l": "https://www.m3.se/article/3304499/volvos-forsaljning-rasar.html",
+   "s": "M3",
    "c": "Elbil",
-   "ts": 1796200200000
+   "ts": 1796287956000
   },
   {
-   "t": "A 3D Printed Microscope Stage For Accurate Motion",
-   "l": "https://hackaday.com/2026/12/01/a-3d-printed-microscope-stage-for-accurate-motion/",
-   "s": "Hackaday",
+   "t": "Hondas nya elbil ska säljas i Europa",
+   "l": "https://feber.se/bil/hondas-nya-elbil-ska-saljas-i-europa/500362/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Elbil",
+   "ts": 1796284800000
+  },
+  {
+   "t": "More time for the paintbrush: how Windy Ridge Makers scaled their print farm with Bambu Lab",
+   "l": "https://blog.bambulab.com/more-time-for-the-paintbrush-how-windy-ridge-makers-scaled-their-print-farm-with-bambu-lab/",
+   "s": "Bambu Lab",
    "c": "3D",
-   "ts": 1796158857000
+   "ts": 1796281222000
+  },
+  {
+   "t": "Nu har Kia byggt bilar i Europa i 20 år",
+   "l": "https://feber.se/bil/nu-har-kia-byggt-bilar-i-europa-i-20-ar/500339/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Elbil",
+   "ts": 1796239800000
+  },
+  {
+   "t": "2026.12: Under cover 🪟",
+   "l": "https://www.home-assistant.io/blog/2026/12/02/release-202612/",
+   "s": "Home Assistant",
+   "c": "Hem",
+   "ts": 1796169600000
   },
   {
    "t": "Kia notches its seventh straight month of US sales growth, thanks to electrified models",
@@ -69,43 +90,8 @@
    "s": "Electrek",
    "c": "Elbil",
    "ts": 1796072010000
-  },
-  {
-   "t": "Grab this CyberPowerPC 9800X3D gaming rig at a nearly pre-AI shortage price [Updated]",
-   "l": "https://www.tomshardware.com/desktops/gaming-pcs/grab-this-cyberpowerpc-9800x3d-gaming-rig-at-a-nearly-pre-ai-shortage-price-radeon-rx-9070-gre-powered-gaming-pc-is-just-usd1599",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1796039511000
-  },
-  {
-   "t": "Maker designs a working 3D-printed pocket watch",
-   "l": "https://www.tomshardware.com/3d-printing/maker-designs-a-working-3d-printed-pocket-watch-packs-a-tunable-escapement-glow-in-the-dark-dial-and-clear-exhibition-windows",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1796034600000
-  },
-  {
-   "t": "Volvo celebrates a half century of electric cars as Elbil turns 50",
-   "l": "https://electrek.co/2026/11/28/volvo-celebrates-a-half-century-of-electric-cars-as-elbil-turns-50/",
-   "s": "Electrek",
-   "c": "Elbil",
-   "ts": 1795870698000
-  },
-  {
-   "t": "Stort test: Bästa trådlösa hörlurar (in-ear)",
-   "l": "https://www.m3.se/article/1829700/basta-true-wireless-horlurar.html",
-   "s": "M3",
-   "c": "Ljud",
-   "ts": 1795849260000
-  },
-  {
-   "t": "Hyundai’s new Mercury EV Concept will launch as the IONIQ M in 2027 [Images]",
-   "l": "https://electrek.co/2026/11/27/hyundai-reveals-new-mercury-ev-concept-launch-as-ioniq-m-images/",
-   "s": "Electrek",
-   "c": "Elbil",
-   "ts": 1795792293000
   }
  ],
  "errors": [],
- "updated": 1796208758426
+ "updated": 1796304284518
 }
