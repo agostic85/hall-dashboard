@@ -1,18 +1,32 @@
 {
  "items": [
   {
+   "t": "Elbilsbatteri överlever handgranat",
+   "l": "https://feber.se/bil/elbilsbatteri-overlever-handgranat/500403/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Elbil",
+   "ts": 1796373000000
+  },
+  {
+   "t": "From one chair to nine: how 3D printing gave Stormi the freedom to move, turning her mother into a MakeGood ambassador and maker",
+   "l": "https://blog.bambulab.com/from-one-chair-to-nine-stormi-makegood/",
+   "s": "Bambu Lab",
+   "c": "3D",
+   "ts": 1796368419000
+  },
+  {
+   "t": "Test: Sennheiser Momentum 5 Wireless – ljud som förför",
+   "l": "https://www.m3.se/article/3303838/sennheiser-momentum-5-wireless-test.html",
+   "s": "M3",
+   "c": "Ljud",
+   "ts": 1796363848000
+  },
+  {
    "t": "Volvos försäljning rasar – men elbilarna går mot strömmen",
    "l": "https://www.m3.se/article/3304499/volvos-forsaljning-rasar.html",
    "s": "M3",
    "c": "Elbil",
    "ts": 1796287956000
-  },
-  {
-   "t": "Hondas nya elbil ska säljas i Europa",
-   "l": "https://feber.se/bil/hondas-nya-elbil-ska-saljas-i-europa/500362/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Elbil",
-   "ts": 1796284800000
   },
   {
    "t": "More time for the paintbrush: how Windy Ridge Makers scaled their print farm with Bambu Lab",
@@ -22,11 +36,11 @@
    "ts": 1796281222000
   },
   {
-   "t": "Nu har Kia byggt bilar i Europa i 20 år",
-   "l": "https://feber.se/bil/nu-har-kia-byggt-bilar-i-europa-i-20-ar/500339/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Elbil",
-   "ts": 1796239800000
+   "t": "A new home for OpenDisplay",
+   "l": "https://www.openhomefoundation.org/blog/a-new-home-for-opendisplay/",
+   "s": "Home Assistant",
+   "c": "Hem",
+   "ts": 1796256001000
   },
   {
    "t": "2026.12: Under cover 🪟",
@@ -93,5 +107,5 @@
   }
  ],
  "errors": [],
- "updated": 1796304284518
+ "updated": 1796373415814
 }
