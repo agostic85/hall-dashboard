@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Stop Motion and Modern 3D Printing",
+   "l": "https://hackaday.com/2026/12/06/stop-motion-and-modern-3d-printing/",
+   "s": "Hackaday",
+   "c": "3D",
+   "ts": 1796558400000
+  },
+  {
    "t": "From one chair to nine: how 3D printing gave Stormi the freedom to move, turning her mother into a MakeGood ambassador and maker",
    "l": "https://blog.bambulab.com/from-one-chair-to-nine-stormi-makegood/",
    "s": "Bambu Lab",
@@ -41,22 +48,8 @@
    "s": "Home Assistant",
    "c": "Hem",
    "ts": 1796169600000
-  },
-  {
-   "t": "Kia notches its seventh straight month of US sales growth, thanks to electrified models",
-   "l": "https://electrek.co/2026/12/01/kia-notches-seventh-straight-month-us-sales-growth-electrified-models/",
-   "s": "Electrek",
-   "c": "Elbil",
-   "ts": 1796143435000
-  },
-  {
-   "t": "Rusning efter elbilar i Sverige",
-   "l": "https://www.m3.se/article/3302490/rusning-efter-elbilar-i-sverige.html",
-   "s": "M3",
-   "c": "Elbil",
-   "ts": 1796112986000
   }
  ],
  "errors": [],
- "updated": 1796542251274
+ "updated": 1796576896564
 }
