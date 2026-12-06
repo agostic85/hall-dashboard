@@ -2112,8 +2112,9 @@ $('dimScrim').addEventListener('click', function(e){ if(e.target===this) closeDi
    Tryck 1: knappen laddas i 4 s ("Tryck igen") – händer inget avbryts det av sig självt.
    Tryck 2: 5 s nedräkning innan datorn tvångsstängs/startas om. Tryck på valfri Monstret-knapp avbryter. */
 var PC_ACT = {
-  pcshutdown: {url:'kontoret-monstret-power://shutdown',  verb:'Stängs av', noun:'Avstängning'},
-  pcrestart:  {url:'kontoret-monstret-restart://restart', verb:'Startar om', noun:'Omstart'}
+  // Nya protokoll (7 dec 2026): kör shutdown.exe /s|/r /f /t 0 direkt – samma som Stream Deck (Win Tools)
+  pcshutdown: {url:'kontoret-pc-av://av',            verb:'Stängs av', noun:'Avstängning'},
+  pcrestart:  {url:'kontoret-pc-omstart://omstart',  verb:'Startar om', noun:'Omstart'}
 };
 var PC_ARM_MS = 4000, PC_GO_MS = 5000, pcS = null;
 function pcBtn(act){ return document.querySelector('#pc-power [data-act="'+act+'"]'); }
