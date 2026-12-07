@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "t": "Designing together: how 3D printing turns ideas into everyday solutions at the Emerging Tech Lab",
+   "l": "https://blog.bambulab.com/designing-together-how-3d-printing-turns-ideas-into-everyday-solutions-at-the-emerging-tech-lab/",
+   "s": "Bambu Lab",
+   "c": "3D",
+   "ts": 1796625264000
+  },
+  {
+   "t": "BYD Dolphin G DM-i: Laddhybrid med övertygande elbilskänsla",
+   "l": "https://www.m3.se/article/3304796/byd-dolphin-g-dm-laddhybrid-test.html",
+   "s": "M3",
+   "c": "Elbil",
+   "ts": 1796623098000
+  },
+  {
    "t": "Stop Motion and Modern 3D Printing",
    "l": "https://hackaday.com/2026/12/06/stop-motion-and-modern-3d-printing/",
    "s": "Hackaday",
@@ -41,15 +55,8 @@
    "s": "Home Assistant",
    "c": "Hem",
    "ts": 1796256001000
-  },
-  {
-   "t": "2026.12: Under cover 🪟",
-   "l": "https://www.home-assistant.io/blog/2026/12/02/release-202612/",
-   "s": "Home Assistant",
-   "c": "Hem",
-   "ts": 1796169600000
   }
  ],
  "errors": [],
- "updated": 1796576896564
+ "updated": 1796630937898
 }
