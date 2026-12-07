@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Tacits hörlurar kan läppläsa",
+   "l": "https://feber.se/pryl/tacits-horlurar-kan-lapplasa/500515/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Ljud",
+   "ts": 1796653800000
+  },
+  {
    "t": "Designing together: how 3D printing turns ideas into everyday solutions at the Emerging Tech Lab",
    "l": "https://blog.bambulab.com/designing-together-how-3d-printing-turns-ideas-into-everyday-solutions-at-the-emerging-tech-lab/",
    "s": "Bambu Lab",
@@ -13,13 +20,6 @@
    "s": "M3",
    "c": "Elbil",
    "ts": 1796623098000
-  },
-  {
-   "t": "Stop Motion and Modern 3D Printing",
-   "l": "https://hackaday.com/2026/12/06/stop-motion-and-modern-3d-printing/",
-   "s": "Hackaday",
-   "c": "3D",
-   "ts": 1796558400000
   },
   {
    "t": "From one chair to nine: how 3D printing gave Stormi the freedom to move, turning her mother into a MakeGood ambassador and maker",
@@ -58,5 +58,5 @@
   }
  ],
  "errors": [],
- "updated": 1796630937898
+ "updated": 1796680393278
 }
