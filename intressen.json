@@ -1,25 +1,39 @@
 {
  "items": [
   {
+   "t": "Nothing’s Ear Note is a meeting recorder in a nice pair of headphones",
+   "l": "https://www.theverge.com/tech/1051816/nothing-ear-note-recorder-headphones",
+   "s": "The Verge",
+   "c": "Ljud",
+   "ts": 1796745600000
+  },
+  {
+   "t": "Careful Cuts Hack the SwitchBot Dashboard",
+   "l": "https://hackaday.com/2026/12/08/careful-cuts-hack-the-switchbot-dashboard/",
+   "s": "Hackaday",
+   "c": "Hem",
+   "ts": 1796731257000
+  },
+  {
+   "t": "Chinese technician rescues $9,862 gold-plated RTX 5090 Dhahab Edition that was dropped and broken before rendering a single frame",
+   "l": "https://www.tomshardware.com/pc-components/gpus/chinese-technician-rescues-usd9-862-gold-plated-rtx-5090-dhahab-edition-that-was-dropped-and-broken-before-rendering-a-single-frame-donor-pcb-transplant-saves-middle-east-exclusive-card-in-export-controlled-china",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1796730000000
+  },
+  {
+   "t": "Redditor doubles a $30 GeForce GTX 970 to 8GB of VRAM with a Philips clothes iron",
+   "l": "https://www.tomshardware.com/video-games/retro-gaming/redditor-doubles-a-usd30-geforce-gtx-970-to-8gb-of-vram-with-a-philips-clothes-iron-soldering-a-single-resistor-unlocks-nvidias-built-in-vbios-profile",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1796728500000
+  },
+  {
    "t": "Enabling hope 9000 miles away",
    "l": "https://blog.bambulab.com/enabling-hope-9000-miles-away/",
    "s": "Bambu Lab",
    "c": "3D",
    "ts": 1796711754000
-  },
-  {
-   "t": "Lego is beginning to ship 3D-printed parts, like this working clock gearbox",
-   "l": "https://www.theverge.com/gadgets/1051747/lego-is-beginning-to-ship-3d-printed-parts-like-this-working-clock-gearbox",
-   "s": "The Verge",
-   "c": "3D",
-   "ts": 1796690403000
-  },
-  {
-   "t": "Tacits hörlurar kan läppläsa",
-   "l": "https://feber.se/pryl/tacits-horlurar-kan-lapplasa/500515/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Ljud",
-   "ts": 1796653800000
   },
   {
    "t": "Designing together: how 3D printing turns ideas into everyday solutions at the Emerging Tech Lab",
@@ -48,15 +62,8 @@
    "s": "M3",
    "c": "Ljud",
    "ts": 1796363848000
-  },
-  {
-   "t": "Volvos försäljning rasar – men elbilarna går mot strömmen",
-   "l": "https://www.m3.se/article/3304499/volvos-forsaljning-rasar.html",
-   "s": "M3",
-   "c": "Elbil",
-   "ts": 1796287956000
   }
  ],
  "errors": [],
- "updated": 1796715728489
+ "updated": 1796761586443
 }
