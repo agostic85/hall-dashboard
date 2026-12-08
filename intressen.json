@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "t": "Enabling hope 9000 miles away",
+   "l": "https://blog.bambulab.com/enabling-hope-9000-miles-away/",
+   "s": "Bambu Lab",
+   "c": "3D",
+   "ts": 1796711754000
+  },
+  {
+   "t": "Lego is beginning to ship 3D-printed parts, like this working clock gearbox",
+   "l": "https://www.theverge.com/gadgets/1051747/lego-is-beginning-to-ship-3d-printed-parts-like-this-working-clock-gearbox",
+   "s": "The Verge",
+   "c": "3D",
+   "ts": 1796690403000
+  },
+  {
    "t": "Tacits hörlurar kan läppläsa",
    "l": "https://feber.se/pryl/tacits-horlurar-kan-lapplasa/500515/?utm_source=rss&utm_medium=feed",
    "s": "Feber",
@@ -41,22 +55,8 @@
    "s": "M3",
    "c": "Elbil",
    "ts": 1796287956000
-  },
-  {
-   "t": "More time for the paintbrush: how Windy Ridge Makers scaled their print farm with Bambu Lab",
-   "l": "https://blog.bambulab.com/more-time-for-the-paintbrush-how-windy-ridge-makers-scaled-their-print-farm-with-bambu-lab/",
-   "s": "Bambu Lab",
-   "c": "3D",
-   "ts": 1796281222000
-  },
-  {
-   "t": "A new home for OpenDisplay",
-   "l": "https://www.openhomefoundation.org/blog/a-new-home-for-opendisplay/",
-   "s": "Home Assistant",
-   "c": "Hem",
-   "ts": 1796256001000
   }
  ],
  "errors": [],
- "updated": 1796680393278
+ "updated": 1796715728489
 }
