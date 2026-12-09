@@ -1,11 +1,11 @@
 {
  "items": [
   {
-   "t": "Careful Cuts Hack the SwitchBot Dashboard",
-   "l": "https://hackaday.com/2026/12/08/careful-cuts-hack-the-switchbot-dashboard/",
-   "s": "Hackaday",
-   "c": "Hem",
-   "ts": 1796731257000
+   "t": "Start small: how USSA Design created a 3D-printed storage system that grows with the workshop",
+   "l": "https://blog.bambulab.com/start-small-how-ussa-design-created-a-3d-printed-storage-system-that-grows-with-the-workshop/",
+   "s": "Bambu Lab",
+   "c": "3D",
+   "ts": 1796808748000
   },
   {
    "t": "Chinese technician rescues $9,862 gold-plated RTX 5090 Dhahab Edition that was dropped and broken before rendering a single frame",
@@ -41,22 +41,8 @@
    "s": "M3",
    "c": "Elbil",
    "ts": 1796623098000
-  },
-  {
-   "t": "From one chair to nine: how 3D printing gave Stormi the freedom to move, turning her mother into a MakeGood ambassador and maker",
-   "l": "https://blog.bambulab.com/from-one-chair-to-nine-stormi-makegood/",
-   "s": "Bambu Lab",
-   "c": "3D",
-   "ts": 1796368419000
-  },
-  {
-   "t": "Test: Sennheiser Momentum 5 Wireless – ljud som förför",
-   "l": "https://www.m3.se/article/3303838/sennheiser-momentum-5-wireless-test.html",
-   "s": "M3",
-   "c": "Ljud",
-   "ts": 1796363848000
   }
  ],
  "errors": [],
- "updated": 1796795083190
+ "updated": 1796849818484
 }
