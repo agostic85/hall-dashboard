@@ -1,13 +1,6 @@
 {
  "items": [
   {
-   "t": "Nothing’s Ear Note is a meeting recorder in a nice pair of headphones",
-   "l": "https://www.theverge.com/tech/1051816/nothing-ear-note-recorder-headphones",
-   "s": "The Verge",
-   "c": "Ljud",
-   "ts": 1796745600000
-  },
-  {
    "t": "Careful Cuts Hack the SwitchBot Dashboard",
    "l": "https://hackaday.com/2026/12/08/careful-cuts-hack-the-switchbot-dashboard/",
    "s": "Hackaday",
@@ -65,5 +58,5 @@
   }
  ],
  "errors": [],
- "updated": 1796761586443
+ "updated": 1796795083190
 }
