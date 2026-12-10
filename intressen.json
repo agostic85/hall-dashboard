@@ -1,6 +1,27 @@
 {
  "items": [
   {
+   "t": "When every millimeter counts: how Bambu Lab printers help surgeons in Zhengzhou plan their operations",
+   "l": "https://blog.bambulab.com/when-every-millimeter-counts-how-bambu-lab-printers-help-surgeons-in-zhengzhou-plan-their-operations/",
+   "s": "Bambu Lab",
+   "c": "3D",
+   "ts": 1796888835000
+  },
+  {
+   "t": "RX 9070 är ikapp RTX 5070",
+   "l": "https://www.sweclockers.com/artikel/43531-rx-9070-ar-ikapp-rtx-5070",
+   "s": "SweClockers",
+   "c": "Dator",
+   "ts": 1796878800000
+  },
+  {
+   "t": "Lego is mass-producing 3D-printed pieces to add to its sets",
+   "l": "https://www.tomshardware.com/3d-printing/lego-is-mass-producing-3d-printed-pieces-to-add-to-its-sets-next-offering-includes-nylon-3d-printed-functional-clock-piece-with-moving-hands",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1796850000000
+  },
+  {
    "t": "Start small: how USSA Design created a 3D-printed storage system that grows with the workshop",
    "l": "https://blog.bambulab.com/start-small-how-ussa-design-created-a-3d-printed-storage-system-that-grows-with-the-workshop/",
    "s": "Bambu Lab",
@@ -44,5 +65,5 @@
   }
  ],
  "errors": [],
- "updated": 1796849818484
+ "updated": 1796895406608
 }
