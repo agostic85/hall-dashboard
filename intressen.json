@@ -1,18 +1,39 @@
 {
  "items": [
   {
+   "t": "Ytterligare en elbil på den svenska marknaden",
+   "l": "https://feber.se/bil/ytterligare-en-elbil-pa-den-svenska-marknaden/500760/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Elbil",
+   "ts": 1797013200000
+  },
+  {
+   "t": "Testing memory speeds on the Ryzen 9 9900X and Ryzen 7 9800X3D – from JEDEC to 8000 MT/s, is buying faster RAM worth it?",
+   "l": "https://www.tomshardware.com/pc-components/ddr5/testing-memory-speeds-on-the-ryzen-9-9900x-and-ryzen-7-9800x3d-from-jedec-to-8000-mt-s-is-buying-faster-ram-worth-it",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1796988600000
+  },
+  {
+   "t": "Huawei stänger ute oljud med öppna hörlurar",
+   "l": "https://www.m3.se/article/3311108/freebuds-7.html",
+   "s": "M3",
+   "c": "Ljud",
+   "ts": 1796975152000
+  },
+  {
+   "t": "Critical security update in Home Assistant 2026.12.2",
+   "l": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+   "s": "Home Assistant",
+   "c": "Hem",
+   "ts": 1796947201000
+  },
+  {
    "t": "Julrea på Mercedes nya elbil – tusenlappar att spara",
    "l": "https://www.m3.se/article/3310694/mercedes-rear-ut-cla.html",
    "s": "M3",
    "c": "Elbil",
    "ts": 1796917547000
-  },
-  {
-   "t": "Sonos får hemskärmswidget",
-   "l": "https://feber.se/pryl/sonos-far-hemskarmswidget/500703/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Hem",
-   "ts": 1796914200000
   },
   {
    "t": "Japanese rail company reveals 3D-printed earthquake-resistant railway platform",
@@ -64,13 +85,6 @@
    "ts": 1796808748000
   },
   {
-   "t": "Chinese technician rescues $9,862 gold-plated RTX 5090 Dhahab Edition that was dropped and broken before rendering a single frame",
-   "l": "https://www.tomshardware.com/pc-components/gpus/chinese-technician-rescues-usd9-862-gold-plated-rtx-5090-dhahab-edition-that-was-dropped-and-broken-before-rendering-a-single-frame-donor-pcb-transplant-saves-middle-east-exclusive-card-in-export-controlled-china",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1796730000000
-  },
-  {
    "t": "Enabling hope 9000 miles away",
    "l": "https://blog.bambulab.com/enabling-hope-9000-miles-away/",
    "s": "Bambu Lab",
@@ -83,15 +97,8 @@
    "s": "Bambu Lab",
    "c": "3D",
    "ts": 1796625264000
-  },
-  {
-   "t": "BYD Dolphin G DM-i: Laddhybrid med övertygande elbilskänsla",
-   "l": "https://www.m3.se/article/3304796/byd-dolphin-g-dm-laddhybrid-test.html",
-   "s": "M3",
-   "c": "Elbil",
-   "ts": 1796623098000
   }
  ],
  "errors": [],
- "updated": 1796959626602
+ "updated": 1797022348975
 }
