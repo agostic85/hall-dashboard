@@ -1,6 +1,27 @@
 {
  "items": [
   {
+   "t": "Julrea på Mercedes nya elbil – tusenlappar att spara",
+   "l": "https://www.m3.se/article/3310694/mercedes-rear-ut-cla.html",
+   "s": "M3",
+   "c": "Elbil",
+   "ts": 1796917547000
+  },
+  {
+   "t": "Sonos får hemskärmswidget",
+   "l": "https://feber.se/pryl/sonos-far-hemskarmswidget/500703/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Hem",
+   "ts": 1796914200000
+  },
+  {
+   "t": "Japanese rail company reveals 3D-printed earthquake-resistant railway platform",
+   "l": "https://www.tomshardware.com/3d-printing/japanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform-modular-design-can-be-built-overnight-made-up-of-just-two-parts",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1796910811000
+  },
+  {
    "t": "When every millimeter counts: how Bambu Lab printers help surgeons in Zhengzhou plan their operations",
    "l": "https://blog.bambulab.com/when-every-millimeter-counts-how-bambu-lab-printers-help-surgeons-in-zhengzhou-plan-their-operations/",
    "s": "Bambu Lab",
@@ -13,6 +34,20 @@
    "s": "SweClockers",
    "c": "Dator",
    "ts": 1796878800000
+  },
+  {
+   "t": "WAGO joins Works with Home Assistant",
+   "l": "https://www.home-assistant.io/blog/2026/12/10/wago-joins-works-with-home-assistant/",
+   "s": "Home Assistant",
+   "c": "Hem",
+   "ts": 1796860801000
+  },
+  {
+   "t": "Friction as a feature? New research on Home Assistant energy management",
+   "l": "https://www.openhomefoundation.org/blog/friction-as-a-feature-new-research-on-home-assistant-energy-management/",
+   "s": "Home Assistant",
+   "c": "Hem",
+   "ts": 1796860801000
   },
   {
    "t": "Lego is mass-producing 3D-printed pieces to add to its sets",
@@ -34,13 +69,6 @@
    "s": "Tom's Hardware",
    "c": "Dator",
    "ts": 1796730000000
-  },
-  {
-   "t": "Redditor doubles a $30 GeForce GTX 970 to 8GB of VRAM with a Philips clothes iron",
-   "l": "https://www.tomshardware.com/video-games/retro-gaming/redditor-doubles-a-usd30-geforce-gtx-970-to-8gb-of-vram-with-a-philips-clothes-iron-soldering-a-single-resistor-unlocks-nvidias-built-in-vbios-profile",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1796728500000
   },
   {
    "t": "Enabling hope 9000 miles away",
@@ -65,5 +93,5 @@
   }
  ],
  "errors": [],
- "updated": 1796895406608
+ "updated": 1796959626602
 }
