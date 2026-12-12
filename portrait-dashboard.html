@@ -1800,19 +1800,76 @@ function printerBlock(p){
 /* ===== Skrivarkameror via go2rtc (Docker på Monstret, http://localhost:1984). Visas bara medan skrivaren skriver.
    Videoelementen flyttas över vid omritning i samma task, så strömmen inte startar om var 30:e sekund. ===== */
 var CAM_URL = 'http://localhost:1984', CAMS = {};
-function camVideo(key){
+/* Kameraspelare: go2rtc MSE över WebSocket (samma protokoll som go2rtc:s egen video-rtc.js).
+   Vi lägger själva in videobitarna i bufferten och håller alltid uppspelningen nära live, så bilden aldrig
+   kan fastna och loopa på gammal buffert. Kopplar upp på nytt vid avbrott, stillastående bild och när fönstret syns igen. */
+var CAM_CODECS = ['avc1.640029','avc1.64002A','avc1.640033','hvc1.1.6.L153.B0','mp4a.40.2','mp4a.40.5','flac','opus'];
+function camPlayer(key, base){
   var c = CAMS[key]; if(c) return c.el;
   var el = document.createElement('video');
-  el.muted = true; el.autoplay = true; el.playsInline = true; el.setAttribute('muted','');
-  el.disableRemotePlayback = true; el.setAttribute('disableremoteplayback','');   /* ingen cast-knapp */
-  el.disablePictureInPicture = true; el.controls = false;
-  c = CAMS[key] = {el:el, t:Date.now(), last:-1};
-  var load = function(){ c.t = Date.now(); c.last = -1; el.src = CAM_URL+'/api/stream.mp4?src='+key+'&_='+Date.now(); el.play().catch(function(){}); };
-  el.addEventListener('error', function(){ el.parentNode && el.parentNode.classList.add('err'); setTimeout(load, 10000); });
-  el.addEventListener('playing', function(){ el.parentNode && el.parentNode.classList.remove('err'); });
-  c.load = load; load();
+  el.muted = true; el.autoplay = true; el.playsInline = true; el.setAttribute('muted',''); el.setAttribute('playsinline','');
+  el.disableRemotePlayback = true; el.setAttribute('disableremoteplayback',''); el.disablePictureInPicture = true; el.controls = false;
+  c = CAMS[key] = {el:el, ws:null, ms:null, sb:null, q:[], t:Date.now(), last:-1, rt:0, gen:0};
+  function err(on){ var p = el.parentNode; if(p) p.classList.toggle('err', !!on); }
+  function pump(){
+    var sb = c.sb; if(!sb || sb.updating || !c.ms || c.ms.readyState !== 'open') return;
+    try{
+      var b = sb.buffered;
+      if(b.length){
+        var end = b.end(b.length-1), st = b.start(0);
+        if(end - el.currentTime > 1.5 || el.currentTime < b.start(b.length-1)) el.currentTime = Math.max(b.start(b.length-1), end - .3);   /* håll live */
+        if(el.currentTime - st > 15){ sb.remove(st, el.currentTime - 8); return; }   /* släng gammal buffert */
+      }
+      if(c.q.length){
+        var n = 0; c.q.forEach(function(x){ n += x.byteLength; });
+        var d = new Uint8Array(n), o = 0; c.q.forEach(function(x){ d.set(new Uint8Array(x), o); o += x.byteLength; });
+        c.q = []; sb.appendBuffer(d);
+      }
+    }catch(e){ c.load(); }
+  }
+  c.close = function(){
+    c.gen++; clearTimeout(c.rt);
+    if(c.ws){ try{ c.ws.onclose = null; c.ws.close(); }catch(e){} } c.ws = null; c.sb = null; c.q = [];
+    if(c.ms && c.ms.readyState === 'open'){ try{ c.ms.endOfStream(); }catch(e){} } c.ms = null;
+    el.removeAttribute('src'); try{ el.load(); }catch(e){}
+  };
+  c.load = function(){
+    c.close(); var g = c.gen; c.t = Date.now(); c.last = -1;
+    if(!window.MediaSource){ err(true); return; }
+    var ms = c.ms = new MediaSource(), url = URL.createObjectURL(ms);
+    ms.addEventListener('sourceopen', function(){
+      URL.revokeObjectURL(url); if(g !== c.gen) return;
+      var ws = c.ws = new WebSocket(base.replace(/^http/,'ws')+'/api/ws?src='+encodeURIComponent(key));
+      ws.binaryType = 'arraybuffer';
+      ws.onopen = function(){ ws.send(JSON.stringify({type:'mse', value:CAM_CODECS.filter(function(x){ return MediaSource.isTypeSupported('video/mp4; codecs="'+x+'"'); }).join(',')})); };
+      ws.onmessage = function(ev){
+        if(g !== c.gen) return;
+        if(typeof ev.data === 'string'){
+          var m = {}; try{ m = JSON.parse(ev.data); }catch(e){}
+          if(m.type === 'mse'){ try{ c.sb = ms.addSourceBuffer(m.value); c.sb.mode = 'segments'; c.sb.addEventListener('updateend', pump); }catch(e){ ws.close(); } }
+          else if(m.type === 'error'){ err(true); }
+          return;
+        }
+        c.q.push(ev.data); if(c.q.length > 200) c.q.splice(0, c.q.length - 200); pump();
+      };
+      ws.onclose = function(){ if(g !== c.gen) return; err(true); c.rt = setTimeout(function(){ if(g === c.gen) c.load(); }, 3000); };
+    }, {once:true});
+    el.src = url; var p = el.play(); if(p && p.catch) p.catch(function(){});
+  };
+  el.addEventListener('playing', function(){ err(false); });
+  c.load();
   return el;
 }
+/* vakthund: står bilden still i 10 s, koppla upp på nytt */
+setInterval(function(){
+  Object.keys(CAMS).forEach(function(k){ var c = CAMS[k], t = c.el.currentTime;
+    if(t !== c.last){ c.last = t; c.t = Date.now(); } else if(Date.now() - c.t > 10000) c.load();
+    if(c.el.paused){ var p = c.el.play(); if(p && p.catch) p.catch(function(){}); }
+  });
+}, 3000);
+/* fönstret syns igen (t.ex. efter att ha legat dolt): börja om från live */
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) Object.keys(CAMS).forEach(function(k){ CAMS[k].load(); }); });
+function camVideo(key){ return camPlayer(key, CAM_URL); }
 function camDetach(){
   var keep = {};
   document.querySelectorAll('#printers .pcam video').forEach(function(el){ var p = el.parentNode; keep[p.dataset.cam] = el; p.removeChild(el); });
@@ -1821,7 +1878,7 @@ function camDetach(){
 function camAttach(keep){
   var seen = {};
   document.querySelectorAll('#printers .pcam').forEach(function(p){ var k = p.dataset.cam; seen[k] = 1; p.appendChild(keep[k] || camVideo(k)); });
-  Object.keys(CAMS).forEach(function(k){ if(!seen[k]){ var el = CAMS[k].el; el.removeAttribute('src'); el.load(); delete CAMS[k]; } });   /* stäng strömmen när utskriften är klar */
+  Object.keys(CAMS).forEach(function(k){ if(!seen[k]){ CAMS[k].close(); delete CAMS[k]; } });   /* stäng strömmen när utskriften är klar */
 }
 /* Klick på en kamera: helskärm. Klick igen eller Esc: tillbaka. */
 function camFull(){ var f = document.fullscreenElement || document.webkitFullscreenElement; return f && f.closest && f.closest('.pcam') ? f : null; }
@@ -1832,15 +1889,6 @@ document.addEventListener('click', function(e){
   var rq = el.requestFullscreen || el.webkitRequestFullscreen; if(rq){ var pr = rq.call(el); if(pr && pr.catch) pr.catch(function(){}); }
 });
 document.addEventListener('fullscreenchange', function(){ if(!camFull()) setTimeout(renderPrinters, 50); });
-/* vakthund: om bilden står still i 20 s, koppla upp på nytt */
-setInterval(function(){
-  Object.keys(CAMS).forEach(function(k){ var c = CAMS[k], t = c.el.currentTime;
-    if(t !== c.last){ c.last = t; c.t = Date.now(); }
-    else if(Date.now() - c.t > 20000) c.load();
-    /* håll bilden nära live: hoppa fram om bufferten släpar mer än 3 s */
-    var b = c.el.buffered; if(b.length && b.end(b.length-1) - t > 3) c.el.currentTime = b.end(b.length-1) - .5;
-  });
-}, 5000);
 /* Bambu-skrivare via Homey-appen (X2D, P3C). plug = Homey-uttag för effekt/ström, eller null */
 function bambuBlock(nm, x, plug, ic, cam){
   var pr = v(x,'bambu_progress_percentage'), rem = v(x,'bambu_progress_time_remaining'), nt = v(x,'measure_temperature.nozzle_target')||0;
