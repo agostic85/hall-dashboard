@@ -743,7 +743,10 @@ body.night #wxfx{opacity:.5}
 /* Tre skrivare: en egen helbreddsrad med tre kort i stället för att bryta 2-kolumnsrutnätet */
 [data-dashboard="portrait"] main > .col > #printers.three { display:grid; grid-column:1 / -1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); background:none; border:0; padding:0; border-radius:0; overflow:visible; }
 [data-dashboard="portrait"] #printers.three::before { display:none; }
-.pcam { position:relative; aspect-ratio:16/9; max-height:12rem; border-radius:.7rem; overflow:hidden; background:#07090c; flex:none; }
+[data-dashboard="portrait"] #printers.one { grid-auto-flow:row dense; }
+[data-dashboard="portrait"] #printers.one .pcam { max-height:none; }
+[data-dashboard="portrait"] #printers.one .pcard:not(:has(.run)) .pidle .ps { font-size:2rem; }
+.pcam { position:relative; aspect-ratio:16/9; max-height:24rem; border-radius:.7rem; overflow:hidden; background:#07090c; flex:none; }
 .pcam video::-internal-media-controls-overlay-cast-button { display:none; }
 .pcam { cursor:zoom-in; }
 .pcam video:fullscreen { object-fit:contain; background:#000; cursor:zoom-out; }
@@ -943,8 +946,6 @@ body.night #wxfx{opacity:.5}
         <div class="tiles4" id="lights2"></div>
         <div class="curtain" id="curtain"></div>
       </div>
-      <div class="card news" id="news"></div>
-      <div class="card" id="ints"></div>
       <div class="card" id="price"></div>
       <div class="card" id="mwtrend"></div>
     </section>
@@ -1883,6 +1884,16 @@ function renderPrinters(){
   $('printers').innerHTML = h;
   camAttach(keep);
   $('printers').classList.toggle('three', $('printers').querySelectorAll('.printer').length > 2);
+  /* utskrift pågår: skrivaren som skriver får bredare kolumn så kamerabilden blir större */
+  var cards = Array.prototype.slice.call($('printers').querySelectorAll('.pcard')), runC = cards.filter(function(c){ return c.querySelector('.printer.run'); });
+  var one = cards.length > 2 && runC.length === 1;
+  $('printers').classList.toggle('one', one);
+  if(one){   /* en skriver: stort kort till vänster (två rader högt), de lediga staplade till höger */
+    $('printers').style.gridTemplateColumns = 'minmax(0,2.6fr) minmax(0,1fr)';
+    cards.forEach(function(c){ var r = c === runC[0]; c.style.gridColumn = r ? '1' : '2'; c.style.gridRow = r ? '1 / span 2' : ''; });
+  } else {
+    $('printers').style.gridTemplateColumns = cards.length > 2 ? cards.map(function(c){ return c.querySelector('.printer.run') ? 'minmax(0,2.2fr)' : 'minmax(0,1fr)'; }).join(' ') : '';
+  }
   $('printers').classList.toggle('both', $('printers').querySelectorAll('.printer.run').length > 1);   /* båda skriver: lite tätare */
 }
 function renderSonos(){
@@ -2484,11 +2495,8 @@ setInterval(function(){ var r = function(){ return Math.round(Math.random()*6-3)
 render(); poll(); setInterval(poll, CONFIG.pollMs);
 loadU1(); setInterval(loadU1, 20*1000);
 if(portraitDashboard){
-  loadNews(); setInterval(loadNews, 2*60*1000);
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden) loadNews(); });
   hwPoll(); setInterval(hwPoll, 2000);
   mwPoll(); setInterval(mwPoll, 60*1000);
-  loadInts(); setInterval(loadInts, 10*60*1000);
   loadPrices(); setInterval(loadPrices, 15*60*1000); setInterval(renderPrice, 5*60*1000);
 } else {
   audPoll(); setInterval(audPoll, 5000);
