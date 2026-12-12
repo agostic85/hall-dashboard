@@ -744,6 +744,7 @@ body.night #wxfx{opacity:.5}
 [data-dashboard="portrait"] main > .col > #printers.three { display:grid; grid-column:1 / -1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); background:none; border:0; padding:0; border-radius:0; overflow:visible; }
 [data-dashboard="portrait"] #printers.three::before { display:none; }
 .pcam { position:relative; aspect-ratio:16/9; max-height:12rem; border-radius:.7rem; overflow:hidden; background:#07090c; flex:none; }
+.pcam video::-internal-media-controls-overlay-cast-button { display:none; }
 .pcam video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
 .pcam.err::after { content:"Ingen kamerabild"; position:absolute; inset:0; display:grid; place-items:center; color:var(--faint); font-size:.85rem; }
 [data-dashboard="portrait"] #printers.three .ptiles { grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:.3rem; }
@@ -1800,6 +1801,8 @@ function camVideo(key){
   var c = CAMS[key]; if(c) return c.el;
   var el = document.createElement('video');
   el.muted = true; el.autoplay = true; el.playsInline = true; el.setAttribute('muted','');
+  el.disableRemotePlayback = true; el.setAttribute('disableremoteplayback','');   /* ingen cast-knapp */
+  el.disablePictureInPicture = true; el.controls = false;
   c = CAMS[key] = {el:el, t:Date.now(), last:-1};
   var load = function(){ c.t = Date.now(); c.last = -1; el.src = CAM_URL+'/api/stream.mp4?src='+key+'&_='+Date.now(); el.play().catch(function(){}); };
   el.addEventListener('error', function(){ el.parentNode && el.parentNode.classList.add('err'); setTimeout(load, 10000); });
