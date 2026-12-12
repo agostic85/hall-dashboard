@@ -306,6 +306,21 @@ html{background:#0d1015}
 .sunrow .dl i{font-style:normal;color:var(--faint);margin-left:.25rem}
 /* Nyheter + Polisen – fyller ut kolumnerna */
 .news,.police{flex:1 1 auto;display:flex;flex-direction:column}
+.prn{flex:1 1 auto;display:flex;flex-direction:column}
+.prn-st{font-size:.75rem;padding:.15rem .55rem;border-radius:99px;background:rgba(34,211,238,.15);color:#22d3ee}
+.prn-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.35fr 1fr;gap:.8rem}
+.pcam{position:relative;border-radius:.7rem;overflow:hidden;background:#07090c;min-height:9rem;cursor:zoom-in}
+.pcam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pcam video::-internal-media-controls-overlay-cast-button{display:none}
+.pcam video:fullscreen{object-fit:contain;background:#000}
+.pcam.err::after,.pcam.nocam span{content:"Ingen kamerabild";position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font-size:.85rem}
+.prn-info{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.prn-pct{font-family:var(--disp);font-size:3rem;font-weight:300;line-height:1}.prn-pct small{font-size:1rem;color:var(--muted);margin-left:.15rem}
+.prn-bar{height:.4rem;border-radius:99px;background:var(--card2);overflow:hidden}.prn-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff4fa3,#22d3ee)}
+.prn-rem{font-size:1rem}
+.prn-t{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:auto}.prn-t b{color:var(--text);font-weight:600}
+.prn-o{font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.4rem}
+
 .feed{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 .nw-row{display:grid;grid-template-columns:3.1rem 1fr;gap:.55rem;padding:.38rem .45rem;border-radius:.7rem;transition:background .4s}
 .nw-row+.nw-row{margin-top:.1rem}
@@ -411,6 +426,7 @@ html{background:#0d1015}
       <div class="card door" id="door"></div>
       <div class="card price" id="price"></div>
       <div class="card news" id="news"></div>
+      <div class="card prn" id="prn" style="display:none"></div>
     </section>
 
     <section class="col col-right">
@@ -487,8 +503,14 @@ var CONFIG = {
     charger:  '16df30ab-1360-4b5d-a109-8ed201ef2bf7', // Zaptec
     force:    '338a7b81-d0c7-4fe5-a0ee-e16881201e93', // Tvinga elbilsladdning?
     door:     'ce3e36b0-7da7-4dc0-b97a-e94936c25b36', // Ytterdörr
-    doorbell: 'c9f89bb3-8160-4d6b-8316-8f09f6baf019'  // Doorbell G4
+    doorbell: 'c9f89bb3-8160-4d6b-8316-8f09f6baf019', // Doorbell G4
+    x2d:      '7002182a-58f0-4986-86a3-c8a67ae0a9a7', // Bambu X2D
+    u1:       'a73ec2f2-9bc4-4032-8fa5-ff5df9fd91ad', // Snapmaker U1
+    p3c:      'fe27bc94-cb6f-4728-a939-333d1fa967e8'  // Bambu P3C
   },
+  // Skrivarkameror: go2rtc i Docker på Monstret. Kräver att Monstret är igång och att Fully Kiosk tillåter blandat innehåll
+  // (Avancerade webbinställningar → Mixed Content Mode → Always Allow). Strömnamnen är x2d och p3c.
+  camUrl: 'http://192.168.68.62:1984',
   lights: [
     {name:'Vardagsrum',    ids:['4d277998-f12c-4eda-a3fa-873c582fc384']},
     {name:'Kök',           ids:['38216494-bba1-41f5-a9f4-869dbd3912df','63a43158-8eaf-46e6-8a3e-69f99291795c','6539300d-283c-4ee5-a4ba-87f191849594','6cf9f614-cf27-4f6f-84c1-441f56ca4b97','91fe8d99-e2e4-480f-9bfc-f87d18e06da1','eaf14ef7-1117-4646-bafe-1ca30658cdf2']},
@@ -550,7 +572,8 @@ var SNAPSHOT = {
  '3c86166a-e849-44dc-be9f-f3c460fcc2d5':{measure_power:0.3},
  'a70e0b24-8530-4cf9-a1d1-fac8b56618f1':{measure_power:0.2},
  '7002182a-58f0-4986-86a3-c8a67ae0a9a7':{bambu_progress_percentage:100,bambu_progress_time_remaining:'0 min','measure_temperature.nozzle':29},
- 'a73ec2f2-9bc4-4032-8fa5-ff5df9fd91ad':{printer_status:'disconnected',printer_job_progress:0}
+ 'a73ec2f2-9bc4-4032-8fa5-ff5df9fd91ad':{printer_status:'disconnected',printer_job_progress:0},
+ 'fe27bc94-cb6f-4728-a939-333d1fa967e8':{bambu_progress_percentage:39,bambu_progress_time_remaining:'842 min',bambu_print_layers:'196 / 898','measure_temperature.nozzle':161,'measure_temperature.bed':45,'measure_temperature.chamber':30,'measure_temperature.nozzle_target':162}
 };
 
 /* ===================== Motor ===================== */
@@ -962,8 +985,86 @@ function renderAlerts(){
   $('alerts').innerHTML = a.map(function(x){ return '<span class="chip '+x[0]+'"'+(x[3]?' data-act="'+x[3]+'" style="cursor:pointer"':'')+'>'+icon(x[1])+x[2]+'</span>'; }).join('');
 }
 
+
+/* ===================== 3D-skrivare: ersätter Nyheter medan någon skriver ut =====================
+   Kamera via go2rtc (CONFIG.camUrl). Videoelementet flyttas över vid omritning i samma task så strömmen
+   inte startar om var 5:e sekund. Tryck på bilden för helskärm, tryck igen för att gå tillbaka. */
+var CAMS = {}, prnIdx = 0, prnSwap = 0, prnShown = false;
+function remMin(r){ if(r==null) return null; var s = String(r), m = 0, h = /(\d+)\s*h/.exec(s), mm = /(\d+)\s*min/.exec(s), d = /(\d+)\s*d/.exec(s);
+  if(d) m += +d[1]*1440; if(h) m += +h[1]*60; if(mm) m += +mm[1]; if(!d && !h && !mm && !isNaN(+s)) m = +s; return m; }
+function fmtRemH(m){ if(m==null) return '–'; m = Math.round(m); var h = Math.floor(m/60); return h ? h+' h '+String(m%60).padStart(2,'0')+' min' : m+' min'; }
+function fmtDoneH(m){ if(m==null) return '–'; var d = new Date(Date.now()+m*60000), now = new Date();
+  var t = d.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'}); var dd = Math.round((new Date(d).setHours(0,0,0,0) - new Date(now).setHours(0,0,0,0))/864e5);
+  return dd===0 ? t : dd===1 ? 'i morgon '+t : d.toLocaleDateString('sv-SE',{weekday:'short'})+' '+t; }
+function bambuInfo(nm, id, cam){
+  var pr = v(id,'bambu_progress_percentage'), rem = v(id,'bambu_progress_time_remaining'), nt = v(id,'measure_temperature.nozzle_target')||0;
+  var run = pr!=null && pr<100 && rem && rem!=='0 min';
+  return {nm:nm, cam:cam, run:run, st: run ? 'Skriver' : nt>0 ? 'Värmer' : pr===100 ? 'Klar' : (state[id] ? 'Ledig' : 'Okänd'), pct:pr||0,
+    rem:remMin(rem), layers:String(v(id,'bambu_print_layers')||'').replace(/\s*\/\s*/,' / '),
+    temps:[['Munst.',v(id,'measure_temperature.nozzle')],['Bädd',v(id,'measure_temperature.bed')],['Kam.',v(id,'measure_temperature.chamber')]]};
+}
+function u1Info(){
+  var id = D.u1, us = String(v(id,'printer_status')||'').toLowerCase(), p = v(id,'printer_job_progress')||0; if(p>0 && p<=1) p *= 100;
+  var map = {printing:'Skriver', paused:'Pausad', idle:'Ledig', standby:'Ledig', ready:'Ledig', complete:'Klar', completed:'Klar', finished:'Klar', error:'Fel', disconnected:'Frånkopplad', cancelled:'Avbruten'};
+  var eta = v(id,'printer_job_eta');
+  return {nm:'Snapmaker U1', cam:null, run:us==='printing', st:map[us]||(us||'–'), pct:p, rem: eta>0 ? eta : null, layers:String(v(id,'printer_job_layer')||''),
+    temps:[['Hotend',v(id,'printer_hotend_temperature')],['Bädd',v(id,'printer_bed_temperature')],['Kam.',v(id,'measure_temperature.temperature_sensor_cavity')]]};
+}
+function camEl(key){
+  var c = CAMS[key]; if(c) return c.el;
+  var el = document.createElement('video');
+  el.muted = true; el.autoplay = true; el.playsInline = true; el.setAttribute('muted',''); el.setAttribute('playsinline','');
+  el.disableRemotePlayback = true; el.setAttribute('disableremoteplayback',''); el.disablePictureInPicture = true;
+  c = CAMS[key] = {el:el, t:Date.now(), last:-1};
+  c.load = function(){ c.t = Date.now(); c.last = -1; el.src = CONFIG.camUrl+'/api/stream.mp4?src='+key+'&_='+Date.now(); var p = el.play(); if(p && p.catch) p.catch(function(){}); };
+  el.addEventListener('error', function(){ el.parentNode && el.parentNode.classList.add('err'); setTimeout(function(){ if(CAMS[key]===c) c.load(); }, 10000); });
+  el.addEventListener('playing', function(){ el.parentNode && el.parentNode.classList.remove('err'); });
+  c.load(); return el;
+}
+setInterval(function(){
+  Object.keys(CAMS).forEach(function(k){ var c = CAMS[k], t = c.el.currentTime;
+    if(t !== c.last){ c.last = t; c.t = Date.now(); } else if(Date.now() - c.t > 20000) c.load();
+    var b = c.el.buffered; if(b.length && b.end(b.length-1) - t > 3) c.el.currentTime = b.end(b.length-1) - .5;
+  });
+}, 5000);
+function camFull(){ var f = document.fullscreenElement || document.webkitFullscreenElement; return f && f.closest && f.closest('.pcam') ? f : null; }
+function renderPrn(){
+  var el = $('prn'), nw = $('news'); if(!el || camFull()) return;
+  var all = [bambuInfo('Bambu X2D', D.x2d, 'x2d'), u1Info(), bambuInfo('Bambu P3C', D.p3c, 'p3c')];
+  var run = all.filter(function(p){ return p.run; });
+  if(!run.length){
+    if(prnShown){ prnShown = false; el.style.display = 'none'; el.innerHTML = ''; nw.style.display = ''; renderNews(); }
+    Object.keys(CAMS).forEach(function(k){ CAMS[k].el.removeAttribute('src'); CAMS[k].el.load(); delete CAMS[k]; });
+    return;
+  }
+  if(!prnShown){ prnShown = true; nw.style.display = 'none'; el.style.display = ''; }
+  if(run.length > 1 && Date.now() - prnSwap > 20000){ prnIdx++; prnSwap = Date.now(); }   /* flera skriver: växla var 20:e sekund */
+  var p = run[prnIdx % run.length], pct = Math.round(p.pct);
+  var others = all.filter(function(o){ return o !== p; }).map(function(o){ return o.nm.replace('Bambu ','').replace('Snapmaker ','')+' '+(o.run ? o.st.toLowerCase()+' '+Math.round(o.pct)+' %' : o.st.toLowerCase()); }).join(' · ');
+  var h = '<div class="head"><h2>'+icon('printer')+'3D-skrivare · '+esc(p.nm)+'</h2><span class="prn-st">'+(run.length>1?(prnIdx%run.length+1)+'/'+run.length+' · ':'')+'Skriver</span></div>'+
+    '<div class="prn-grid">'+(p.cam ? '<div class="pcam" data-cam="'+p.cam+'"></div>' : '<div class="pcam nocam"><span>Ingen kamera</span></div>')+
+    '<div class="prn-info"><span class="prn-pct">'+pct+'<small>%</small></span><div class="prn-bar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="prn-rem"><b>'+fmtRemH(p.rem)+'</b> kvar</div><div class="sub">Klar '+fmtDoneH(p.rem)+'</div>'+(p.layers?'<div class="sub">Lager '+esc(p.layers)+'</div>':'')+
+    '<div class="prn-t">'+p.temps.map(function(t){ return '<span>'+t[0]+' <b>'+num(t[1],0)+'°</b></span>'; }).join('')+'</div>'+
+    '<div class="prn-o">'+esc(others)+'</div></div></div>';
+  var keep = {};
+  el.querySelectorAll('.pcam video').forEach(function(x){ keep[x.parentNode.dataset.cam] = x; x.parentNode.removeChild(x); });
+  el.innerHTML = h;
+  var seen = {};
+  el.querySelectorAll('.pcam[data-cam]').forEach(function(c){ var k = c.dataset.cam; seen[k] = 1; c.appendChild(keep[k] || camEl(k)); });
+  Object.keys(CAMS).forEach(function(k){ if(!seen[k]){ CAMS[k].el.removeAttribute('src'); CAMS[k].el.load(); delete CAMS[k]; } });
+}
+document.addEventListener('click', function(e){
+  if(camFull()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  var c = e.target.closest && e.target.closest('#prn .pcam'); if(!c) return;
+  var vEl = c.querySelector('video'); if(!vEl) return;
+  var rq = vEl.requestFullscreen || vEl.webkitRequestFullscreen || c.requestFullscreen;
+  if(rq){ var pr = rq.call(vEl); if(pr && pr.catch) pr.catch(function(){}); }
+});
+document.addEventListener('fullscreenchange', function(){ if(!camFull()) setTimeout(renderPrn, 50); });
+
 function render(){
-  renderWeather(); renderLights(); renderPrice(); renderCar(); renderDoor(); renderEnergy(); renderCal(); renderWaste(); renderAlerts();
+  renderWeather(); renderLights(); renderPrice(); renderCar(); renderDoor(); renderEnergy(); renderCal(); renderWaste(); renderAlerts(); renderPrn();
   if(dimIdx!=null) syncDim();
 }
 
