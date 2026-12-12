@@ -1007,7 +1007,7 @@ function u1Info(){
   var id = D.u1, us = String(v(id,'printer_status')||'').toLowerCase(), p = v(id,'printer_job_progress')||0; if(p>0 && p<=1) p *= 100;
   var map = {printing:'Skriver', paused:'Pausad', idle:'Ledig', standby:'Ledig', ready:'Ledig', complete:'Klar', completed:'Klar', finished:'Klar', error:'Fel', disconnected:'Frånkopplad', cancelled:'Avbruten'};
   var eta = v(id,'printer_job_eta');
-  return {nm:'Snapmaker U1', cam:null, run:us==='printing', st:map[us]||(us||'–'), pct:p, rem: eta>0 ? eta : null, layers:String(v(id,'printer_job_layer')||''),
+  return {nm:'Snapmaker U1', cam:'u1', run:us==='printing', st:map[us]||(us||'–'), pct:p, rem: eta>0 ? eta : null, layers:String(v(id,'printer_job_layer')||''),
     temps:[['Hotend',v(id,'printer_hotend_temperature')],['Bädd',v(id,'printer_bed_temperature')],['Kam.',v(id,'measure_temperature.temperature_sensor_cavity')]]};
 }
 /* Kameraspelare: go2rtc MSE över WebSocket (samma protokoll som go2rtc:s egen video-rtc.js).

@@ -1922,7 +1922,7 @@ function renderPrinters(){
   var s2 = map[us.toLowerCase()] || ['', us||'–'];
   h += printerBlock({nm:'Snapmaker U1', st:s2, run:s2[1]==='Skriver', pct:up, layers:uLay, remMin:u1Rem(u, up, eta), job:uJob.replace(/_/g,' '),
     temps:[['Hotend',num(uHot,0)],['Bädd',num(uBed,0)],['Kammare',num(uCav,0)]],
-    w:num(v(D.u1Plug,'measure_power'),0), power:{on:!!v(D.u1Plug,'onoff'), id:D.u1Plug, ic:'u1'}});
+    w:num(v(D.u1Plug,'measure_power'),0), power:{on:!!v(D.u1Plug,'onoff'), id:D.u1Plug, ic:'u1'}, cam:(portraitDashboard && s2[1]==='Skriver') ? 'u1' : null});
   if(D.p3c && portraitDashboard) h += bambuBlock('Bambu P3C', D.p3c, null, 'x2d', 'p3c');
   if(portraitDashboard){   /* porträtt: ett eget kort per skrivare, sida vid sida */
     var tmp = document.createElement('div'); tmp.innerHTML = h; h = '';
