@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Kritisk sårbarhet i Home Assistant – uppdatera nu",
+   "l": "https://www.sweclockers.com/artikel/43545-kritisk-sarbarhet-i-home-assistant-uppdatera-nu",
+   "s": "SweClockers",
+   "c": "Hem",
+   "ts": 1797062400000
+  },
+  {
    "t": "Ytterligare en elbil på den svenska marknaden",
    "l": "https://feber.se/bil/ytterligare-en-elbil-pa-den-svenska-marknaden/500760/?utm_source=rss&utm_medium=feed",
    "s": "Feber",
@@ -90,15 +97,8 @@
    "s": "Bambu Lab",
    "c": "3D",
    "ts": 1796711754000
-  },
-  {
-   "t": "Designing together: how 3D printing turns ideas into everyday solutions at the Emerging Tech Lab",
-   "l": "https://blog.bambulab.com/designing-together-how-3d-printing-turns-ideas-into-everyday-solutions-at-the-emerging-tech-lab/",
-   "s": "Bambu Lab",
-   "c": "3D",
-   "ts": 1796625264000
   }
  ],
  "errors": [],
- "updated": 1797022348975
+ "updated": 1797073505740
 }
