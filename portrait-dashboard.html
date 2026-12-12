@@ -740,6 +740,13 @@ body.night #wxfx{opacity:.5}
 [data-dashboard="portrait"] #printers { display:contents; }
 [data-dashboard="portrait"] #printers .pcard { display:flex; flex-direction:column; }
 [data-dashboard="portrait"] #printers .pcard .printer { padding:0; flex:1; }
+/* Tre skrivare: en egen helbreddsrad med tre kort i stället för att bryta 2-kolumnsrutnätet */
+[data-dashboard="portrait"] main > .col > #printers.three { display:grid; grid-column:1 / -1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); background:none; border:0; padding:0; border-radius:0; overflow:visible; }
+[data-dashboard="portrait"] #printers.three::before { display:none; }
+[data-dashboard="portrait"] #printers.three .ptiles { grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:.3rem; }
+[data-dashboard="portrait"] #printers.three .ptiles div { padding:.3rem .4rem; }
+[data-dashboard="portrait"] #printers.three .pbig .pp { font-size:2.9rem; }
+[data-dashboard="portrait"] #printers.three .pbig .pr b { font-size:1.6rem; }
 /* === Porträtt rad 2: kompakt Monstret | MakerWorld === */
 [data-dashboard="portrait"] main > .col > #hw,
 [data-dashboard="portrait"] main > .col > #mw { grid-column:auto; align-self:stretch; }
@@ -1045,6 +1052,7 @@ CONFIG = {
     force:    '338a7b81-d0c7-4fe5-a0ee-e16881201e93', // Tvinga elbilsladdning?
     x2d:      '7002182a-58f0-4986-86a3-c8a67ae0a9a7', // Bambu X2D
     u1:       'a73ec2f2-9bc4-4032-8fa5-ff5df9fd91ad', // Snapmaker U1
+    p3c:      'fe27bc94-cb6f-4728-a939-333d1fa967e8', // Bambu P3C (ingen strömplugg)
     x2dPlug:  '2bdbcd1f-2064-4b1c-973d-69a12852ebed', // Ström X2D
     u1Plug:   'e8e35911-cecf-45a6-ad8a-ec822c78a4f9', // Ström U1
     office:   '60af3257-4c5d-4df5-bf9f-85bd502fe11d', // Inspelning Kontor (effekt)
@@ -1124,6 +1132,7 @@ Object.assign(SNAPSHOT, {
  'c339a38e-899c-4fdd-9193-9ff6a413b2b9':{measure_humidity:42,measure_pm25:1,measure_temperature:22,measure_voc:103},
  '00e65144-1269-409e-83ee-89e004292298':{onoff:false,measure_power:0},
  '7002182a-58f0-4986-86a3-c8a67ae0a9a7':{bambu_progress_percentage:100,bambu_progress_time_remaining:'0 min',bambu_print_layers:'63 / 63','measure_temperature.nozzle':29,'measure_temperature.bed':28,'measure_temperature.chamber':27,'measure_temperature.nozzle_target':0,'onoff.light_chamber':true},
+ 'fe27bc94-cb6f-4728-a939-333d1fa967e8':{bambu_progress_percentage:38,bambu_progress_time_remaining:'854 min',bambu_print_layers:'196 / 898','measure_temperature.nozzle':226,'measure_temperature.bed':45,'measure_temperature.chamber':30,'measure_temperature.nozzle_target':162},
  'a73ec2f2-9bc4-4032-8fa5-ff5df9fd91ad':{printer_status:'disconnected',printer_job_name:'',printer_job_progress:0,printer_job_eta:0,printer_hotend_temperature:25,printer_bed_temperature:23,'measure_temperature.temperature_sensor_cavity':23},
  '2bdbcd1f-2064-4b1c-973d-69a12852ebed':{onoff:true,measure_power:22.4},
  'e8e35911-cecf-45a6-ad8a-ec822c78a4f9':{onoff:true,measure_power:12.6},
@@ -1777,17 +1786,21 @@ function printerBlock(p){
   } else {
     h += '<div class="pidle"><span class="ps '+p.st[0]+'">'+esc(p.st[1])+'</span>'+(p.job?'<small>Senast: '+esc(p.job)+'</small>':'')+'</div>';
   }
-  h += '<div class="ptiles">'+p.temps.map(function(t){ return '<div><small>'+t[0]+'</small><b>'+t[1]+'°</b></div>'; }).join('')+'<div><small>Effekt</small><b>'+p.w+' W</b></div></div>';
+  h += '<div class="ptiles">'+p.temps.map(function(t){ return '<div><small>'+t[0]+'</small><b>'+t[1]+'°</b></div>'; }).join('')+(p.w!=null?'<div><small>Effekt</small><b>'+p.w+' W</b></div>':'')+'</div>';
   return h + '</div>';
 }
-function renderPrinters(){
-  var x = D.x2d, pr = v(x,'bambu_progress_percentage'), rem = v(x,'bambu_progress_time_remaining'), nt = v(x,'measure_temperature.nozzle_target')||0;
-  var xRun = pr!=null && pr<100 && rem && rem!=='0 min';
-  var xs = xRun ? ['run','Skriver'] : nt>0 ? ['run','Värmer'] : pr===100 ? ['done','Klar'] : ['','Ledig'];
-  var h = '<div class="head" style="margin-bottom:0"><h2>'+icon('printer')+'3D-skrivare</h2></div>';
-  h += printerBlock({nm:'Bambu X2D', st:xs, run:xRun, pct:pr, layers:String(v(x,'bambu_print_layers')||'').replace(/\s*\/\s*/,' / '), remMin:remMinutes(rem),
+/* Bambu-skrivare via Homey-appen (X2D, P3C). plug = Homey-uttag för effekt/ström, eller null */
+function bambuBlock(nm, x, plug, ic){
+  var pr = v(x,'bambu_progress_percentage'), rem = v(x,'bambu_progress_time_remaining'), nt = v(x,'measure_temperature.nozzle_target')||0;
+  var run = pr!=null && pr<100 && rem && rem!=='0 min';
+  var st = run ? ['run','Skriver'] : nt>0 ? ['run','Värmer'] : pr===100 ? ['done','Klar'] : ['','Ledig'];
+  return printerBlock({nm:nm, st:st, run:run, pct:pr, layers:String(v(x,'bambu_print_layers')||'').replace(/\s*\/\s*/,' / '), remMin:remMinutes(rem),
     temps:[['Munstycke',num(v(x,'measure_temperature.nozzle'),0)],['Bädd',num(v(x,'measure_temperature.bed'),0)],['Kammare',num(v(x,'measure_temperature.chamber'),0)]],
-    w:num(v(D.x2dPlug,'measure_power'),0), power:{on:!!v(D.x2dPlug,'onoff'), id:D.x2dPlug, ic:'x2d'}});
+    w: plug ? num(v(plug,'measure_power'),0) : null, power: plug ? {on:!!v(plug,'onoff'), id:plug, ic:ic} : null});
+}
+function renderPrinters(){
+  var h = '<div class="head" style="margin-bottom:0"><h2>'+icon('printer')+'3D-skrivare</h2></div>';
+  h += bambuBlock('Bambu X2D', D.x2d, D.x2dPlug, 'x2d');
   var u = D.u1, us = String(v(u,'printer_status')||''), up = v(u,'printer_job_progress')||0, eta = v(u,'printer_job_eta')||0;
   if(up>0 && up<=1) up = up*100;
   /* Moonraker via Homey-flödet går först – Homey-appens enhet tappar anslutningen och återansluter inte själv */
@@ -1809,11 +1822,13 @@ function renderPrinters(){
   h += printerBlock({nm:'Snapmaker U1', st:s2, run:s2[1]==='Skriver', pct:up, layers:uLay, remMin:u1Rem(u, up, eta), job:uJob.replace(/_/g,' '),
     temps:[['Hotend',num(uHot,0)],['Bädd',num(uBed,0)],['Kammare',num(uCav,0)]],
     w:num(v(D.u1Plug,'measure_power'),0), power:{on:!!v(D.u1Plug,'onoff'), id:D.u1Plug, ic:'u1'}});
+  if(D.p3c && portraitDashboard) h += bambuBlock('Bambu P3C', D.p3c, null, 'x2d');
   if(portraitDashboard){   /* porträtt: ett eget kort per skrivare, sida vid sida */
     var tmp = document.createElement('div'); tmp.innerHTML = h; h = '';
     tmp.querySelectorAll('.printer').forEach(function(p){ h += '<div class="card pcard">'+p.outerHTML+'</div>'; });
   }
   $('printers').innerHTML = h;
+  $('printers').classList.toggle('three', $('printers').querySelectorAll('.printer').length > 2);
   $('printers').classList.toggle('both', $('printers').querySelectorAll('.printer.run').length > 1);   /* båda skriver: lite tätare */
 }
 function renderSonos(){
