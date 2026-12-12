@@ -745,6 +745,8 @@ body.night #wxfx{opacity:.5}
 [data-dashboard="portrait"] #printers.three::before { display:none; }
 .pcam { position:relative; aspect-ratio:16/9; max-height:12rem; border-radius:.7rem; overflow:hidden; background:#07090c; flex:none; }
 .pcam video::-internal-media-controls-overlay-cast-button { display:none; }
+.pcam { cursor:zoom-in; }
+.pcam video:fullscreen { object-fit:contain; background:#000; cursor:zoom-out; }
 .pcam video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
 .pcam.err::after { content:"Ingen kamerabild"; position:absolute; inset:0; display:grid; place-items:center; color:var(--faint); font-size:.85rem; }
 [data-dashboard="portrait"] #printers.three .ptiles { grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:.3rem; }
@@ -1820,6 +1822,15 @@ function camAttach(keep){
   document.querySelectorAll('#printers .pcam').forEach(function(p){ var k = p.dataset.cam; seen[k] = 1; p.appendChild(keep[k] || camVideo(k)); });
   Object.keys(CAMS).forEach(function(k){ if(!seen[k]){ var el = CAMS[k].el; el.removeAttribute('src'); el.load(); delete CAMS[k]; } });   /* stäng strömmen när utskriften är klar */
 }
+/* Klick på en kamera: helskärm. Klick igen eller Esc: tillbaka. */
+function camFull(){ var f = document.fullscreenElement || document.webkitFullscreenElement; return f && f.closest && f.closest('.pcam') ? f : null; }
+document.addEventListener('click', function(e){
+  var f = camFull(); if(f){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  var p = e.target.closest && e.target.closest('#printers .pcam'); if(!p) return;
+  var el = p.querySelector('video'); if(!el) return;
+  var rq = el.requestFullscreen || el.webkitRequestFullscreen; if(rq){ var pr = rq.call(el); if(pr && pr.catch) pr.catch(function(){}); }
+});
+document.addEventListener('fullscreenchange', function(){ if(!camFull()) setTimeout(renderPrinters, 50); });
 /* vakthund: om bilden står still i 20 s, koppla upp på nytt */
 setInterval(function(){
   Object.keys(CAMS).forEach(function(k){ var c = CAMS[k], t = c.el.currentTime;
@@ -1839,6 +1850,7 @@ function bambuBlock(nm, x, plug, ic, cam){
     w: plug ? num(v(plug,'measure_power'),0) : null, power: plug ? {on:!!v(plug,'onoff'), id:plug, ic:ic} : null, cam: run ? cam : null});
 }
 function renderPrinters(){
+  if(camFull()) return;   /* helskärm: rita inte om, då skulle helskärmen stängas */
   var h = '<div class="head" style="margin-bottom:0"><h2>'+icon('printer')+'3D-skrivare</h2></div>';
   h += bambuBlock('Bambu X2D', D.x2d, D.x2dPlug, 'x2d', 'x2d');
   var u = D.u1, us = String(v(u,'printer_status')||''), up = v(u,'printer_job_progress')||0, eta = v(u,'printer_job_eta')||0;
