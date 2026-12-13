@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "t": "Uniformation S10 resin 3D printer review: Less mess with automated washing and drying",
+   "l": "https://www.tomshardware.com/3d-printing/uniformation-s10-resin-3d-printer-review-less-mess-with-automated-washing-and-drying",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1797179400000
+  },
+  {
+   "t": "Bästa elbil: Stort test av 50+ eldrivna modeller",
+   "l": "https://www.m3.se/article/1860897/basta-elbil-test.html",
+   "s": "M3",
+   "c": "Elbil",
+   "ts": 1797145080000
+  },
+  {
    "t": "Intel's first gaming-optimized chip with massive L3 cache breaks cover in early Geekbench results., challenges AMD's X3D",
    "l": "https://www.tomshardware.com/pc-components/cpus/intels-next-gen-core-ultra-9-4970k-bfc-cpu-breaks-cover-in-early-geekbench-results-unreleased-bllc-chip-leads-9950x3d2-in-single-threaded-perf-but-trails-in-multi-threaded-work",
    "s": "Tom's Hardware",
@@ -57,13 +71,6 @@
    "ts": 1796917547000
   },
   {
-   "t": "Japanese rail company reveals 3D-printed earthquake-resistant railway platform",
-   "l": "https://www.tomshardware.com/3d-printing/japanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform-modular-design-can-be-built-overnight-made-up-of-just-two-parts",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1796910811000
-  },
-  {
    "t": "When every millimeter counts: how Bambu Lab printers help surgeons in Zhengzhou plan their operations",
    "l": "https://blog.bambulab.com/when-every-millimeter-counts-how-bambu-lab-printers-help-surgeons-in-zhengzhou-plan-their-operations/",
    "s": "Bambu Lab",
@@ -97,15 +104,8 @@
    "s": "Bambu Lab",
    "c": "3D",
    "ts": 1796808748000
-  },
-  {
-   "t": "Enabling hope 9000 miles away",
-   "l": "https://blog.bambulab.com/enabling-hope-9000-miles-away/",
-   "s": "Bambu Lab",
-   "c": "3D",
-   "ts": 1796711754000
   }
  ],
  "errors": [],
- "updated": 1797130450787
+ "updated": 1797183680318
 }
