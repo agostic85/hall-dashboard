@@ -2497,7 +2497,9 @@ setInterval(function(){   /* samma takt och riktning som nyhetsflödet */
 
 /* ===================== MakerWorld-statistik (lokal tjänst makerworld.ps1 på Monstret) ===================== */
 var MW_URL = 'http://localhost:8092/makerworld', MW = null, MWerr = '';
-var MW_NAMES = {3662825:'PlateClaw', 3399887:'Fönsterventil', 3487032:'Kyl- & frysdörrhandtag', 2982939:'Höjningsgenerator', 3221968:'Knivshult Gridfinity', 3120205:'VINDSTYRKA Skadis', 2637029:'Gridfinity Mileseey D5'};
+var MW_NAMES = {3662825:'PlateClaw', 3399887:'Fönsterventil', 3810813:'PlateClaw OneTurn', 3487032:'Kyl- & frysdörrhandtag', 2982939:'Höjningsgenerator', 3221968:'Knivshult Gridfinity', 3120205:'VINDSTYRKA Skadis', 2637029:'Gridfinity Mileseey D5'};
+/* Modeller som visas i tabellen (sorteras som tjänsten levererar dem) */
+var MW_SHOW = [3662825, 3810813, 3399887, 3221968];
 function mwPoll(){
   fetch(MW_URL, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
     .then(function(j){ MW = j; MWerr = ''; renderMW(); drawMwTrend(); })
@@ -2520,7 +2522,7 @@ function renderMW(){
   var tiles = [['dl','Nedladdningar'],['print','Utskrifter'],['coll','Sparade'],['like','Gilla'],['boost','Boosts']].map(function(k){
     return '<div class="mw-t"><small>'+k[1]+'</small><b>'+num(T[k[0]],0)+'</b><span class="mw-dd">'+mwD(A[k[0]])+'</span></div>';
   }).join('') + '<div class="mw-t"><small>Följare</small><b>'+num(MW.followers,0)+'</b><span class="mw-dd">'+mwD(MW.f0)+'</span></div>';
-  var rows = (MW.models||[]).slice(0,4).map(function(m){
+  var rows = (MW.models||[]).filter(function(m){ return MW_SHOW.indexOf(+m.id) >= 0; }).slice(0,4).map(function(m){
     var nm = MW_NAMES[m.id] || m.title;
     return '<div class="mw-r"><span class="mw-n">'+esc(nm)+'</span>'+
       ['dl','print','coll','like'].map(function(k){ return '<span class="mw-c"><b>'+num(m.v[k],0)+'</b>'+mwD(m.d0 ? m.d0[k] : null)+'</span>'; }).join('')+'</div>';
