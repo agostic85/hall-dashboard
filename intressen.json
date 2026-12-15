@@ -1,11 +1,32 @@
 {
  "items": [
   {
-   "t": "Nu är det tio år sedan Apple lanserade AirPods",
-   "l": "https://feber.se/pryl/nu-ar-det-tio-ar-sedan-apple-lanserade-airpods/500791/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Ljud",
-   "ts": 1797190200000
+   "t": "Kia’s first hydrogen-powered EV spotted, and it’s a Carnival [Images]",
+   "l": "https://electrek.co/2026/12/14/kias-first-hydrogen-powered-ev-carnival-images/",
+   "s": "Electrek",
+   "c": "Elbil",
+   "ts": 1797286087000
+  },
+  {
+   "t": "Apple’s iOS 27.3 update expands Siri AI",
+   "l": "https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability",
+   "s": "The Verge",
+   "c": "iPhone",
+   "ts": 1797273139000
+  },
+  {
+   "t": "Hyundai and Kia offer bigger EV incentives as Tesla and BYD shake up their home turf",
+   "l": "https://electrek.co/2026/12/14/hyundai-kia-offer-bigger-ev-incentives-tesla-byd-shake-up-home-turf/",
+   "s": "Electrek",
+   "c": "Elbil",
+   "ts": 1797263429000
+  },
+  {
+   "t": "Open-source project splits one GeForce RTX 3090 between four virtual machines without Nvidia’s vGPU license",
+   "l": "https://www.tomshardware.com/pc-components/gpus/open-source-project-splits-one-geforce-rtx-3090-between-four-virtual-machines-without-nvidias-vgpu-license-developers-tests-show-near-passthrough-cuda-speed-but-a-third-less-opengl-performance",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1797242700000
   },
   {
    "t": "Uniformation S10 resin 3D printer review: Less mess with automated washing and drying",
@@ -43,20 +64,6 @@
    "ts": 1797062400000
   },
   {
-   "t": "Ytterligare en elbil på den svenska marknaden",
-   "l": "https://feber.se/bil/ytterligare-en-elbil-pa-den-svenska-marknaden/500760/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Elbil",
-   "ts": 1797013200000
-  },
-  {
-   "t": "Testing memory speeds on the Ryzen 9 9900X and Ryzen 7 9800X3D – from JEDEC to 8000 MT/s, is buying faster RAM worth it?",
-   "l": "https://www.tomshardware.com/pc-components/ddr5/testing-memory-speeds-on-the-ryzen-9-9900x-and-ryzen-7-9800x3d-from-jedec-to-8000-mt-s-is-buying-faster-ram-worth-it",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1796988600000
-  },
-  {
    "t": "Huawei stänger ute oljud med öppna hörlurar",
    "l": "https://www.m3.se/article/3311108/freebuds-7.html",
    "s": "M3",
@@ -83,36 +90,8 @@
    "s": "Bambu Lab",
    "c": "3D",
    "ts": 1796888835000
-  },
-  {
-   "t": "RX 9070 är ikapp RTX 5070",
-   "l": "https://www.sweclockers.com/artikel/43531-rx-9070-ar-ikapp-rtx-5070",
-   "s": "SweClockers",
-   "c": "Dator",
-   "ts": 1796878800000
-  },
-  {
-   "t": "WAGO joins Works with Home Assistant",
-   "l": "https://www.home-assistant.io/blog/2026/12/10/wago-joins-works-with-home-assistant/",
-   "s": "Home Assistant",
-   "c": "Hem",
-   "ts": 1796860801000
-  },
-  {
-   "t": "Friction as a feature? New research on Home Assistant energy management",
-   "l": "https://www.openhomefoundation.org/blog/friction-as-a-feature-new-research-on-home-assistant-energy-management/",
-   "s": "Home Assistant",
-   "c": "Hem",
-   "ts": 1796860801000
-  },
-  {
-   "t": "Start small: how USSA Design created a 3D-printed storage system that grows with the workshop",
-   "l": "https://blog.bambulab.com/start-small-how-ussa-design-created-a-3d-printed-storage-system-that-grows-with-the-workshop/",
-   "s": "Bambu Lab",
-   "c": "3D",
-   "ts": 1796808748000
   }
  ],
  "errors": [],
- "updated": 1797234809799
+ "updated": 1797311202319
 }
