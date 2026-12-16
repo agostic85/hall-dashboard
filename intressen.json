@@ -1,18 +1,74 @@
 {
  "items": [
   {
+   "t": "Snart har Hue Bridge en backup-funktion",
+   "l": "https://feber.se/pryl/snart-har-hue-bridge-en-backup-funktion/500876/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Hem",
+   "ts": 1797363000000
+  },
+  {
+   "t": "Adventskalender - vinn en Roborock Qrevo 2 Pro",
+   "l": "https://feber.se/adventskalender---vinn-en-roborock-qrevo-2-pro/500753/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Hem",
+   "ts": 1797361200000
+  },
+  {
+   "t": "Motorola sägs släppa hörlurar med kameror",
+   "l": "https://feber.se/pryl/motorola-sags-slappa-horlurar-med-kameror/500874/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Ljud",
+   "ts": 1797359400000
+  },
+  {
+   "t": "US nuclear weapons lab is using China-made Bambu Lab 3D printers ahead of Pentagon ban",
+   "l": "https://www.tomshardware.com/3d-printing/us-nuclear-weapons-lab-is-using-china-made-bambu-lab-3d-printers-ahead-of-pentagon-ban-raises-questions-about-3d-printer-maker-bambu-lab-at-los-alamos-ahead-of-pentagon-ban-dod-also-sought-75-chinese-3d-printers-in-september",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1797348900000
+  },
+  {
+   "t": "Kia is using the EV3 to test some clever ideas for future electric cars",
+   "l": "https://electrek.co/2026/12/15/kia-using-ev3-to-test-clever-ideas-for-future-evs/",
+   "s": "Electrek",
+   "c": "Elbil",
+   "ts": 1797347592000
+  },
+  {
+   "t": "Testpilot: Inet Gaming 9800X3D/5080 – tematiserat prestandabygge",
+   "l": "https://www.sweclockers.com/artikel/43447-testpilot-inet-gaming-9800x3d-5080-tematiserat-prestandabygge",
+   "s": "SweClockers",
+   "c": "Dator",
+   "ts": 1797346800000
+  },
+  {
+   "t": "Save almost $400 on this 1440p gaming PC with an RTX 5060 Ti 16GB and 32GB DDR5",
+   "l": "https://www.tomshardware.com/desktops/gaming-pcs/save-almost-usd400-on-this-1440p-gaming-pc-with-an-rtx-5060-ti-16gb-and-32gb-ddr5-liquid-cooled-abs-machine-ships-with-an-exclusive-intel-cpu-and-a-1tb-ssd-for-usd1-804",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1797331983000
+  },
+  {
+   "t": "Inside the tornado: how three recent college grads 3D print drones to handle nature's most extreme weather",
+   "l": "https://blog.bambulab.com/inside-the-tornado-how-three-recent-college-grads-3d-print-drones-to-handle-natures-most-extreme-weather/",
+   "s": "Bambu Lab",
+   "c": "3D",
+   "ts": 1797323262000
+  },
+  {
+   "t": "Securing a bright future for WLED",
+   "l": "https://www.openhomefoundation.org/blog/securing-a-bright-future-for-wled/",
+   "s": "Home Assistant",
+   "c": "Hem",
+   "ts": 1797292801000
+  },
+  {
    "t": "Kia’s first hydrogen-powered EV spotted, and it’s a Carnival [Images]",
    "l": "https://electrek.co/2026/12/14/kias-first-hydrogen-powered-ev-carnival-images/",
    "s": "Electrek",
    "c": "Elbil",
    "ts": 1797286087000
-  },
-  {
-   "t": "Apple’s iOS 27.3 update expands Siri AI",
-   "l": "https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability",
-   "s": "The Verge",
-   "c": "iPhone",
-   "ts": 1797273139000
   },
   {
    "t": "Hyundai and Kia offer bigger EV incentives as Tesla and BYD shake up their home turf",
@@ -43,20 +99,6 @@
    "ts": 1797145080000
   },
   {
-   "t": "Intel's first gaming-optimized chip with massive L3 cache breaks cover in early Geekbench results., challenges AMD's X3D",
-   "l": "https://www.tomshardware.com/pc-components/cpus/intels-next-gen-core-ultra-9-4970k-bfc-cpu-breaks-cover-in-early-geekbench-results-unreleased-bllc-chip-leads-9950x3d2-in-single-threaded-perf-but-trails-in-multi-threaded-work",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1797090000000
-  },
-  {
-   "t": "Dad turns Raspberry Pi into 3D-printed vinyl-themed retro gaming console; games load via NFC",
-   "l": "https://www.tomshardware.com/video-games/retro-gaming/dad-turns-raspberry-pi-into-3d-printed-vinyl-themed-retro-gaming-console-games-load-via-nfc-built-using-off-the-shelf-parts-for-usd271-project-loads-nintendo-and-playstation",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1797081000000
-  },
-  {
    "t": "Kritisk sårbarhet i Home Assistant – uppdatera nu",
    "l": "https://www.sweclockers.com/artikel/43545-kritisk-sarbarhet-i-home-assistant-uppdatera-nu",
    "s": "SweClockers",
@@ -69,29 +111,8 @@
    "s": "M3",
    "c": "Ljud",
    "ts": 1796975152000
-  },
-  {
-   "t": "Critical security update in Home Assistant 2026.12.2",
-   "l": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
-   "s": "Home Assistant",
-   "c": "Hem",
-   "ts": 1796947201000
-  },
-  {
-   "t": "Julrea på Mercedes nya elbil – tusenlappar att spara",
-   "l": "https://www.m3.se/article/3310694/mercedes-rear-ut-cla.html",
-   "s": "M3",
-   "c": "Elbil",
-   "ts": 1796917547000
-  },
-  {
-   "t": "When every millimeter counts: how Bambu Lab printers help surgeons in Zhengzhou plan their operations",
-   "l": "https://blog.bambulab.com/when-every-millimeter-counts-how-bambu-lab-printers-help-surgeons-in-zhengzhou-plan-their-operations/",
-   "s": "Bambu Lab",
-   "c": "3D",
-   "ts": 1796888835000
   }
  ],
  "errors": [],
- "updated": 1797311202319
+ "updated": 1797383451630
 }
