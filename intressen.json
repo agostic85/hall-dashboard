@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Lucka 16: Dela världsrekord och vinn ANC-hörlurar",
+   "l": "https://www.sweclockers.com/artikel/43550-lucka-16-dela-varldsrekord-och-vinn-anc-horlurar",
+   "s": "SweClockers",
+   "c": "Ljud",
+   "ts": 1797418800000
+  },
+  {
    "t": "Snart har Hue Bridge en backup-funktion",
    "l": "https://feber.se/pryl/snart-har-hue-bridge-en-backup-funktion/500876/?utm_source=rss&utm_medium=feed",
    "s": "Feber",
@@ -104,15 +111,8 @@
    "s": "SweClockers",
    "c": "Hem",
    "ts": 1797062400000
-  },
-  {
-   "t": "Huawei stänger ute oljud med öppna hörlurar",
-   "l": "https://www.m3.se/article/3311108/freebuds-7.html",
-   "s": "M3",
-   "c": "Ljud",
-   "ts": 1796975152000
   }
  ],
  "errors": [],
- "updated": 1797383451630
+ "updated": 1797423840493
 }
