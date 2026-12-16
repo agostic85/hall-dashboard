@@ -1,32 +1,32 @@
 {
  "items": [
   {
+   "t": "Kia’s new EV9 Eclipse adds stealthy styling and premium upgrades",
+   "l": "https://electrek.co/2026/12/16/kias-new-ev9-eclipse-adds-stealthy-styling-premium-upgrades/",
+   "s": "Electrek",
+   "c": "Elbil",
+   "ts": 1797448157000
+  },
+  {
+   "t": "Adventskalender - vinn en Roborock Saros 20",
+   "l": "https://feber.se/adventskalender---vinn-en-roborock-saros-20/500542/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Hem",
+   "ts": 1797447600000
+  },
+  {
+   "t": "Making a 3D Printed Rocket Engine that does Not Melt",
+   "l": "https://hackaday.com/2026/12/16/making-a-3d-printed-rocket-engine-that-does-not-melt/",
+   "s": "Hackaday",
+   "c": "3D",
+   "ts": 1797438634000
+  },
+  {
    "t": "Lucka 16: Dela världsrekord och vinn ANC-hörlurar",
    "l": "https://www.sweclockers.com/artikel/43550-lucka-16-dela-varldsrekord-och-vinn-anc-horlurar",
    "s": "SweClockers",
    "c": "Ljud",
    "ts": 1797418800000
-  },
-  {
-   "t": "Snart har Hue Bridge en backup-funktion",
-   "l": "https://feber.se/pryl/snart-har-hue-bridge-en-backup-funktion/500876/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Hem",
-   "ts": 1797363000000
-  },
-  {
-   "t": "Adventskalender - vinn en Roborock Qrevo 2 Pro",
-   "l": "https://feber.se/adventskalender---vinn-en-roborock-qrevo-2-pro/500753/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Hem",
-   "ts": 1797361200000
-  },
-  {
-   "t": "Motorola sägs släppa hörlurar med kameror",
-   "l": "https://feber.se/pryl/motorola-sags-slappa-horlurar-med-kameror/500874/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Ljud",
-   "ts": 1797359400000
   },
   {
    "t": "US nuclear weapons lab is using China-made Bambu Lab 3D printers ahead of Pentagon ban",
@@ -85,20 +85,6 @@
    "ts": 1797263429000
   },
   {
-   "t": "Open-source project splits one GeForce RTX 3090 between four virtual machines without Nvidia’s vGPU license",
-   "l": "https://www.tomshardware.com/pc-components/gpus/open-source-project-splits-one-geforce-rtx-3090-between-four-virtual-machines-without-nvidias-vgpu-license-developers-tests-show-near-passthrough-cuda-speed-but-a-third-less-opengl-performance",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1797242700000
-  },
-  {
-   "t": "Uniformation S10 resin 3D printer review: Less mess with automated washing and drying",
-   "l": "https://www.tomshardware.com/3d-printing/uniformation-s10-resin-3d-printer-review-less-mess-with-automated-washing-and-drying",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1797179400000
-  },
-  {
    "t": "Bästa elbil: Stort test av 50+ eldrivna modeller",
    "l": "https://www.m3.se/article/1860897/basta-elbil-test.html",
    "s": "M3",
@@ -114,5 +100,5 @@
   }
  ],
  "errors": [],
- "updated": 1797423840493
+ "updated": 1797457418082
 }
