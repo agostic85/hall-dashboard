@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Turning cable clutter into a working prototype: project-based learning with 3D printing at Tanglin Trust School",
+   "l": "https://blog.bambulab.com/turning-cable-clutter-into-a-working-prototype-project-based-learning-with-3d-printing-at-tanglin-trust-school/",
+   "s": "Bambu Lab",
+   "c": "3D",
+   "ts": 1797492593000
+  },
+  {
    "t": "Kia’s new EV9 Eclipse adds stealthy styling and premium upgrades",
    "l": "https://electrek.co/2026/12/16/kias-new-ev9-eclipse-adds-stealthy-styling-premium-upgrades/",
    "s": "Electrek",
@@ -90,15 +97,8 @@
    "s": "M3",
    "c": "Elbil",
    "ts": 1797145080000
-  },
-  {
-   "t": "Kritisk sårbarhet i Home Assistant – uppdatera nu",
-   "l": "https://www.sweclockers.com/artikel/43545-kritisk-sarbarhet-i-home-assistant-uppdatera-nu",
-   "s": "SweClockers",
-   "c": "Hem",
-   "ts": 1797062400000
   }
  ],
  "errors": [],
- "updated": 1797457418082
+ "updated": 1797500942923
 }
