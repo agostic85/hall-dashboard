@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Elbilarna rusar – nytt försäljningsrekord i Europa",
+   "l": "https://www.m3.se/article/3316211/elbilsforsaljningen-rusar.html",
+   "s": "M3",
+   "c": "Elbil",
+   "ts": 1797521352000
+  },
+  {
    "t": "Turning cable clutter into a working prototype: project-based learning with 3D printing at Tanglin Trust School",
    "l": "https://blog.bambulab.com/turning-cable-clutter-into-a-working-prototype-project-based-learning-with-3d-printing-at-tanglin-trust-school/",
    "s": "Bambu Lab",
@@ -13,20 +20,6 @@
    "s": "Electrek",
    "c": "Elbil",
    "ts": 1797448157000
-  },
-  {
-   "t": "Adventskalender - vinn en Roborock Saros 20",
-   "l": "https://feber.se/adventskalender---vinn-en-roborock-saros-20/500542/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Hem",
-   "ts": 1797447600000
-  },
-  {
-   "t": "Making a 3D Printed Rocket Engine that does Not Melt",
-   "l": "https://hackaday.com/2026/12/16/making-a-3d-printed-rocket-engine-that-does-not-melt/",
-   "s": "Hackaday",
-   "c": "3D",
-   "ts": 1797438634000
   },
   {
    "t": "Lucka 16: Dela världsrekord och vinn ANC-hörlurar",
@@ -55,13 +48,6 @@
    "s": "SweClockers",
    "c": "Dator",
    "ts": 1797346800000
-  },
-  {
-   "t": "Save almost $400 on this 1440p gaming PC with an RTX 5060 Ti 16GB and 32GB DDR5",
-   "l": "https://www.tomshardware.com/desktops/gaming-pcs/save-almost-usd400-on-this-1440p-gaming-pc-with-an-rtx-5060-ti-16gb-and-32gb-ddr5-liquid-cooled-abs-machine-ships-with-an-exclusive-intel-cpu-and-a-1tb-ssd-for-usd1-804",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1797331983000
   },
   {
    "t": "Inside the tornado: how three recent college grads 3D print drones to handle nature's most extreme weather",
@@ -100,5 +86,5 @@
   }
  ],
  "errors": [],
- "updated": 1797500942923
+ "updated": 1797525242651
 }
