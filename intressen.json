@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Vi har testat Roborock Qrevo 2 Pro",
+   "l": "https://feber.se/pryl/vi-har-testat-roborock-qrevo-2-pro/500885/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Hem",
+   "ts": 1797537600000
+  },
+  {
    "t": "Elbilarna rusar – nytt försäljningsrekord i Europa",
    "l": "https://www.m3.se/article/3316211/elbilsforsaljningen-rusar.html",
    "s": "M3",
@@ -27,13 +34,6 @@
    "s": "SweClockers",
    "c": "Ljud",
    "ts": 1797418800000
-  },
-  {
-   "t": "US nuclear weapons lab is using China-made Bambu Lab 3D printers ahead of Pentagon ban",
-   "l": "https://www.tomshardware.com/3d-printing/us-nuclear-weapons-lab-is-using-china-made-bambu-lab-3d-printers-ahead-of-pentagon-ban-raises-questions-about-3d-printer-maker-bambu-lab-at-los-alamos-ahead-of-pentagon-ban-dod-also-sought-75-chinese-3d-printers-in-september",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1797348900000
   },
   {
    "t": "Kia is using the EV3 to test some clever ideas for future electric cars",
@@ -86,5 +86,5 @@
   }
  ],
  "errors": [],
- "updated": 1797525242651
+ "updated": 1797541970946
 }
