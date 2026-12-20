@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Axiloop MC8 hands-on — $1,499 eight-tool Klipper 3D printer undercuts Bambu Lab's H3C by $1,000",
+   "l": "https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1797793200000
+  },
+  {
    "t": "Dev makes a better Bambu Lab print watcher that doesn’t use AI to stop failed prints",
    "l": "https://www.tomshardware.com/3d-printing/dev-makes-a-better-bambu-lab-print-watcher-that-doesnt-use-ai-to-stop-failed-prints-3d-print-monitor-uses-simulated-g-code-and-computer-vision-to-match-real-world-geometry",
    "s": "Tom's Hardware",
@@ -58,5 +65,5 @@
   }
  ],
  "errors": [],
- "updated": 1797790906860
+ "updated": 1797805392286
 }
