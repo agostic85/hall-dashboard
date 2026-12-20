@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "t": "Dev makes a better Bambu Lab print watcher that doesn’t use AI to stop failed prints",
+   "l": "https://www.tomshardware.com/3d-printing/dev-makes-a-better-bambu-lab-print-watcher-that-doesnt-use-ai-to-stop-failed-prints-3d-print-monitor-uses-simulated-g-code-and-computer-vision-to-match-real-world-geometry",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1797778200000
+  },
+  {
+   "t": "Redditor says a stranger keeps remotely hijacking their 3D printer, starting rogue Christmas prints",
+   "l": "https://www.tomshardware.com/3d-printing/redditor-says-a-stranger-keeps-hijacking-their-3d-printer-creality-k2-combo-factory-reset-fails-to-stop-rogue-christmas-prints-blocking-alibaba-cloud-buys-eight-quiet-hours",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1797775200000
+  },
+  {
    "t": "MSI’s Doctor Doom RTX 5070 hits the U.S. at $939.99 — just $10 more than the standard Ventus 2X OC, with a 12 cm Doom figure included",
    "l": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included",
    "s": "Tom's Hardware",
@@ -41,22 +55,8 @@
    "s": "SweClockers",
    "c": "Ljud",
    "ts": 1797418800000
-  },
-  {
-   "t": "Kia is using the EV3 to test some clever ideas for future electric cars",
-   "l": "https://electrek.co/2026/12/15/kia-using-ev3-to-test-clever-ideas-for-future-evs/",
-   "s": "Electrek",
-   "c": "Elbil",
-   "ts": 1797347592000
-  },
-  {
-   "t": "Testpilot: Inet Gaming 9800X3D/5080 – tematiserat prestandabygge",
-   "l": "https://www.sweclockers.com/artikel/43447-testpilot-inet-gaming-9800x3d-5080-tematiserat-prestandabygge",
-   "s": "SweClockers",
-   "c": "Dator",
-   "ts": 1797346800000
   }
  ],
  "errors": [],
- "updated": 1797772709663
+ "updated": 1797790906860
 }
