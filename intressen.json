@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "MSI’s Doctor Doom RTX 5070 hits the U.S. at $939.99 — just $10 more than the standard Ventus 2X OC, with a 12 cm Doom figure included",
+   "l": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1797772200000
+  },
+  {
    "t": "Save up to 39% on a new Elegoo 3D printer before the holidays, starting from $159",
    "l": "https://www.tomshardware.com/3d-printing/save-up-to-39-percent-on-a-new-elegoo-3d-printer-before-the-holidays-starting-from-usd159-score-christmas-sale-discounts-on-top-resin-and-fdm-models-with-extra-savings-on-bundles-and-consumables",
    "s": "Tom's Hardware",
@@ -48,15 +55,8 @@
    "s": "SweClockers",
    "c": "Dator",
    "ts": 1797346800000
-  },
-  {
-   "t": "Inside the tornado: how three recent college grads 3D print drones to handle nature's most extreme weather",
-   "l": "https://blog.bambulab.com/inside-the-tornado-how-three-recent-college-grads-3d-print-drones-to-handle-natures-most-extreme-weather/",
-   "s": "Bambu Lab",
-   "c": "3D",
-   "ts": 1797323262000
   }
  ],
  "errors": [],
- "updated": 1797728210217
+ "updated": 1797772709663
 }
