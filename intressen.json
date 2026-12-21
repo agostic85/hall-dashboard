@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Elbilsklyftan växer – villaägarna drar ifrån",
+   "l": "https://www.m3.se/article/3318285/elbilsklyftan-vaxer.html",
+   "s": "M3",
+   "c": "Elbil",
+   "ts": 1797838583000
+  },
+  {
    "t": "Axiloop MC8 hands-on — $1,499 eight-tool Klipper 3D printer undercuts Bambu Lab's H3C by $1,000",
    "l": "https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000",
    "s": "Tom's Hardware",
@@ -65,5 +72,5 @@
   }
  ],
  "errors": [],
- "updated": 1797805392286
+ "updated": 1797843201140
 }
