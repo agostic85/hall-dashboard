@@ -1,6 +1,34 @@
 {
  "items": [
   {
+   "t": "3D Printing a Proper Train",
+   "l": "https://hackaday.com/2026/12/22/3d-printing-a-proper-train/",
+   "s": "Hackaday",
+   "c": "3D",
+   "ts": 1797957037000
+  },
+  {
+   "t": "Philips Hue kan snart få en utomhuskontakt",
+   "l": "https://feber.se/pryl/philips-hue-kan-snart-fa-en-utomhuskontakt/501125/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Hem",
+   "ts": 1797946200000
+  },
+  {
+   "t": "The smart home in 2026 was all talk",
+   "l": "https://www.theverge.com/tech/1059427/the-smart-home-in-2026-was-all-talk",
+   "s": "The Verge",
+   "c": "Hem",
+   "ts": 1797940800000
+  },
+  {
+   "t": "Score a $300 saving on this all-white RTX 5060 gaming PC with 32GB DDR5, now $1,699",
+   "l": "https://www.tomshardware.com/desktops/gaming-pcs/score-a-usd300-saving-on-this-all-white-rtx-5060-gaming-pc-with-32gb-ddr5-now-usd1-699-liquid-cooled-abs-rig-ships-with-an-exclusive-20-core-intel-cpu-and-a-1tb-ssd",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1797939900000
+  },
+  {
    "t": "Kia takes its electric hatch to the dark side with the new Black Edition",
    "l": "https://electrek.co/2026/12/21/kia-takes-electric-hatch-dark-side-new-black-edition/",
    "s": "Electrek",
@@ -8,32 +36,11 @@
    "ts": 1797889956000
   },
   {
-   "t": "3D Printing the FDM Version of Wax Audio Cylinders",
-   "l": "https://hackaday.com/2026/12/21/3d-printing-the-fdm-version-of-wax-audio-cylinders/",
-   "s": "Hackaday",
-   "c": "3D",
-   "ts": 1797886820000
-  },
-  {
    "t": "Kia’s electric vans are about to get even smarter",
    "l": "https://electrek.co/2026/12/21/kias-electric-vans-smarter/",
    "s": "Electrek",
    "c": "Elbil",
    "ts": 1797871787000
-  },
-  {
-   "t": "Questioning the Food Safety Aspects of 3D Printed Objects",
-   "l": "https://hackaday.com/2026/12/21/questioning-the-food-safety-aspects-of-3d-printed-objects/",
-   "s": "Hackaday",
-   "c": "3D",
-   "ts": 1797870601000
-  },
-  {
-   "t": "The AirPods Max 2 are still down to their lowest price",
-   "l": "https://www.theverge.com/gadgets/1060151/airpods-max-2-apple-pixel-watch-pc-amd-cpu-ram-deal-sale",
-   "s": "The Verge",
-   "c": "Ljud",
-   "ts": 1797867744000
   },
   {
    "t": "Score 32GB of DDR5 for $294 in this 9800X3D barebones bundle, $145 cheaper than buying it separately",
@@ -76,29 +83,8 @@
    "s": "Tom's Hardware",
    "c": "3D",
    "ts": 1797778200000
-  },
-  {
-   "t": "Redditor says a stranger keeps remotely hijacking their 3D printer, starting rogue Christmas prints",
-   "l": "https://www.tomshardware.com/3d-printing/redditor-says-a-stranger-keeps-hijacking-their-3d-printer-creality-k2-combo-factory-reset-fails-to-stop-rogue-christmas-prints-blocking-alibaba-cloud-buys-eight-quiet-hours",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1797775200000
-  },
-  {
-   "t": "MSI’s Doctor Doom RTX 5070 hits the U.S. at $939.99 — just $10 more than the standard Ventus 2X OC, with a 12 cm Doom figure included",
-   "l": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1797772200000
-  },
-  {
-   "t": "Elbilarna rusar – nytt försäljningsrekord i Europa",
-   "l": "https://www.m3.se/article/3316211/elbilsforsaljningen-rusar.html",
-   "s": "M3",
-   "c": "Elbil",
-   "ts": 1797521352000
   }
  ],
  "errors": [],
- "updated": 1797929610722
+ "updated": 1797957915282
 }
