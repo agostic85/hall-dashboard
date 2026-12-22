@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Roborock Saros 20 Sonic Complete – inte helt självgående",
+   "l": "https://www.sweclockers.com/artikel/43567-roborock-saros-20-sonic-complete-inte-helt-sjalvgaende",
+   "s": "SweClockers",
+   "c": "Hem",
+   "ts": 1797962400000
+  },
+  {
    "t": "3D Printing a Proper Train",
    "l": "https://hackaday.com/2026/12/22/3d-printing-a-proper-train/",
    "s": "Hackaday",
@@ -13,13 +20,6 @@
    "s": "Feber",
    "c": "Hem",
    "ts": 1797946200000
-  },
-  {
-   "t": "The smart home in 2026 was all talk",
-   "l": "https://www.theverge.com/tech/1059427/the-smart-home-in-2026-was-all-talk",
-   "s": "The Verge",
-   "c": "Hem",
-   "ts": 1797940800000
   },
   {
    "t": "Score a $300 saving on this all-white RTX 5060 gaming PC with 32GB DDR5, now $1,699",
@@ -76,15 +76,8 @@
    "s": "Tom's Hardware",
    "c": "3D",
    "ts": 1797793200000
-  },
-  {
-   "t": "Dev makes a better Bambu Lab print watcher that doesn’t use AI to stop failed prints",
-   "l": "https://www.tomshardware.com/3d-printing/dev-makes-a-better-bambu-lab-print-watcher-that-doesnt-use-ai-to-stop-failed-prints-3d-print-monitor-uses-simulated-g-code-and-computer-vision-to-match-real-world-geometry",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1797778200000
   }
  ],
  "errors": [],
- "updated": 1797957915282
+ "updated": 1797976635536
 }
