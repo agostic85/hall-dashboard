@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "t": "Kia takes its electric hatch to the dark side with the new Black Edition",
+   "l": "https://electrek.co/2026/12/21/kia-takes-electric-hatch-dark-side-new-black-edition/",
+   "s": "Electrek",
+   "c": "Elbil",
+   "ts": 1797889956000
+  },
+  {
+   "t": "3D Printing the FDM Version of Wax Audio Cylinders",
+   "l": "https://hackaday.com/2026/12/21/3d-printing-the-fdm-version-of-wax-audio-cylinders/",
+   "s": "Hackaday",
+   "c": "3D",
+   "ts": 1797886820000
+  },
+  {
    "t": "Kia’s electric vans are about to get even smarter",
    "l": "https://electrek.co/2026/12/21/kias-electric-vans-smarter/",
    "s": "Electrek",
@@ -85,13 +99,6 @@
    "ts": 1797772200000
   },
   {
-   "t": "Save up to 39% on a new Elegoo 3D printer before the holidays, starting from $159",
-   "l": "https://www.tomshardware.com/3d-printing/save-up-to-39-percent-on-a-new-elegoo-3d-printer-before-the-holidays-starting-from-usd159-score-christmas-sale-discounts-on-top-resin-and-fdm-models-with-extra-savings-on-bundles-and-consumables",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1797688800000
-  },
-  {
    "t": "Elbilarna rusar – nytt försäljningsrekord i Europa",
    "l": "https://www.m3.se/article/3316211/elbilsforsaljningen-rusar.html",
    "s": "M3",
@@ -104,15 +111,8 @@
    "s": "Bambu Lab",
    "c": "3D",
    "ts": 1797492593000
-  },
-  {
-   "t": "Kia’s new EV9 Eclipse adds stealthy styling and premium upgrades",
-   "l": "https://electrek.co/2026/12/16/kias-new-ev9-eclipse-adds-stealthy-styling-premium-upgrades/",
-   "s": "Electrek",
-   "c": "Elbil",
-   "ts": 1797448157000
   }
  ],
  "errors": [],
- "updated": 1797879388532
+ "updated": 1797902672029
 }
