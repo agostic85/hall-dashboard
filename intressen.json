@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Kia has a hit on its hands with the PV5, and its electric van lineup is about to grow",
+   "l": "https://electrek.co/2026/12/23/kia-hit-pv5-electric-van-lineup-about-to-grow/",
+   "s": "Electrek",
+   "c": "Elbil",
+   "ts": 1798037848000
+  },
+  {
    "t": "Flexible strips, rigid structures: how Y-zipper takes shape with 3D printing",
    "l": "https://blog.bambulab.com/flexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing/",
    "s": "Bambu Lab",
@@ -15,18 +22,18 @@
    "ts": 1798005621000
   },
   {
+   "t": "Open standards in 2026: A year of great progress",
+   "l": "https://www.openhomefoundation.org/blog/open-standards-in-2026/",
+   "s": "Home Assistant",
+   "c": "Hem",
+   "ts": 1797984001000
+  },
+  {
    "t": "Roborock Saros 20 Sonic Complete – inte helt självgående",
    "l": "https://www.sweclockers.com/artikel/43567-roborock-saros-20-sonic-complete-inte-helt-sjalvgaende",
    "s": "SweClockers",
    "c": "Hem",
    "ts": 1797962400000
-  },
-  {
-   "t": "Philips Hue kan snart få en utomhuskontakt",
-   "l": "https://feber.se/pryl/philips-hue-kan-snart-fa-en-utomhuskontakt/501125/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Hem",
-   "ts": 1797946200000
   },
   {
    "t": "Score a $300 saving on this all-white RTX 5060 gaming PC with 32GB DDR5, now $1,699",
@@ -50,13 +57,6 @@
    "ts": 1797871787000
   },
   {
-   "t": "Score 32GB of DDR5 for $294 in this 9800X3D barebones bundle, $145 cheaper than buying it separately",
-   "l": "https://www.tomshardware.com/pc-components/score-32gb-of-ddr5-for-usd294-in-this-9800x3d-barebones-bundle-usd145-cheaper-than-buying-it-separately-newegg-deal-saves-usd205-and-comes-with-an-asus-x870e-motherboard-and-a-free-usd85-msi-aio-cooler",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1797854100000
-  },
-  {
    "t": "The maker who keeps making it simpler: from laser files to $94,000 for an air monitor",
    "l": "https://blog.bambulab.com/the-maker-who-keeps-making-it-simpler-from-laser-files-to-94-000-for-an-air-monitor/",
    "s": "Bambu Lab",
@@ -76,15 +76,8 @@
    "s": "Home Assistant",
    "c": "Hem",
    "ts": 1797811201000
-  },
-  {
-   "t": "Axiloop MC8 hands-on — $1,499 eight-tool Klipper 3D printer undercuts Bambu Lab's H3C by $1,000",
-   "l": "https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1797793200000
   }
  ],
  "errors": [],
- "updated": 1798019884669
+ "updated": 1798046185714
 }
