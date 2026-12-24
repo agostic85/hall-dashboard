@@ -1,6 +1,27 @@
 {
  "items": [
   {
+   "t": "Aqara’s feature-rich smart thermostat is 25 percent off for today only",
+   "l": "https://www.theverge.com/gadgets/1062381/aqara-thermostat-hub-w200-lego-plum-blossom-deal-sale",
+   "s": "The Verge",
+   "c": "Hem",
+   "ts": 1798126200000
+  },
+  {
+   "t": "Pentagon bans US military from buying Bambu Lab, Creality, and Elegoo 3D printers",
+   "l": "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1798125600000
+  },
+  {
+   "t": "Teslas nya elbil levererade sig själv till första kunden",
+   "l": "https://www.m3.se/article/3320740/tesla-levererade-sig-till-forsta-kunden.html",
+   "s": "M3",
+   "c": "Elbil",
+   "ts": 1798109413000
+  },
+  {
    "t": "Fixture Based 3D Printing for No Supports",
    "l": "https://hackaday.com/2026/12/24/fixture-based-3d-printing-for-no-supports/",
    "s": "Hackaday",
@@ -43,13 +64,6 @@
    "ts": 1797962400000
   },
   {
-   "t": "Score a $300 saving on this all-white RTX 5060 gaming PC with 32GB DDR5, now $1,699",
-   "l": "https://www.tomshardware.com/desktops/gaming-pcs/score-a-usd300-saving-on-this-all-white-rtx-5060-gaming-pc-with-32gb-ddr5-now-usd1-699-liquid-cooled-abs-rig-ships-with-an-exclusive-20-core-intel-cpu-and-a-1tb-ssd",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1797939900000
-  },
-  {
    "t": "Kia takes its electric hatch to the dark side with the new Black Edition",
    "l": "https://electrek.co/2026/12/21/kia-takes-electric-hatch-dark-side-new-black-edition/",
    "s": "Electrek",
@@ -86,5 +100,5 @@
   }
  ],
  "errors": [],
- "updated": 1798107716171
+ "updated": 1798134230110
 }
