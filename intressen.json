@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Fixture Based 3D Printing for No Supports",
+   "l": "https://hackaday.com/2026/12/24/fixture-based-3d-printing-for-no-supports/",
+   "s": "Hackaday",
+   "c": "3D",
+   "ts": 1798102807000
+  },
+  {
    "t": "Kia has a hit on its hands with the PV5, and its electric van lineup is about to grow",
    "l": "https://electrek.co/2026/12/23/kia-hit-pv5-electric-van-lineup-about-to-grow/",
    "s": "Electrek",
@@ -79,5 +86,5 @@
   }
  ],
  "errors": [],
- "updated": 1798046185714
+ "updated": 1798107716171
 }
