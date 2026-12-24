@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "t": "3D Printer Music Just in Time for the Holidays",
+   "l": "https://hackaday.com/2026/12/24/3d-printer-music-just-in-time-for-the-holidays/",
+   "s": "Hackaday",
+   "c": "3D",
+   "ts": 1798140628000
+  },
+  {
+   "t": "Hyundai’s new IONIQ P EV spotted with a big screen and a high-tech cabin [Video]",
+   "l": "https://electrek.co/2026/12/24/hyundai-ioniq-p-ev-spotted-big-screen-high-tech-cabin/",
+   "s": "Electrek",
+   "c": "Elbil",
+   "ts": 1798137601000
+  },
+  {
    "t": "Aqara’s feature-rich smart thermostat is 25 percent off for today only",
    "l": "https://www.theverge.com/gadgets/1062381/aqara-thermostat-hub-w200-lego-plum-blossom-deal-sale",
    "s": "The Verge",
@@ -100,5 +114,5 @@
   }
  ],
  "errors": [],
- "updated": 1798134230110
+ "updated": 1798152813939
 }
