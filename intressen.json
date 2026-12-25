@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Sveriges billigaste elbilar – så bra (och dåliga) är de",
+   "l": "https://www.m3.se/article/2831584/billiga-elbilar-test.html",
+   "s": "M3",
+   "c": "Elbil",
+   "ts": 1798182000000
+  },
+  {
    "t": "3D Printer Music Just in Time for the Holidays",
    "l": "https://hackaday.com/2026/12/24/3d-printer-music-just-in-time-for-the-holidays/",
    "s": "Hackaday",
@@ -34,13 +41,6 @@
    "s": "M3",
    "c": "Elbil",
    "ts": 1798109413000
-  },
-  {
-   "t": "Fixture Based 3D Printing for No Supports",
-   "l": "https://hackaday.com/2026/12/24/fixture-based-3d-printing-for-no-supports/",
-   "s": "Hackaday",
-   "c": "3D",
-   "ts": 1798102807000
   },
   {
    "t": "Kia has a hit on its hands with the PV5, and its electric van lineup is about to grow",
@@ -114,5 +114,5 @@
   }
  ],
  "errors": [],
- "updated": 1798152813939
+ "updated": 1798194625000
 }
