@@ -1,18 +1,18 @@
 {
  "items": [
   {
+   "t": "Egg Boy Color Was Designed to Crack a Smile No Matter the Size",
+   "l": "https://hackaday.com/2026/12/25/egg-boy-color-was-designed-to-crack-a-smile-no-matter-the-size/",
+   "s": "Hackaday",
+   "c": "Hem",
+   "ts": 1798210849000
+  },
+  {
    "t": "Sveriges billigaste elbilar – så bra (och dåliga) är de",
    "l": "https://www.m3.se/article/2831584/billiga-elbilar-test.html",
    "s": "M3",
    "c": "Elbil",
    "ts": 1798182000000
-  },
-  {
-   "t": "3D Printer Music Just in Time for the Holidays",
-   "l": "https://hackaday.com/2026/12/24/3d-printer-music-just-in-time-for-the-holidays/",
-   "s": "Hackaday",
-   "c": "3D",
-   "ts": 1798140628000
   },
   {
    "t": "Hyundai’s new IONIQ P EV spotted with a big screen and a high-tech cabin [Video]",
@@ -114,5 +114,5 @@
   }
  ],
  "errors": [],
- "updated": 1798194625000
+ "updated": 1798220710329
 }
