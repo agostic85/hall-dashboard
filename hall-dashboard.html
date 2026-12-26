@@ -505,7 +505,6 @@ var CONFIG = {
     door:     'ce3e36b0-7da7-4dc0-b97a-e94936c25b36', // Ytterdörr
     doorbell: 'c9f89bb3-8160-4d6b-8316-8f09f6baf019', // Doorbell G4
     x2d:      '7002182a-58f0-4986-86a3-c8a67ae0a9a7', // Bambu X2D
-    u1:       'a73ec2f2-9bc4-4032-8fa5-ff5df9fd91ad', // Snapmaker U1
     p3c:      'fe27bc94-cb6f-4728-a939-333d1fa967e8'  // Bambu P3C
   },
   // Skrivarkameror: go2rtc i Docker på Monstret. Kräver att Monstret är igång och att Fully Kiosk tillåter blandat innehåll
@@ -836,11 +835,6 @@ function _unusedPrinters(){
   h += '<div class="app-row'+(xRun?' run':(pr===100?' done':''))+'"><span class="ai">'+icon('printer')+'</span><span class="an">X2D'+
        (xRun?'<div class="pbar"><b style="width:'+pr+'%"></b></div>':'')+'</span>'+
        '<span class="as">'+(xRun? pr+' % · '+rem : pr===100?'Klar':'Ledig')+'</span></div>';
-  var u = CONFIG.printers.u1, us = v(u,'printer_status'), up = v(u,'printer_job_progress')||0;
-  var uRun = us && /print/i.test(us);
-  h += '<div class="app-row'+(uRun?' run':'')+'"><span class="ai">'+icon('printer')+'</span><span class="an">Snapmaker U1'+
-       (uRun?'<div class="pbar"><b style="width:'+up+'%"></b></div>':'')+'</span>'+
-       '<span class="as">'+(uRun? num(up,0)+' %' : us==='disconnected'?'Frånkopplad':(us||'–'))+'</span></div>';
   return h;
 }
 
@@ -1035,13 +1029,6 @@ function bambuInfo(nm, id, cam){
     rem:remMin(rem), layers:String(v(id,'bambu_print_layers')||'').replace(/\s*\/\s*/,' / '),
     temps:[['Munst.',v(id,'measure_temperature.nozzle')],['Bädd',v(id,'measure_temperature.bed')],['Kam.',v(id,'measure_temperature.chamber')]]};
 }
-function u1Info(){
-  var id = D.u1, us = String(v(id,'printer_status')||'').toLowerCase(), p = v(id,'printer_job_progress')||0; if(p>0 && p<=1) p *= 100;
-  var map = {printing:'Skriver', paused:'Pausad', idle:'Ledig', standby:'Ledig', ready:'Ledig', complete:'Klar', completed:'Klar', finished:'Klar', error:'Fel', disconnected:'Frånkopplad', cancelled:'Avbruten'};
-  var eta = v(id,'printer_job_eta');
-  return {nm:'Snapmaker U1', cam:'u1', run:us==='printing', st:map[us]||(us||'–'), pct:p, rem: eta>0 ? eta : null, layers:String(v(id,'printer_job_layer')||''),
-    temps:[['Hotend',v(id,'printer_hotend_temperature')],['Bädd',v(id,'printer_bed_temperature')],['Kam.',v(id,'measure_temperature.temperature_sensor_cavity')]]};
-}
 /* Kameraspelare: go2rtc MSE över WebSocket (samma protokoll som go2rtc:s egen video-rtc.js).
    Vi lägger själva in videobitarna i bufferten och håller alltid uppspelningen nära live, så bilden aldrig
    kan fastna och loopa på gammal buffert. Kopplar upp på nytt vid avbrott, stillastående bild och när fönstret syns igen. */
@@ -1115,7 +1102,7 @@ function camEl(key){ return camPlayer(key, CONFIG.camUrl); }
 function camFull(){ var f = document.fullscreenElement || document.webkitFullscreenElement; return f && f.closest && f.closest('.pcam') ? f : null; }
 function renderPrn(){
   var el = $('prn'), nw = $('news'); if(!el || camFull()) return;
-  var all = [bambuInfo('Bambu X2D', D.x2d, 'x2d'), u1Info(), bambuInfo('Bambu P3C', D.p3c, 'p3c')];
+  var all = [bambuInfo('Bambu X2D', D.x2d, 'x2d'), bambuInfo('Bambu P3C', D.p3c, 'p3c')];
   var run = all.filter(function(p){ return p.run; });
   if(!run.length){
     if(prnShown){ prnShown = false; el.style.display = 'none'; el.innerHTML = ''; nw.style.display = ''; renderNews(); }
@@ -1125,7 +1112,7 @@ function renderPrn(){
   if(!prnShown){ prnShown = true; nw.style.display = 'none'; el.style.display = ''; }
   if(run.length > 1 && Date.now() - prnSwap > 20000){ prnIdx++; prnSwap = Date.now(); }   /* flera skriver: växla var 20:e sekund */
   var p = run[prnIdx % run.length], pct = Math.round(p.pct);
-  var others = all.filter(function(o){ return o !== p; }).map(function(o){ return o.nm.replace('Bambu ','').replace('Snapmaker ','')+' '+(o.run ? o.st.toLowerCase()+' '+Math.round(o.pct)+' %' : o.st.toLowerCase()); }).join(' · ');
+  var others = all.filter(function(o){ return o !== p; }).map(function(o){ return o.nm.replace('Bambu ','')+' '+(o.run ? o.st.toLowerCase()+' '+Math.round(o.pct)+' %' : o.st.toLowerCase()); }).join(' · ');
   var h = '<div class="head"><h2>'+icon('printer')+'3D-skrivare · '+esc(p.nm)+'</h2><span class="prn-st">'+(run.length>1?(prnIdx%run.length+1)+'/'+run.length+' · ':'')+esc(p.st)+'</span></div>'+
     '<div class="prn-grid">'+(p.cam ? '<div class="pcam" data-cam="'+p.cam+'"></div>' : '<div class="pcam nocam"><span>Ingen kamera</span></div>')+
     '<div class="prn-info"><span class="prn-pct">'+pct+'<small>%</small></span><div class="prn-bar"><i style="width:'+pct+'%"></i></div>'+

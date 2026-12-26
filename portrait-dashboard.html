@@ -741,10 +741,11 @@ body.night #wxfx{opacity:.5}
 [data-dashboard="portrait"] #printers .pcard { display:flex; flex-direction:column; }
 [data-dashboard="portrait"] #printers .pcard .printer { padding:0; flex:1; }
 /* Tre skrivare: en egen helbreddsrad med tre kort i stället för att bryta 2-kolumnsrutnätet */
-[data-dashboard="portrait"] main > .col > #printers.three { display:grid; grid-column:1 / -1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); background:none; border:0; padding:0; border-radius:0; overflow:visible; }
-[data-dashboard="portrait"] #printers.three::before { display:none; }
+[data-dashboard="portrait"] main > .col > #printers.cards { display:grid; grid-column:1 / -1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); background:none; border:0; padding:0; border-radius:0; overflow:visible; }
+[data-dashboard="portrait"] #printers.cards::before { display:none; }
 [data-dashboard="portrait"] #printers.one { grid-auto-flow:row dense; }
-[data-dashboard="portrait"] #printers.one .pcam { max-height:none; }
+[data-dashboard="portrait"] #printers.cards .pcam { max-height:none; aspect-ratio:3/2; }
+[data-dashboard="portrait"] #printers.cards.one .pcam { aspect-ratio:16/9; }
 [data-dashboard="portrait"] #printers.one .pcard:not(:has(.run)) .pidle .ps { font-size:2rem; }
 .pcam { position:relative; aspect-ratio:16/9; max-height:24rem; border-radius:.7rem; overflow:hidden; background:#07090c; flex:none; }
 .pcam video::-internal-media-controls-overlay-cast-button { display:none; }
@@ -752,10 +753,10 @@ body.night #wxfx{opacity:.5}
 .pcam video:fullscreen { object-fit:contain; background:#000; cursor:zoom-out; }
 .pcam video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
 .pcam.err::after { content:"Ingen kamerabild"; position:absolute; inset:0; display:grid; place-items:center; color:var(--faint); font-size:.85rem; }
-[data-dashboard="portrait"] #printers.three .ptiles { grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:.3rem; }
-[data-dashboard="portrait"] #printers.three .ptiles div { padding:.3rem .4rem; }
-[data-dashboard="portrait"] #printers.three .pbig .pp { font-size:2.9rem; }
-[data-dashboard="portrait"] #printers.three .pbig .pr b { font-size:1.6rem; }
+[data-dashboard="portrait"] #printers.cards .ptiles { grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:.3rem; }
+[data-dashboard="portrait"] #printers.cards .ptiles div { padding:.3rem .4rem; }
+[data-dashboard="portrait"] #printers.cards .pbig .pp { font-size:2.9rem; }
+[data-dashboard="portrait"] #printers.cards .pbig .pr b { font-size:1.6rem; }
 /* === Porträtt rad 2: kompakt Monstret | MakerWorld === */
 [data-dashboard="portrait"] main > .col > #hw,
 [data-dashboard="portrait"] main > .col > #mw { grid-column:auto; align-self:stretch; }
@@ -1042,7 +1043,6 @@ CONFIG = {
   address: '', token: '', pollMs: 5000,
   calVar:    '752c7899-166f-4a3c-b474-3eeb5807ff15', // Homey-variabel kalender_vecka
   calNewVar: 'df3f83f2-d593-42cd-a898-68f80a8e4e8e', // Homey-variabel kalender_ny
-  u1Var:     '4326587a-6627-44d9-bd7c-c6aeffddfbfd', // Homey-variabel u1_status (flödet "Hall-dashboard: hämta U1-status (Moonraker)")
   nightFrom: 0, nightTo: 0,   // ingen nattdimning på datorn
   fcLat: 63.156, fcLon: 14.700, // position för SMHI (Torvalla) – soltider, väderanimation och 24 h-prognos
   priceArea: 'SE2', priceVat: false,
@@ -1058,10 +1058,8 @@ CONFIG = {
     charger:  '16df30ab-1360-4b5d-a109-8ed201ef2bf7', // Zaptec
     force:    '338a7b81-d0c7-4fe5-a0ee-e16881201e93', // Tvinga elbilsladdning?
     x2d:      '7002182a-58f0-4986-86a3-c8a67ae0a9a7', // Bambu X2D
-    u1:       'a73ec2f2-9bc4-4032-8fa5-ff5df9fd91ad', // Snapmaker U1
     p3c:      'fe27bc94-cb6f-4728-a939-333d1fa967e8', // Bambu P3C (ingen strömplugg)
     x2dPlug:  '2bdbcd1f-2064-4b1c-973d-69a12852ebed', // Ström X2D
-    u1Plug:   'e8e35911-cecf-45a6-ad8a-ec822c78a4f9', // Ström U1
     office:   '60af3257-4c5d-4df5-bf9f-85bd502fe11d', // Inspelning Kontor (effekt)
     pulse:    '141c1be9-3c28-409e-a4c3-62fced312fa3', // Tibber Pulse (används i demoläge)
     curtain:  'aed14cdd-fb03-4d4c-a6e9-66f3673baaf9'  // Gardin sovrum
@@ -1196,7 +1194,6 @@ var pwrArm = {};
 /* Ström-ikoner för skrivarna (egna generiska illustrationer) */
 var PICON = {
   x2d: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="xb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a505c"/><stop offset="1" stop-color="#23272f"/></linearGradient><linearGradient id="xg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4d5e" stop-opacity=".95"/><stop offset="1" stop-color="#151b24" stop-opacity=".95"/></linearGradient><linearGradient id="xp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#f08a24"/></linearGradient></defs><rect x="6" y="5" width="36" height="39" rx="3.5" fill="url(#xb)"/><rect x="6" y="5" width="36" height="7" rx="3.5" fill="#5b6270"/><rect x="8" y="7" width="32" height="3.2" rx="1.2" fill="#2a313c" opacity=".9"/><rect x="9.5" y="14" width="29" height="25.5" rx="1.6" fill="url(#xg)"/><rect x="12" y="17" width="24" height="1.4" rx=".7" fill="#7d8796"/><rect x="20" y="16" width="8" height="5.2" rx="1" fill="#d6dbe3"/><rect x="21.2" y="21.2" width="1.6" height="1.6" fill="#9aa3b1"/><rect x="25.2" y="21.2" width="1.6" height="1.6" fill="#9aa3b1"/><path d="M19.5 33h9l-1.5-7.5h-6z" fill="url(#xp)"/><rect x="12" y="33" width="24" height="2.2" rx=".6" fill="#8b929d"/><path d="M11 15.5l8 0-8 10z" fill="#fff" opacity=".10"/><rect x="21" y="41" width="6" height="1.4" rx=".7" fill="#22d3ee"/></svg>',
-  u1:  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="ub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecf1"/><stop offset="1" stop-color="#b9bfc9"/></linearGradient><linearGradient id="up" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ee8fa"/><stop offset="1" stop-color="#3a8dde"/></linearGradient></defs><rect x="6" y="4" width="36" height="34" rx="2.5" fill="#1c2129"/><rect x="6" y="4" width="36" height="34" rx="2.5" fill="none" stroke="#c6ccd5" stroke-width="2.4"/><rect x="9" y="7.5" width="5.6" height="5.2" rx="1" fill="#ff4fa3"/><rect x="16.2" y="7.5" width="5.6" height="5.2" rx="1" fill="#22d3ee"/><rect x="23.4" y="7.5" width="5.6" height="5.2" rx="1" fill="#ffd166"/><rect x="30.6" y="7.5" width="5.6" height="5.2" rx="1" fill="#f1f3f6"/><rect x="8" y="17" width="32" height="1.6" rx=".8" fill="#9aa3b1"/><rect x="20.5" y="15.6" width="7" height="5.6" rx="1" fill="#e9ecf1"/><rect x="23.2" y="21.2" width="1.6" height="1.8" fill="#9aa3b1"/><path d="M19 31h10l-1.4-6.2h-7.2z" fill="url(#up)"/><rect x="11" y="31" width="26" height="2.2" rx=".6" fill="#7d8592"/><rect x="5" y="37" width="38" height="7" rx="2.2" fill="url(#ub)"/><rect x="9" y="39" width="7" height="3" rx=".7" fill="#1c2129"/><rect x="10" y="39.8" width="5" height="1.4" rx=".4" fill="#22d3ee"/></svg>'
 };
 function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){e.classList.remove('show');},2200); }
 
@@ -1459,11 +1456,6 @@ function _unusedPrinters(){
   h += '<div class="app-row'+(xRun?' run':(pr===100?' done':''))+'"><span class="ai">'+icon('printer')+'</span><span class="an">X2D'+
        (xRun?'<div class="pbar"><b style="width:'+pr+'%"></b></div>':'')+'</span>'+
        '<span class="as">'+(xRun? pr+' % · '+rem : pr===100?'Klar':'Ledig')+'</span></div>';
-  var u = CONFIG.printers.u1, us = v(u,'printer_status'), up = v(u,'printer_job_progress')||0;
-  var uRun = us && /print/i.test(us);
-  h += '<div class="app-row'+(uRun?' run':'')+'"><span class="ai">'+icon('printer')+'</span><span class="an">Snapmaker U1'+
-       (uRun?'<div class="pbar"><b style="width:'+up+'%"></b></div>':'')+'</span>'+
-       '<span class="as">'+(uRun? num(up,0)+' %' : us==='disconnected'?'Frånkopplad':(us||'–'))+'</span></div>';
   return h;
 }
 
@@ -1772,36 +1764,6 @@ function fmtMin(m){ m = Math.round(m); return m>=60 ? Math.floor(m/60)+' h '+(m%
 function remMinutes(t){ if(t==null) return null; if(typeof t==='number') return t; var h=/(\d+)\s*h/.exec(t), m=/(\d+)\s*m/.exec(t); if(!h && !m) return null; return (h?+h[1]*60:0)+(m?+m[1]:0); }
 function fmtRem(min){ if(min==null) return '–'; min=Math.round(min); var h=Math.floor(min/60), m=min%60; return h ? h+' h '+(m<10?'0':'')+m+' min' : m+' min'; }
 function fmtDone(min){ if(min==null) return ''; var d=new Date(Date.now()+min*60000); return (d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes(); }
-/* Tid kvar för U1. Homeys printer_job_eta (minuter) räknas på förfluten tid inkl. uppvärmning och
-   kalibrering och blir därför för hög. Finns slicerns tid i filnamnet (t.ex. "…_30m50s") används den:
-   slicertid × (1 − andel klar). Annars Homeys värde. */
-var U1M = null;   /* senaste svaret från U1 (Moonraker) via Homey */
-function u1Fresh(){ return !!(U1M && !U1M.err && U1M.st === 'printing' && Date.now() - U1M.t < 3*60000); }
-/* Färskt svar från Moonraker (oavsett status). Används före Homey-enheten, som ofta fastnar på "disconnected". */
-function u1Recent(){ return !!(U1M && U1M.t && Date.now() - U1M.t < 3*60000); }
-function loadU1(){
-  if(DEMO || !CONFIG.u1Var) return;
-  api('GET','/manager/logic/variable/'+CONFIG.u1Var).then(function(x){
-    try{ U1M = JSON.parse(x.value || '{}'); }catch(e){ U1M = null; }
-    renderPrinters();
-  }).catch(function(){});
-}
-function u1Rem(u, pct, eta){
-  /* 1) Moonraker via Homey (samma uppskattning som Fluidd), räknas ner mellan uppdateringarna */
-  if(u1Fresh() && U1M.rem != null)
-    return Math.max(0, (U1M.rem - (Date.now() - U1M.t)/1000) / 60);
-  /* 2) slicertiden i filnamnet, 3) Homeys värde */
-  var m = /_(?:(\d+)d)?(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(String(v(u,'printer_job_name')||'').replace(/\.g?code$/i,''));
-  var tot = m && (m[1]||m[2]||m[3]||m[4]) ? (+(m[1]||0))*1440 + (+(m[2]||0))*60 + (+(m[3]||0)) + (+(m[4]||0))/60 : 0;
-  if(tot > 0 && pct > 0) return Math.max(0, tot * (1 - pct/100));
-  return eta > 0 ? eta : null;
-}
-/* U1 har fyra verktyg – visa det varmaste (det aktiva), inte bara extruder 0 */
-function u1Hot(u){
-  var t = ['printer_hotend_temperature','measure_temperature.extruder1','measure_temperature.extruder2','measure_temperature.extruder3']
-    .map(function(c){ return v(u,c); }).filter(function(x){ return typeof x === 'number'; });
-  return t.length ? Math.max.apply(null, t) : null;
-}
 function printerBlock(p){
   var pw = !portraitDashboard && p.power ? '<button class="pwr-ic'+(p.power.on?' on':'')+'" data-act="pwr" data-id="'+p.power.id+'" data-run="'+(p.run?1:0)+'" title="Ström '+p.nm+': '+(p.power.on?'på':'av')+'">'+PICON[p.power.ic]+'</button>' : '';
   if(!portraitDashboard) return '<div class="printer-control">'+pw+'<span>'+p.nm+'</span></div>';
@@ -1934,27 +1896,6 @@ function renderPrinters(){
   if(camFull()) return;   /* helskärm: rita inte om, då skulle helskärmen stängas */
   var h = '<div class="head" style="margin-bottom:0"><h2>'+icon('printer')+'3D-skrivare</h2></div>';
   h += bambuBlock('Bambu X2D', D.x2d, D.x2dPlug, 'x2d', 'x2d');
-  var u = D.u1, us = String(v(u,'printer_status')||''), up = v(u,'printer_job_progress')||0, eta = v(u,'printer_job_eta')||0;
-  if(up>0 && up<=1) up = up*100;
-  /* Moonraker via Homey-flödet går först – Homey-appens enhet tappar anslutningen och återansluter inte själv */
-  var mk = u1Recent(), uJob = String(v(u,'printer_job_name')||''), uLay = String(v(u,'printer_job_layer')||''),
-      uHot = u1Hot(u), uBed = v(u,'printer_bed_temperature'), uCav = v(u,'measure_temperature.temperature_sensor_cavity');
-  if(mk){
-    us = U1M.err ? 'disconnected' : String(U1M.st || us);
-    if(!U1M.err){
-      if(U1M.p != null) up = U1M.p;   /* samma procent som Fluidd */
-      if(U1M.fn) uJob = U1M.fn.replace(/\.g?code$/i,'');
-      if(U1M.L) uLay = (U1M.l||0)+' / '+U1M.L;
-      if(U1M.h != null) uHot = U1M.h;
-      if(U1M.b != null) uBed = U1M.b;
-      if(U1M.c != null) uCav = U1M.c;
-    }
-  }
-  var map = {printing:['run','Skriver'], paused:['','Pausad'], idle:['','Ledig'], standby:['','Ledig'], ready:['','Ledig'], complete:['done','Klar'], completed:['done','Klar'], finished:['done','Klar'], error:['','Fel'], disconnected:['off','Frånkopplad'], cancelled:['','Avbruten']};
-  var s2 = map[us.toLowerCase()] || ['', us||'–'];
-  h += printerBlock({nm:'Snapmaker U1', st:s2, run:s2[1]==='Skriver', pct:up, layers:uLay, remMin:u1Rem(u, up, eta), job:uJob.replace(/_/g,' '),
-    temps:[['Hotend',num(uHot,0)],['Bädd',num(uBed,0)],['Kammare',num(uCav,0)]],
-    w:num(v(D.u1Plug,'measure_power'),0), power:{on:!!v(D.u1Plug,'onoff'), id:D.u1Plug, ic:'u1'}, cam:(portraitDashboard && s2[1]==='Skriver') ? 'u1' : null});
   if(D.p3c && portraitDashboard) h += bambuBlock('Bambu P3C', D.p3c, null, 'x2d', 'p3c');
   if(portraitDashboard){   /* porträtt: ett eget kort per skrivare, sida vid sida */
     var tmp = document.createElement('div'); tmp.innerHTML = h; h = '';
@@ -1963,16 +1904,15 @@ function renderPrinters(){
   var keep = camDetach();
   $('printers').innerHTML = h;
   camAttach(keep);
-  $('printers').classList.toggle('three', $('printers').querySelectorAll('.printer').length > 2);
+  $('printers').classList.toggle('cards', portraitDashboard);
   /* utskrift pågår: skrivaren som skriver får bredare kolumn så kamerabilden blir större */
   var cards = Array.prototype.slice.call($('printers').querySelectorAll('.pcard')), runC = cards.filter(function(c){ return c.querySelector('.printer.run'); });
-  var one = cards.length > 2 && runC.length === 1;
+  var one = cards.length > 1 && runC.length === 1;
   $('printers').classList.toggle('one', one);
-  if(one){   /* en skriver: stort kort till vänster (två rader högt), de lediga staplade till höger */
-    $('printers').style.gridTemplateColumns = 'minmax(0,2.6fr) minmax(0,1fr)';
-    cards.forEach(function(c){ var r = c === runC[0]; c.style.gridColumn = r ? '1' : '2'; c.style.gridRow = r ? '1 / span 2' : ''; });
+  if(one){   /* en skriver: brett kort med stor kamera, den lediga smal bredvid */
+    $('printers').style.gridTemplateColumns = cards[0] === runC[0] ? 'minmax(0,2.2fr) minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,2.2fr)';
   } else {
-    $('printers').style.gridTemplateColumns = cards.length > 2 ? cards.map(function(c){ return c.querySelector('.printer.run') ? 'minmax(0,2.2fr)' : 'minmax(0,1fr)'; }).join(' ') : '';
+    $('printers').style.gridTemplateColumns = '';   /* båda skriver eller båda lediga: lika breda */
   }
   $('printers').classList.toggle('both', $('printers').querySelectorAll('.printer.run').length > 1);   /* båda skriver: lite tätare */
 }
@@ -2576,7 +2516,6 @@ renderClock(); setInterval(renderClock, 10000);
 setInterval(function(){ var r = function(){ return Math.round(Math.random()*6-3); }; document.querySelector('.app').style.transform = 'translate('+r()+'px,'+r()+'px)'; }, 3*60*1000);
 render(); poll(); setInterval(poll, CONFIG.pollMs);
 loadPrinterStatus(); setInterval(loadPrinterStatus, 5000);
-loadU1(); setInterval(loadU1, 20*1000);
 if(portraitDashboard){
   hwPoll(); setInterval(hwPoll, 2000);
   mwPoll(); setInterval(mwPoll, 60*1000);
