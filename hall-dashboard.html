@@ -309,6 +309,9 @@ html{background:#0d1015}
 .prn{flex:1 1 auto;display:flex;flex-direction:column}
 .prn-st{font-size:.75rem;padding:.15rem .55rem;border-radius:99px;background:rgba(34,211,238,.15);color:#22d3ee}
 .prn-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.35fr 1fr;gap:.8rem}
+.camsel{position:absolute;left:.6rem;bottom:.6rem;z-index:2;display:flex;gap:.25rem;padding:.25rem;border-radius:99px;background:rgba(7,9,12,.72)}
+.camsel button{border:0;border-radius:99px;background:none;color:#c9d1dc;font-family:inherit;font-weight:600;font-size:1rem;line-height:1;padding:.6rem .95rem;cursor:pointer}
+.camsel button.on{background:#22d3ee;color:#05080b}
 .pcam{position:relative;border-radius:.7rem;overflow:hidden;background:#07090c;min-height:9rem;cursor:zoom-in}
 .pcam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pcam video::-internal-media-controls-overlay-cast-button{display:none}
@@ -597,6 +600,29 @@ function v(id, cap){
   var l = LOCAL[id]; if(l && Date.now()-l.at < 45000 && l.c[cap] != null) return l.c[cap];
   var s = state[id]; return s ? s[cap] : undefined;
 }
+/* Val av kamera (P3C: 4 = kammare, 5 = BirdsEye). Skrivaren har bara en livebild, så bytet gäller alla som tittar,
+   även Bambu Studio. go2rtc-strömmen cam_<skrivare>_<id> skickar bytet via containern bambu-status på Monstret. */
+var CAMSEL = {}, CAMNAME = {4:'Kammare', 5:'BirdsEye'};
+function camSelHtml(k){
+  var s = CAMSEL[k]; if(!s || !s.cams || s.cams.length < 2) return '';
+  var cur = s.want || s.cam;
+  return '<div class="camsel">'+s.cams.map(function(i){ return '<button type="button" class="'+(i===cur?'on':'')+'" data-camsel="'+k+'" data-id="'+i+'">'+(CAMNAME[i]||'Kamera '+i)+'</button>'; }).join('')+'</div>';
+}
+function camSelStatus(k, p){   /* från status.json */
+  var s = CAMSEL[k] || (CAMSEL[k] = {}), old = s.cam;
+  s.cams = p.cams || []; s.cam = p.cam;
+  if(s.want && (s.want === s.cam || Date.now() - s.at > 12000)) s.want = 0;
+  if(old && s.cam && old !== s.cam && CAMS[k]) CAMS[k].load();   /* bytt här, i Studio eller på en annan skärm: ny ström */
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-camsel]'); if(!b) return;
+  e.stopPropagation(); e.preventDefault();
+  var k = b.dataset.camsel, i = +b.dataset.id, s = CAMSEL[k]; if(!s || i === (s.want || s.cam)) return;
+  s.want = i; s.at = Date.now();
+  if(CAMS[k]) CAMS[k].close();   /* släpp strömmen medan skrivaren byter; den öppnas igen när bytet syns i statusen */
+  fetch(CONFIG.camUrl+'/api/frame.jpeg?src=cam_'+k+'_'+i+'&t='+Date.now(), {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; }).catch(function(){ s.want = 0; if(CAMS[k]) CAMS[k].load(); });
+  renderPrn(); setTimeout(loadPrinterStatus, 2500); setTimeout(loadPrinterStatus, 4500);
+}, true);
 function loadPrinterStatus(){
   if(DEMO || !window.fetch) return;
   fetch(CONFIG.camUrl+'/status.json?'+Date.now(), {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
@@ -604,7 +630,8 @@ function loadPrinterStatus(){
     localT = j.t;
     var ids = {x2d:D.x2d, p3c:D.p3c};
     Object.keys(ids).forEach(function(k){
-      var p = j.printers && j.printers[k], id = ids[k]; if(!p || !p.ok){ delete LOCAL[id]; return; }
+      var p = j.printers && j.printers[k], id = ids[k]; if(!p || !p.ok){ delete LOCAL[id]; delete CAMSEL[k]; return; }
+      camSelStatus(k, p);
       LOCAL[id] = {at:Date.now(), c:{local_state:p.state, bambu_progress_percentage:p.pct, bambu_progress_time_remaining:p.rem==null?null:p.rem+' min',
         bambu_print_layers:p.total>0?(p.layer||0)+' / '+p.total:null, 'measure_temperature.nozzle':p.noz, 'measure_temperature.nozzle_target':p.nozt,
         'measure_temperature.bed':p.bed, 'measure_temperature.bed_target':p.bedt, 'measure_temperature.chamber':p.ch}};
@@ -1114,7 +1141,7 @@ function renderPrn(){
   var p = run[prnIdx % run.length], pct = Math.round(p.pct);
   var others = all.filter(function(o){ return o !== p; }).map(function(o){ return o.nm.replace('Bambu ','')+' '+(o.run ? o.st.toLowerCase()+' '+Math.round(o.pct)+' %' : o.st.toLowerCase()); }).join(' · ');
   var h = '<div class="head"><h2>'+icon('printer')+'3D-skrivare · '+esc(p.nm)+'</h2><span class="prn-st">'+(run.length>1?(prnIdx%run.length+1)+'/'+run.length+' · ':'')+esc(p.st)+'</span></div>'+
-    '<div class="prn-grid">'+(p.cam ? '<div class="pcam" data-cam="'+p.cam+'"></div>' : '<div class="pcam nocam"><span>Ingen kamera</span></div>')+
+    '<div class="prn-grid">'+(p.cam ? '<div class="pcam" data-cam="'+p.cam+'">'+camSelHtml(p.cam)+'</div>' : '<div class="pcam nocam"><span>Ingen kamera</span></div>')+
     '<div class="prn-info"><span class="prn-pct">'+pct+'<small>%</small></span><div class="prn-bar"><i style="width:'+pct+'%"></i></div>'+
     '<div class="prn-rem"><b>'+fmtRemH(p.rem)+'</b> kvar</div><div class="sub">Klar '+fmtDoneH(p.rem)+'</div>'+(p.layers?'<div class="sub">Lager '+esc(p.layers)+'</div>':'')+
     '<div class="prn-t">'+p.temps.map(function(t){ return '<span>'+t[0]+' <b>'+num(t[1],0)+'°</b></span>'; }).join('')+'</div>'+
