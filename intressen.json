@@ -1,11 +1,25 @@
 {
  "items": [
   {
-   "t": "Egg Boy Color Was Designed to Crack a Smile No Matter the Size",
-   "l": "https://hackaday.com/2026/12/25/egg-boy-color-was-designed-to-crack-a-smile-no-matter-the-size/",
-   "s": "Hackaday",
-   "c": "Hem",
-   "ts": 1798210849000
+   "t": "Morpho UV desktop 3D printer review: Bigger, vibrant prints with less odor",
+   "l": "https://www.tomshardware.com/3d-printing/morpho-uv-desktop-3d-printer-review-bigger-vibrant-prints-with-less-odor",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1798300800000
+  },
+  {
+   "t": "Nvidia engineer rejects free GeForce GPU-sharing driver for the Linux kernel, calls its developer’s email ‘nonsensical LLM word salad’",
+   "l": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1798287300000
+  },
+  {
+   "t": "3D printer running Doom 3 at 30 FPS is a different kind of 3DBenchy",
+   "l": "https://www.tomshardware.com/3d-printing/3d-printer-running-doom-3-at-30-fps-is-a-different-kind-of-3dbenchy-snapmakers-arm-mali-g52-gpu-powers-built-in-480-x-320-display-quake-iii-and-diablo-also-playable-via-usb-controller",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1798282800000
   },
   {
    "t": "Sveriges billigaste elbilar – så bra (och dåliga) är de",
@@ -93,5 +107,5 @@
   }
  ],
  "errors": [],
- "updated": 1798279035958
+ "updated": 1798302269197
 }
