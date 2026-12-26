@@ -591,7 +591,28 @@ var pollBusy = false, pollFails = 0;   // ingen dubbelpollning, felmeddelande f�
 var D = CONFIG.dev;
 
 function $(id){ return document.getElementById(id); }
-function v(id, cap){ var s = state[id]; return s ? s[cap] : undefined; }
+/* Bambu-status direkt från skrivarna: containern "bambu-status" på Monstret skriver status.json som go2rtc delar ut.
+   Färska lokala värden går före Homeys. Saknas de i 45 s (Monstret av, skrivaren av) används Homey som förut. */
+var LOCAL = {}, localT = 0;
+function v(id, cap){
+  var l = LOCAL[id]; if(l && Date.now()-l.at < 45000 && l.c[cap] != null) return l.c[cap];
+  var s = state[id]; return s ? s[cap] : undefined;
+}
+function loadPrinterStatus(){
+  if(DEMO || !window.fetch) return;
+  fetch(CONFIG.camUrl+'/status.json?'+Date.now(), {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+    if(!j || j.t === localT) return;   /* filen uppdateras inte: låt värdena åldras */
+    localT = j.t;
+    var ids = {x2d:D.x2d, p3c:D.p3c};
+    Object.keys(ids).forEach(function(k){
+      var p = j.printers && j.printers[k], id = ids[k]; if(!p || !p.ok){ delete LOCAL[id]; return; }
+      LOCAL[id] = {at:Date.now(), c:{local_state:p.state, bambu_progress_percentage:p.pct, bambu_progress_time_remaining:p.rem==null?null:p.rem+' min',
+        bambu_print_layers:p.total>0?(p.layer||0)+' / '+p.total:null, 'measure_temperature.nozzle':p.noz, 'measure_temperature.nozzle_target':p.nozt,
+        'measure_temperature.bed':p.bed, 'measure_temperature.bed_target':p.bedt, 'measure_temperature.chamber':p.ch}};
+    });
+    renderPrn();
+  }).catch(function(){});
+}
 function num(n, d){ if(n==null||isNaN(n)) return '–'; return Number(n).toLocaleString('sv-SE',{maximumFractionDigits:d==null?1:d, minimumFractionDigits:0}); }
 function icon(n){ return '<svg><use href="#i-'+n+'"/></svg>'; }
 function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){e.classList.remove('show');},2200); }
@@ -1004,7 +1025,13 @@ function bambuInfo(nm, id, cam){
   var prep = !!(lay && +lay[1]===0 && +lay[2]>0 && hot && remMin(rem)>0);
   if(prep || (pr===100 && lay && +lay[1]<+lay[2] && hot && remMin(rem)>0)) pr = 0;
   var run = pr!=null && pr<100 && rem && rem!=='0 min';
-  return {nm:nm, cam:cam, run:run, st: run ? (prep ? 'Förbereder' : 'Skriver') : nt>0 ? 'Värmer' : pr===100 ? 'Klar' : (state[id] ? 'Ledig' : 'Okänd'), pct:pr||0,
+  /* Lokal status (om den finns) säger exakt vad skrivaren gör */
+  var ls = v(id,'local_state'), lsRun = {RUNNING:1,PAUSE:1,PREPARE:1,SLICING:1}[ls];
+  if(ls) run = !!lsRun;
+  if(ls==='PREPARE' || ls==='SLICING') prep = true;
+  if(prep && ls) pr = 0;
+  var runTxt = ls==='PAUSE' ? 'Pausad' : prep ? 'Förbereder' : 'Skriver', idleTxt = ls==='FAILED' ? 'Avbruten' : ls==='FINISH' ? 'Klar' : ls==='IDLE' ? 'Ledig' : null;
+  return {nm:nm, cam:cam, run:run, st: run ? runTxt : idleTxt ? idleTxt : nt>0 ? 'Värmer' : pr===100 ? 'Klar' : (state[id] ? 'Ledig' : 'Okänd'), pct:pr||0,
     rem:remMin(rem), layers:String(v(id,'bambu_print_layers')||'').replace(/\s*\/\s*/,' / '),
     temps:[['Munst.',v(id,'measure_temperature.nozzle')],['Bädd',v(id,'measure_temperature.bed')],['Kam.',v(id,'measure_temperature.chamber')]]};
 }
@@ -1099,7 +1126,7 @@ function renderPrn(){
   if(run.length > 1 && Date.now() - prnSwap > 20000){ prnIdx++; prnSwap = Date.now(); }   /* flera skriver: växla var 20:e sekund */
   var p = run[prnIdx % run.length], pct = Math.round(p.pct);
   var others = all.filter(function(o){ return o !== p; }).map(function(o){ return o.nm.replace('Bambu ','').replace('Snapmaker ','')+' '+(o.run ? o.st.toLowerCase()+' '+Math.round(o.pct)+' %' : o.st.toLowerCase()); }).join(' · ');
-  var h = '<div class="head"><h2>'+icon('printer')+'3D-skrivare · '+esc(p.nm)+'</h2><span class="prn-st">'+(run.length>1?(prnIdx%run.length+1)+'/'+run.length+' · ':'')+'Skriver</span></div>'+
+  var h = '<div class="head"><h2>'+icon('printer')+'3D-skrivare · '+esc(p.nm)+'</h2><span class="prn-st">'+(run.length>1?(prnIdx%run.length+1)+'/'+run.length+' · ':'')+esc(p.st)+'</span></div>'+
     '<div class="prn-grid">'+(p.cam ? '<div class="pcam" data-cam="'+p.cam+'"></div>' : '<div class="pcam nocam"><span>Ingen kamera</span></div>')+
     '<div class="prn-info"><span class="prn-pct">'+pct+'<small>%</small></span><div class="prn-bar"><i style="width:'+pct+'%"></i></div>'+
     '<div class="prn-rem"><b>'+fmtRemH(p.rem)+'</b> kvar</div><div class="sub">Klar '+fmtDoneH(p.rem)+'</div>'+(p.layers?'<div class="sub">Lager '+esc(p.layers)+'</div>':'')+
@@ -1587,6 +1614,7 @@ if(DEMO){ setConn('demo','Demoläge'); for(var k=0;k<40;k++){ poll(); } }
 else setConn('', 'Ansluter…');
 renderClock(); setInterval(renderClock, 10000);
 render(); poll(); setInterval(poll, CONFIG.pollMs);
+loadPrinterStatus(); setInterval(loadPrinterStatus, 5000);
 loadPrices(); setInterval(loadPrices, 15*60*1000);
 loadCal(); setInterval(loadCal, 60*1000);
 loadFc(); setInterval(loadFc, 30*60*1000);

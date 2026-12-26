@@ -1168,7 +1168,28 @@ var pollBusy = false, pollFails = 0;   // ingen dubbelpollning, felmeddelande f�
 var D = CONFIG.dev;
 
 function $(id){ return document.getElementById(id); }
-function v(id, cap){ var s = state[id]; return s ? s[cap] : undefined; }
+/* Bambu-status direkt från skrivarna: containern "bambu-status" på Monstret skriver status.json som go2rtc delar ut.
+   Färska lokala värden går före Homeys. Saknas de i 45 s (Monstret av, skrivaren av) används Homey som förut. */
+var LOCAL = {}, localT = 0;
+function v(id, cap){
+  var l = LOCAL[id]; if(l && Date.now()-l.at < 45000 && l.c[cap] != null) return l.c[cap];
+  var s = state[id]; return s ? s[cap] : undefined;
+}
+function loadPrinterStatus(){
+  if(DEMO || !window.fetch) return;
+  fetch(CAM_URL+'/status.json?'+Date.now(), {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+    if(!j || j.t === localT) return;   /* filen uppdateras inte: låt värdena åldras */
+    localT = j.t;
+    var ids = {x2d:D.x2d, p3c:D.p3c};
+    Object.keys(ids).forEach(function(k){
+      var p = j.printers && j.printers[k], id = ids[k]; if(!p || !p.ok){ delete LOCAL[id]; return; }
+      LOCAL[id] = {at:Date.now(), c:{local_state:p.state, bambu_progress_percentage:p.pct, bambu_progress_time_remaining:p.rem==null?null:p.rem+' min',
+        bambu_print_layers:p.total>0?(p.layer||0)+' / '+p.total:null, 'measure_temperature.nozzle':p.noz, 'measure_temperature.nozzle_target':p.nozt,
+        'measure_temperature.bed':p.bed, 'measure_temperature.bed_target':p.bedt, 'measure_temperature.chamber':p.ch}};
+    });
+    renderPrinters();
+  }).catch(function(){});
+}
 function num(n, d){ if(n==null||isNaN(n)) return '–'; return Number(n).toLocaleString('sv-SE',{maximumFractionDigits:d==null?1:d, minimumFractionDigits:0}); }
 function icon(n){ return '<svg><use href="#i-'+n+'"/></svg>'; }
 var pwrArm = {};
@@ -1898,7 +1919,13 @@ function bambuBlock(nm, x, plug, ic, cam){
   var prep = !!(lay && +lay[1]===0 && +lay[2]>0 && hot && remMinutes(rem)>0);
   if(prep || (pr===100 && lay && +lay[1]<+lay[2] && hot && remMinutes(rem)>0)) pr = 0;
   var run = pr!=null && pr<100 && rem && rem!=='0 min';
-  var st = run ? ['run', prep ? 'Förbereder' : 'Skriver'] : nt>0 ? ['run','Värmer'] : pr===100 ? ['done','Klar'] : ['','Ledig'];
+  /* Lokal status (om den finns) säger exakt vad skrivaren gör */
+  var ls = v(x,'local_state'), lsRun = {RUNNING:1,PAUSE:1,PREPARE:1,SLICING:1}[ls];
+  if(ls) run = !!lsRun;
+  if(ls==='PREPARE' || ls==='SLICING') prep = true;
+  if(prep && ls) pr = 0;
+  var runTxt = ls==='PAUSE' ? 'Pausad' : prep ? 'Förbereder' : 'Skriver', idleTxt = ls==='FAILED' ? 'Avbruten' : ls==='FINISH' ? 'Klar' : ls==='IDLE' ? 'Ledig' : null;
+  var st = run ? ['run', runTxt] : idleTxt ? [ls==='FINISH'?'done':'', idleTxt] : nt>0 ? ['run','Värmer'] : pr===100 ? ['done','Klar'] : ['','Ledig'];
   return printerBlock({nm:nm, st:st, run:run, pct:pr, layers:String(v(x,'bambu_print_layers')||'').replace(/\s*\/\s*/,' / '), remMin:remMinutes(rem),
     temps:[['Munstycke',num(v(x,'measure_temperature.nozzle'),0)],['Bädd',num(v(x,'measure_temperature.bed'),0)],['Kammare',num(v(x,'measure_temperature.chamber'),0)]],
     w: plug ? num(v(plug,'measure_power'),0) : null, power: plug ? {on:!!v(plug,'onoff'), id:plug, ic:ic} : null, cam: run ? cam : null});
@@ -2548,6 +2575,7 @@ renderClock(); setInterval(renderClock, 10000);
 /* OLED: flytta hela ytan några pixlar var 3:e minut så att statiska delar inte bränns in */
 setInterval(function(){ var r = function(){ return Math.round(Math.random()*6-3); }; document.querySelector('.app').style.transform = 'translate('+r()+'px,'+r()+'px)'; }, 3*60*1000);
 render(); poll(); setInterval(poll, CONFIG.pollMs);
+loadPrinterStatus(); setInterval(loadPrinterStatus, 5000);
 loadU1(); setInterval(loadU1, 20*1000);
 if(portraitDashboard){
   hwPoll(); setInterval(hwPoll, 2000);
