@@ -998,8 +998,13 @@ function fmtDoneH(m){ if(m==null) return '–'; var d = new Date(Date.now()+m*60
   return dd===0 ? t : dd===1 ? 'i morgon '+t : d.toLocaleDateString('sv-SE',{weekday:'short'})+' '+t; }
 function bambuInfo(nm, id, cam){
   var pr = v(id,'bambu_progress_percentage'), rem = v(id,'bambu_progress_time_remaining'), nt = v(id,'measure_temperature.nozzle_target')||0;
+  /* Homey behåller förra utskriftens procent (oftast 100) tills den nya når 1 %. Tid kvar och lager uppdateras direkt,
+     så under förberedelse och första lagren räknas procenten som 0. */
+  var lay = /(\d+)\s*\/\s*(\d+)/.exec(String(v(id,'bambu_print_layers')||'')), hot = nt>0 || (v(id,'measure_temperature.bed_target')||0)>0;
+  var prep = !!(lay && +lay[1]===0 && +lay[2]>0 && hot && remMin(rem)>0);
+  if(prep || (pr===100 && lay && +lay[1]<+lay[2] && hot && remMin(rem)>0)) pr = 0;
   var run = pr!=null && pr<100 && rem && rem!=='0 min';
-  return {nm:nm, cam:cam, run:run, st: run ? 'Skriver' : nt>0 ? 'Värmer' : pr===100 ? 'Klar' : (state[id] ? 'Ledig' : 'Okänd'), pct:pr||0,
+  return {nm:nm, cam:cam, run:run, st: run ? (prep ? 'Förbereder' : 'Skriver') : nt>0 ? 'Värmer' : pr===100 ? 'Klar' : (state[id] ? 'Ledig' : 'Okänd'), pct:pr||0,
     rem:remMin(rem), layers:String(v(id,'bambu_print_layers')||'').replace(/\s*\/\s*/,' / '),
     temps:[['Munst.',v(id,'measure_temperature.nozzle')],['Bädd',v(id,'measure_temperature.bed')],['Kam.',v(id,'measure_temperature.chamber')]]};
 }

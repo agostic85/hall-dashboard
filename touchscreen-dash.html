@@ -1715,8 +1715,13 @@ function printerBlock(p){
 }
 function renderPrinters(){
   var x = D.x2d, pr = v(x,'bambu_progress_percentage'), rem = v(x,'bambu_progress_time_remaining'), nt = v(x,'measure_temperature.nozzle_target')||0;
+  /* Homey behåller förra utskriftens procent (oftast 100) tills den nya når 1 %. Tid kvar och lager uppdateras direkt,
+     så under förberedelse och första lagren räknas procenten som 0. */
+  var lay = /(\d+)\s*\/\s*(\d+)/.exec(String(v(x,'bambu_print_layers')||'')), hot = nt>0 || (v(x,'measure_temperature.bed_target')||0)>0;
+  var prep = !!(lay && +lay[1]===0 && +lay[2]>0 && hot && remMinutes(rem)>0);
+  if(prep || (pr===100 && lay && +lay[1]<+lay[2] && hot && remMinutes(rem)>0)) pr = 0;
   var xRun = pr!=null && pr<100 && rem && rem!=='0 min';
-  var xs = xRun ? ['run','Skriver'] : nt>0 ? ['run','Värmer'] : pr===100 ? ['done','Klar'] : ['','Ledig'];
+  var xs = xRun ? ['run', prep ? 'Förbereder' : 'Skriver'] : nt>0 ? ['run','Värmer'] : pr===100 ? ['done','Klar'] : ['','Ledig'];
   var h = '<div class="head" style="margin-bottom:0"><h2>'+icon('printer')+'3D-skrivare</h2></div>';
   h += printerBlock({nm:'Bambu X2D', st:xs, run:xRun, pct:pr, layers:String(v(x,'bambu_print_layers')||'').replace(/\s*\/\s*/,' / '), remMin:remMinutes(rem),
     temps:[['Munstycke',num(v(x,'measure_temperature.nozzle'),0)],['Bädd',num(v(x,'measure_temperature.bed'),0)],['Kammare',num(v(x,'measure_temperature.chamber'),0)]],
