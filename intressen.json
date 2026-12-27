@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "MSI's RTX 5070 gaming laptop gets massive $900 price cut at Best Buy",
+   "l": "https://www.tomshardware.com/pc-components/msis-rtx-5070-gaming-laptop-gets-massive-usd900-price-cut-at-best-buy-grab-the-thin-and-light-cyborg-a15-ai-for-just-usd1-199",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1798395900000
+  },
+  {
    "t": "Morpho UV desktop 3D printer review: Bigger, vibrant prints with less odor",
    "l": "https://www.tomshardware.com/3d-printing/morpho-uv-desktop-3d-printer-review-bigger-vibrant-prints-with-less-odor",
    "s": "Tom's Hardware",
@@ -43,13 +50,6 @@
    "ts": 1798126200000
   },
   {
-   "t": "Pentagon bans US military from buying Bambu Lab, Creality, and Elegoo 3D printers",
-   "l": "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1798125600000
-  },
-  {
    "t": "Teslas nya elbil levererade sig själv till första kunden",
    "l": "https://www.m3.se/article/3320740/tesla-levererade-sig-till-forsta-kunden.html",
    "s": "M3",
@@ -83,15 +83,8 @@
    "s": "Home Assistant",
    "c": "Hem",
    "ts": 1797984001000
-  },
-  {
-   "t": "Roborock Saros 20 Sonic Complete – inte helt självgående",
-   "l": "https://www.sweclockers.com/artikel/43567-roborock-saros-20-sonic-complete-inte-helt-sjalvgaende",
-   "s": "SweClockers",
-   "c": "Hem",
-   "ts": 1797962400000
   }
  ],
  "errors": [],
- "updated": 1798332434325
+ "updated": 1798400781477
 }
