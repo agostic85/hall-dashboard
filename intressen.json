@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Så mycket räckvidd förlorar elbilarna i kylan",
+   "l": "https://www.m3.se/article/3321395/elbilar-tappar-rackvidd.html",
+   "s": "M3",
+   "c": "Elbil",
+   "ts": 1798448069000
+  },
+  {
    "t": "MSI's RTX 5070 gaming laptop gets massive $900 price cut at Best Buy",
    "l": "https://www.tomshardware.com/pc-components/msis-rtx-5070-gaming-laptop-gets-massive-usd900-price-cut-at-best-buy-grab-the-thin-and-light-cyborg-a15-ai-for-just-usd1-199",
    "s": "Tom's Hardware",
@@ -13,20 +20,6 @@
    "s": "Tom's Hardware",
    "c": "3D",
    "ts": 1798300800000
-  },
-  {
-   "t": "Nvidia engineer rejects free GeForce GPU-sharing driver for the Linux kernel, calls its developer’s email ‘nonsensical LLM word salad’",
-   "l": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1798287300000
-  },
-  {
-   "t": "3D printer running Doom 3 at 30 FPS is a different kind of 3DBenchy",
-   "l": "https://www.tomshardware.com/3d-printing/3d-printer-running-doom-3-at-30-fps-is-a-different-kind-of-3dbenchy-snapmakers-arm-mali-g52-gpu-powers-built-in-480-x-320-display-quake-iii-and-diablo-also-playable-via-usb-controller",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1798282800000
   },
   {
    "t": "Sveriges billigaste elbilar – så bra (och dåliga) är de",
@@ -43,34 +36,13 @@
    "ts": 1798137601000
   },
   {
-   "t": "Aqara’s feature-rich smart thermostat is 25 percent off for today only",
-   "l": "https://www.theverge.com/gadgets/1062381/aqara-thermostat-hub-w200-lego-plum-blossom-deal-sale",
-   "s": "The Verge",
-   "c": "Hem",
-   "ts": 1798126200000
-  },
-  {
    "t": "Teslas nya elbil levererade sig själv till första kunden",
    "l": "https://www.m3.se/article/3320740/tesla-levererade-sig-till-forsta-kunden.html",
    "s": "M3",
    "c": "Elbil",
    "ts": 1798109413000
-  },
-  {
-   "t": "Kia has a hit on its hands with the PV5, and its electric van lineup is about to grow",
-   "l": "https://electrek.co/2026/12/23/kia-hit-pv5-electric-van-lineup-about-to-grow/",
-   "s": "Electrek",
-   "c": "Elbil",
-   "ts": 1798037848000
-  },
-  {
-   "t": "Flexible strips, rigid structures: how Y-zipper takes shape with 3D printing",
-   "l": "https://blog.bambulab.com/flexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing/",
-   "s": "Bambu Lab",
-   "c": "3D",
-   "ts": 1798012784000
   }
  ],
  "errors": [],
- "updated": 1798439433598
+ "updated": 1798480092038
 }
