@@ -2432,7 +2432,7 @@ function drawMwTrend(){
   var head = '<div class="head"><h2>'+icon('cube')+'MAKERWORLD · PER DYGN</h2><span class="mwt-leg"><i class="l-dl"></i>Nedl. <i class="l-pr"></i>Utskr. <i class="l-co"></i>Sparade</span></div>';
   var D = MW && MW.days;
   if(!D || !D.length){ el.innerHTML = head + '<div class="sub">'+(MWerr ? 'Ingen kontakt med MakerWorld-tjänsten.' : 'Historiken byggs upp…')+'</div>'; return; }
-  var rows = D.slice(-14);
+  var rows = D.slice(-7);
   el.innerHTML = head + '<div id="mwtc"></div><div class="mwt-foot">Senaste 7 dygnen: <b>+'+num(rows.slice(-7).reduce(function(a,x){ return a+x.dl; },0),0)+'</b> nedladdningar · <b>+'+num(rows.slice(-7).reduce(function(a,x){ return a+x.print; },0),0)+'</b> utskrifter · <b>+'+num(rows.slice(-7).reduce(function(a,x){ return a+x.coll; },0),0)+'</b> sparade</div>';
   var box = $('mwtc'), W = box.clientWidth, H = box.clientHeight; if(!W || !H) return;
   var n = Math.max(7, rows.length), top = 14, bot = 18, ch = H-top-bot, gw = W/n;
@@ -2449,6 +2449,11 @@ function drawMwTrend(){
     s += '<text x="'+(x0+gw/2).toFixed(1)+'" y="'+(H-3)+'" text-anchor="middle" class="mwt-d">'+(r.d===ymd(new Date())?'idag':d.getDate()+'/'+(d.getMonth()+1))+'</text>';
   });
   box.innerHTML = s + '</svg>';
+  /* siffror och datum som är bredare än sin plats krymps, så att de inte krockar */
+  box.querySelectorAll('text').forEach(function(t){
+    var w = t.getBBox().width, m = t.classList.contains('mwt-d') ? gw*.7 : t.classList.contains('mwt-v2') ? gw*.23 : gw*.3, x = +t.getAttribute('x'), y = +t.getAttribute('y');
+    if(w > m){ var k = m/w; t.setAttribute('transform', 'translate('+(x*(1-k)).toFixed(2)+' '+(y*(1-k)).toFixed(2)+') scale('+k.toFixed(3)+')'); }
+  });
 }
 
 /* ===================== Mina intressen (intressen.json, uppdateras av GitHub Action varje timme) ===================== */
