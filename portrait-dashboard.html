@@ -2451,7 +2451,7 @@ function drawMwTrend(){
   box.innerHTML = s + '</svg>';
   /* siffror och datum som är bredare än sin plats krymps, så att de inte krockar */
   box.querySelectorAll('text').forEach(function(t){
-    var w = t.getBBox().width, m = t.classList.contains('mwt-d') ? gw*.7 : t.classList.contains('mwt-v2') ? gw*.23 : gw*.3, x = +t.getAttribute('x'), y = +t.getAttribute('y');
+    var w = t.getBBox().width, m = t.classList.contains('mwt-d') ? gw*.7 : t.classList.contains('mwt-v2') ? gw*.25 : gw*.48, x = +t.getAttribute('x'), y = +t.getAttribute('y');
     if(w > m){ var k = m/w; t.setAttribute('transform', 'translate('+(x*(1-k)).toFixed(2)+' '+(y*(1-k)).toFixed(2)+') scale('+k.toFixed(3)+')'); }
   });
 }
