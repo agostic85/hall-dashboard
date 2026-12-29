@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "t": "Bästa elbil: Stort test av 50+ eldrivna modeller",
+   "l": "https://www.m3.se/article/1860897/basta-elbil-test.html",
+   "s": "M3",
+   "c": "Elbil",
+   "ts": 1798524420000
+  },
+  {
    "t": "US Navy highlights benefits of shipboard 3D printing for mission readiness — onboard workshops can make critical parts in hours, avoiding weeks-long waits for t",
    "l": "https://www.tomshardware.com/3d-printing/us-navy-highlights-benefits-of-shipboard-3d-printing-for-mission-readiness-onboard-workshops-can-make-critical-parts-in-hours-avoiding-weeks-long-waits-for-traditional-logistics-supply-chains",
    "s": "Tom's Hardware",
@@ -58,5 +65,5 @@
   }
  ],
  "errors": [],
- "updated": 1798509214354
+ "updated": 1798536865714
 }
