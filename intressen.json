@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "t": "LG teases the world's lightest 3.46-pound 17-inch RTX 5060 laptop",
+   "l": "https://www.tomshardware.com/laptops/gaming-laptops/lg-teases-the-worlds-lightest-3-46-pound-17-inch-rtx-5060-laptop-it-weighs-less-than-a-14-inch-razer-blade",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1798557941000
+  },
+  {
+   "t": "South Korea emerges as a new route for RTX 5090 smuggling into China, triples prices to $12,000",
+   "l": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1798545600000
+  },
+  {
    "t": "Bästa elbil: Stort test av 50+ eldrivna modeller",
    "l": "https://www.m3.se/article/1860897/basta-elbil-test.html",
    "s": "M3",
@@ -8,7 +22,7 @@
    "ts": 1798524420000
   },
   {
-   "t": "US Navy highlights benefits of shipboard 3D printing for mission readiness — onboard workshops can make critical parts in hours, avoiding weeks-long waits for t",
+   "t": "US Navy highlights benefits of shipboard 3D printing for mission readiness",
    "l": "https://www.tomshardware.com/3d-printing/us-navy-highlights-benefits-of-shipboard-3d-printing-for-mission-readiness-onboard-workshops-can-make-critical-parts-in-hours-avoiding-weeks-long-waits-for-traditional-logistics-supply-chains",
    "s": "Tom's Hardware",
    "c": "3D",
@@ -55,15 +69,8 @@
    "s": "Electrek",
    "c": "Elbil",
    "ts": 1798137601000
-  },
-  {
-   "t": "Teslas nya elbil levererade sig själv till första kunden",
-   "l": "https://www.m3.se/article/3320740/tesla-levererade-sig-till-forsta-kunden.html",
-   "s": "M3",
-   "c": "Elbil",
-   "ts": 1798109413000
   }
  ],
  "errors": [],
- "updated": 1798536865714
+ "updated": 1798567197548
 }
