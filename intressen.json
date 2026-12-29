@@ -1,6 +1,27 @@
 {
  "items": [
   {
+   "t": "US Navy highlights benefits of shipboard 3D printing for mission readiness — onboard workshops can make critical parts in hours, avoiding weeks-long waits for t",
+   "l": "https://www.tomshardware.com/3d-printing/us-navy-highlights-benefits-of-shipboard-3d-printing-for-mission-readiness-onboard-workshops-can-make-critical-parts-in-hours-avoiding-weeks-long-waits-for-traditional-logistics-supply-chains",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1798489849000
+  },
+  {
+   "t": "The Hyundai IONIQ 9 keeps its $60K starting price, but its fanciest trim costs less",
+   "l": "https://electrek.co/2026/12/28/hyundai-ioniq-9-60k-starting-price-fanciest-trim-costs-less/",
+   "s": "Electrek",
+   "c": "Elbil",
+   "ts": 1798483325000
+  },
+  {
+   "t": "POST Nyårskrönikan 2026: X3D, DLSS 5 och dyra minnen",
+   "l": "https://www.sweclockers.com/artikel/43615-post-nyarskronikan-2026-x3d-dlss-5-och-dyra-minnen",
+   "s": "SweClockers",
+   "c": "Dator",
+   "ts": 1798480800000
+  },
+  {
    "t": "Så mycket räckvidd förlorar elbilarna i kylan",
    "l": "https://www.m3.se/article/3321395/elbilar-tappar-rackvidd.html",
    "s": "M3",
@@ -13,13 +34,6 @@
    "s": "Tom's Hardware",
    "c": "Dator",
    "ts": 1798395900000
-  },
-  {
-   "t": "Morpho UV desktop 3D printer review: Bigger, vibrant prints with less odor",
-   "l": "https://www.tomshardware.com/3d-printing/morpho-uv-desktop-3d-printer-review-bigger-vibrant-prints-with-less-odor",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1798300800000
   },
   {
    "t": "Sveriges billigaste elbilar – så bra (och dåliga) är de",
@@ -44,5 +58,5 @@
   }
  ],
  "errors": [],
- "updated": 1798480092038
+ "updated": 1798509214354
 }
