@@ -1,7 +1,14 @@
 {
  "items": [
   {
-   "t": "LG teases the world's lightest 3.46-pound 17-inch RTX 5060 laptop",
+   "t": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM — new high-end Chinese GPU promises to do it all for gaming and local AI",
+   "l": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1798574386000
+  },
+  {
+   "t": "LG teases 3.46-pound, 17-inch RTX 5060 laptop — ‘world’s lightest 17-inch Aerominum laptop with GeForce RTX 5060 graphics’ weighs less than the 14-inch Razer Bl",
    "l": "https://www.tomshardware.com/laptops/gaming-laptops/lg-teases-the-worlds-lightest-3-46-pound-17-inch-rtx-5060-laptop-it-weighs-less-than-a-14-inch-razer-blade",
    "s": "Tom's Hardware",
    "c": "Dator",
@@ -62,15 +69,8 @@
    "s": "M3",
    "c": "Elbil",
    "ts": 1798182000000
-  },
-  {
-   "t": "Hyundai’s new IONIQ P EV spotted with a big screen and a high-tech cabin [Video]",
-   "l": "https://electrek.co/2026/12/24/hyundai-ioniq-p-ev-spotted-big-screen-high-tech-cabin/",
-   "s": "Electrek",
-   "c": "Elbil",
-   "ts": 1798137601000
   }
  ],
  "errors": [],
- "updated": 1798567197548
+ "updated": 1798587443277
 }
