@@ -1135,9 +1135,12 @@ function v(id, cap){
   var l = LOCAL[id]; if(l && Date.now()-l.at < 45000 && l.c[cap] != null) return l.c[cap];
   var s = state[id]; return s ? s[cap] : undefined;
 }
+/* localhost skickas vidare till ACERN av Windows (netsh portproxy på Monstret) och ger ingen "Inte säker"-varning i Chrome.
+   Saknas vidarekopplingen används ACERN:s adress direkt. */
+var CAM_URL = 'http://localhost:1984', CAM_DIRECT = 'http://192.168.68.95:1984', camOk = false;
 function loadPrinterStatus(){
   if(DEMO || !window.fetch) return;
-  fetch('http://192.168.68.95:1984'+'/status.json?'+Date.now(), {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+  fetch(CAM_URL+'/status.json?'+Date.now(), {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
     if(!j || j.t === localT) return;   /* filen uppdateras inte: låt värdena åldras */
     localT = j.t;
     var ids = {x2d:D.x2d};
@@ -1148,7 +1151,7 @@ function loadPrinterStatus(){
         'measure_temperature.bed':p.bed, 'measure_temperature.bed_target':p.bedt, 'measure_temperature.chamber':p.ch}};
     });
     renderPrinters();
-  }).catch(function(){});
+  }).then(function(){ camOk = true; }, function(){ if(!camOk && CAM_URL !== CAM_DIRECT){ CAM_URL = CAM_DIRECT; loadPrinterStatus(); } });
 }
 function num(n, d){ if(n==null||isNaN(n)) return '–'; return Number(n).toLocaleString('sv-SE',{maximumFractionDigits:d==null?1:d, minimumFractionDigits:0}); }
 function icon(n){ return '<svg><use href="#i-'+n+'"/></svg>'; }
