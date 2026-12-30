@@ -1,6 +1,27 @@
 {
  "items": [
   {
+   "t": "Early Moore Threads S180 RT performance falls short of its paper potential — new Chinese flagship card trades blows with the RTX 5060 in ray-traced 3DMark Speed",
+   "l": "https://www.tomshardware.com/pc-components/gpus/early-moore-threads-s180-rt-performance-falls-short-of-its-paper-potential-new-chinese-flagship-card-trades-blows-with-the-rtx-5060-in-ray-traced-3dmark-speed-way-test",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1798654500000
+  },
+  {
+   "t": "Australian engineer takes 451 MPH drone speed world record with 3D-printed, bullet-shaped quadcopter — acclaimed drone pilot teamed up with Bambu Lab to secure ",
+   "l": "https://www.tomshardware.com/tech-industry/drones/australian-engineer-takes-451-mph-drone-speed-world-record-with-3d-printed-bullet-shaped-quadcopter-acclaimed-drone-pilot-teamed-up-with-bambu-lab-to-secure-the-printers-and-funding-needed-to-realize-his-winning-design",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1798650588000
+  },
+  {
+   "t": "Hyundai’s next IONIQ electric SUV is almost ready for its debut",
+   "l": "https://electrek.co/2026/12/30/hyundais-next-ioniq-electric-suv-debut/",
+   "s": "Electrek",
+   "c": "Elbil",
+   "ts": 1798644991000
+  },
+  {
    "t": "SwitchBot’s new AI Art Frame made me rethink color E Ink",
    "l": "https://www.theverge.com/tech/1056125/switchbot-e-ink-ai-art-frame-2-hands-on",
    "s": "The Verge",
@@ -79,5 +100,5 @@
   }
  ],
  "errors": [],
- "updated": 1798643327602
+ "updated": 1798665776226
 }
