@@ -1,7 +1,28 @@
 {
  "items": [
   {
-   "t": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM — new high-end Chinese GPU promises to do it all for gaming and local AI",
+   "t": "SwitchBot’s new AI Art Frame made me rethink color E Ink",
+   "l": "https://www.theverge.com/tech/1056125/switchbot-e-ink-ai-art-frame-2-hands-on",
+   "s": "The Verge",
+   "c": "Hem",
+   "ts": 1798639200000
+  },
+  {
+   "t": "Modder uses two RTX 5090 cards in 'SLI' to nearly top the 3DMark Fire Strike Extreme leaderboards",
+   "l": "https://www.tomshardware.com/pc-components/gpus/modder-uses-two-rtx-5090-cards-in-sli-to-nearly-top-the-3dmark-fire-strike-extreme-leaderboards-modded-setup-leverages-a-pair-of-gpus-for-a-world-first",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1798632000000
+  },
+  {
+   "t": "Bugg i AirPods-uppdatering kan äta upp iPhones minne",
+   "l": "https://feber.se/mac/bugg-i-airpods-uppdatering-kan-ata-upp-iphones-minne/501288/?utm_source=rss&utm_medium=feed",
+   "s": "Feber",
+   "c": "Ljud",
+   "ts": 1798617600000
+  },
+  {
+   "t": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM",
    "l": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai",
    "s": "Tom's Hardware",
    "c": "Dator",
@@ -55,22 +76,8 @@
    "s": "M3",
    "c": "Elbil",
    "ts": 1798448069000
-  },
-  {
-   "t": "MSI's RTX 5070 gaming laptop gets massive $900 price cut at Best Buy",
-   "l": "https://www.tomshardware.com/pc-components/msis-rtx-5070-gaming-laptop-gets-massive-usd900-price-cut-at-best-buy-grab-the-thin-and-light-cyborg-a15-ai-for-just-usd1-199",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1798395900000
-  },
-  {
-   "t": "Sveriges billigaste elbilar – så bra (och dåliga) är de",
-   "l": "https://www.m3.se/article/2831584/billiga-elbilar-test.html",
-   "s": "M3",
-   "c": "Elbil",
-   "ts": 1798182000000
   }
  ],
  "errors": [],
- "updated": 1798587443277
+ "updated": 1798643327602
 }
