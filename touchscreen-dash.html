@@ -1128,8 +1128,8 @@ var pollBusy = false, pollFails = 0;   // ingen dubbelpollning, felmeddelande f�
 var D = CONFIG.dev;
 
 function $(id){ return document.getElementById(id); }
-/* Bambu-status direkt från skrivarna: containern "bambu-status" på Monstret skriver status.json som go2rtc delar ut.
-   Färska lokala värden går före Homeys. Saknas de i 45 s (Monstret av, skrivaren av) används Homey som förut. */
+/* Bambu-status direkt från skrivarna: containern "bambu-status" på ACERN skriver status.json som go2rtc delar ut.
+   Färska lokala värden går före Homeys. Saknas de i 45 s (ACERN av, skrivaren av) används Homey som förut. */
 var LOCAL = {}, localT = 0;
 function v(id, cap){
   var l = LOCAL[id]; if(l && Date.now()-l.at < 45000 && l.c[cap] != null) return l.c[cap];
@@ -1137,7 +1137,7 @@ function v(id, cap){
 }
 function loadPrinterStatus(){
   if(DEMO || !window.fetch) return;
-  fetch('http://localhost:1984'+'/status.json?'+Date.now(), {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+  fetch('http://192.168.68.95:1984'+'/status.json?'+Date.now(), {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
     if(!j || j.t === localT) return;   /* filen uppdateras inte: låt värdena åldras */
     localT = j.t;
     var ids = {x2d:D.x2d};

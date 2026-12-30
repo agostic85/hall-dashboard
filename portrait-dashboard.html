@@ -1169,15 +1169,15 @@ var pollBusy = false, pollFails = 0;   // ingen dubbelpollning, felmeddelande f�
 var D = CONFIG.dev;
 
 function $(id){ return document.getElementById(id); }
-/* Bambu-status direkt från skrivarna: containern "bambu-status" på Monstret skriver status.json som go2rtc delar ut.
-   Färska lokala värden går före Homeys. Saknas de i 45 s (Monstret av, skrivaren av) används Homey som förut. */
+/* Bambu-status direkt från skrivarna: containern "bambu-status" på ACERN skriver status.json som go2rtc delar ut.
+   Färska lokala värden går före Homeys. Saknas de i 45 s (ACERN av, skrivaren av) används Homey som förut. */
 var LOCAL = {}, localT = 0;
 function v(id, cap){
   var l = LOCAL[id]; if(l && Date.now()-l.at < 45000 && l.c[cap] != null) return l.c[cap];
   var s = state[id]; return s ? s[cap] : undefined;
 }
 /* Val av kamera (P3C: 4 = kammare, 5 = BirdsEye). Skrivaren har bara en livebild, så bytet gäller alla som tittar,
-   även Bambu Studio. go2rtc-strömmen cam_<skrivare>_<id> skickar bytet via containern bambu-status på Monstret. */
+   även Bambu Studio. go2rtc-strömmen cam_<skrivare>_<id> skickar bytet via containern bambu-status på ACERN. */
 var CAMSEL = {}, CAMNAME = {4:'Kammare', 5:'BirdsEye'};
 function camSelHtml(k){
   var s = CAMSEL[k]; if(!s || !s.cams || s.cams.length < 2) return '';
@@ -1807,9 +1807,9 @@ function printerBlock(p){
   h += '<div class="ptiles">'+p.temps.map(function(t){ return '<div><small>'+t[0]+'</small><b>'+t[1]+'°</b></div>'; }).join('')+(p.w!=null?'<div><small>Effekt</small><b>'+p.w+' W</b></div>':'')+'</div>';
   return h + '</div>';
 }
-/* ===== Skrivarkameror via go2rtc (Docker på Monstret, http://localhost:1984). Visas bara medan skrivaren skriver.
+/* ===== Skrivarkameror via go2rtc (Docker på ACERN, http://192.168.68.95:1984). Visas bara medan skrivaren skriver.
    Videoelementen flyttas över vid omritning i samma task, så strömmen inte startar om var 30:e sekund. ===== */
-var CAM_URL = 'http://localhost:1984', CAMS = {};
+var CAM_URL = 'http://192.168.68.95:1984', CAMS = {};
 /* Kameraspelare: go2rtc MSE över WebSocket (samma protokoll som go2rtc:s egen video-rtc.js).
    Vi lägger själva in videobitarna i bufferten och håller alltid uppspelningen nära live, så bilden aldrig
    kan fastna och loopa på gammal buffert. Kopplar upp på nytt vid avbrott, stillastående bild och när fönstret syns igen. */
