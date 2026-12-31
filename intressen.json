@@ -1,14 +1,35 @@
 {
  "items": [
   {
-   "t": "Early Moore Threads S180 RT performance falls short of its paper potential — new Chinese flagship card trades blows with the RTX 5060 in ray-traced 3DMark Speed",
-   "l": "https://www.tomshardware.com/pc-components/gpus/early-moore-threads-s180-rt-performance-falls-short-of-its-paper-potential-new-chinese-flagship-card-trades-blows-with-the-rtx-5060-in-ray-traced-3dmark-speed-way-test",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1798654500000
+   "t": "Let's Make It Fund Toast 2026: A Year Measured in Makers",
+   "l": "https://blog.bambulab.com/lets-make-it-fund-toast-2026-a-year-measured-in-makers/",
+   "s": "Bambu Lab",
+   "c": "3D",
+   "ts": 1798722000000
   },
   {
-   "t": "Australian engineer takes 451 MPH drone speed world record with 3D-printed, bullet-shaped quadcopter — acclaimed drone pilot teamed up with Bambu Lab to secure ",
+   "t": "Emanuel Lugo and the Arcane arm that actually plays slots",
+   "l": "https://blog.bambulab.com/emanuel-lugo-and-the-arcane-arm-that-actually-plays-slots/",
+   "s": "Bambu Lab",
+   "c": "3D",
+   "ts": 1798722000000
+  },
+  {
+   "t": "Anil Monnier and the eclipse he chased toward the stratosphere",
+   "l": "https://blog.bambulab.com/anil-monnier-and-the-eclipse-he-chased-toward-the-stratosphere/",
+   "s": "Bambu Lab",
+   "c": "3D",
+   "ts": 1798722000000
+  },
+  {
+   "t": "Same Sky, Different Blueprints: When Three Makers Took Their Wildest Builds Offline",
+   "l": "https://blog.bambulab.com/same-sky-different-blueprints-when-three-makers-took-their-wildest-builds-offline/",
+   "s": "Bambu Lab",
+   "c": "3D",
+   "ts": 1798722000000
+  },
+  {
+   "t": "Australian engineer takes 451 MPH drone speed world record with 3D-printed, bullet-shaped quadcopter",
    "l": "https://www.tomshardware.com/tech-industry/drones/australian-engineer-takes-451-mph-drone-speed-world-record-with-3d-printed-bullet-shaped-quadcopter-acclaimed-drone-pilot-teamed-up-with-bambu-lab-to-secure-the-printers-and-funding-needed-to-realize-his-winning-design",
    "s": "Tom's Hardware",
    "c": "3D",
@@ -34,13 +55,6 @@
    "s": "Tom's Hardware",
    "c": "Dator",
    "ts": 1798632000000
-  },
-  {
-   "t": "Bugg i AirPods-uppdatering kan äta upp iPhones minne",
-   "l": "https://feber.se/mac/bugg-i-airpods-uppdatering-kan-ata-upp-iphones-minne/501288/?utm_source=rss&utm_medium=feed",
-   "s": "Feber",
-   "c": "Ljud",
-   "ts": 1798617600000
   },
   {
    "t": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM",
@@ -71,13 +85,6 @@
    "ts": 1798524420000
   },
   {
-   "t": "US Navy highlights benefits of shipboard 3D printing for mission readiness",
-   "l": "https://www.tomshardware.com/3d-printing/us-navy-highlights-benefits-of-shipboard-3d-printing-for-mission-readiness-onboard-workshops-can-make-critical-parts-in-hours-avoiding-weeks-long-waits-for-traditional-logistics-supply-chains",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1798489849000
-  },
-  {
    "t": "The Hyundai IONIQ 9 keeps its $60K starting price, but its fanciest trim costs less",
    "l": "https://electrek.co/2026/12/28/hyundai-ioniq-9-60k-starting-price-fanciest-trim-costs-less/",
    "s": "Electrek",
@@ -100,5 +107,5 @@
   }
  ],
  "errors": [],
- "updated": 1798665776226
+ "updated": 1798742695871
 }
