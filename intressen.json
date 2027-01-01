@@ -71,20 +71,6 @@
    "ts": 1798644991000
   },
   {
-   "t": "Modder uses two RTX 5090 cards in 'SLI' to nearly top the 3DMark Fire Strike Extreme leaderboards",
-   "l": "https://www.tomshardware.com/pc-components/gpus/modder-uses-two-rtx-5090-cards-in-sli-to-nearly-top-the-3dmark-fire-strike-extreme-leaderboards-modded-setup-leverages-a-pair-of-gpus-for-a-world-first",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1798632000000
-  },
-  {
-   "t": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM",
-   "l": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1798574386000
-  },
-  {
    "t": "Bästa elbil: Stort test av 50+ eldrivna modeller",
    "l": "https://www.m3.se/article/1860897/basta-elbil-test.html",
    "s": "M3",
@@ -114,5 +100,5 @@
   }
  ],
  "errors": [],
- "updated": 1798824255178
+ "updated": 1798846590829
 }
