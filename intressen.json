@@ -1,6 +1,34 @@
 {
  "items": [
   {
+   "t": "Enthusiast mods $310 auction-junk RTX 2080 Ti to have more VRAM than an RTX 5080 and as many CUDA cores as an RTX 5060 Ti",
+   "l": "https://www.tomshardware.com/pc-components/gpus/modded-rtx-2080-ti-gets-more-vram-than-an-rtx-5080-and-as-many-cuda-cores-as-an-rtx-5060-ti-22gb-gpu-still-games-like-an-rtx-5060-owner-says",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1798808400000
+  },
+  {
+   "t": "Ångmoppning och smart smutsdetektering – här är Roborocks nya städrobotar",
+   "l": "https://www.m3.se/article/3322012/angmoppning-och-smart-smutsdetektering-har-ar-roborocks-nya-stadrobotar.html",
+   "s": "M3",
+   "c": "Hem",
+   "ts": 1798807694000
+  },
+  {
+   "t": "Nytt EU-krav gör det enklare att ladda elbilen",
+   "l": "https://www.m3.se/article/3322007/nytt-eu-krav-gor-det-enklare-att-ladda-elbilen.html",
+   "s": "M3",
+   "c": "Elbil",
+   "ts": 1798806294000
+  },
+  {
+   "t": "$2,100 copper PC case weighs 52 pounds, cools an RTX 5060 and Core Ultra 7 265K without fans",
+   "l": "https://www.tomshardware.com/pc-components/pc-cases/usd2-100-copper-pc-case-weighs-52-pounds-cools-an-rtx-5060-and-core-ultra-7-265k-without-fans-usd420-aluminum-version-is-superior-once-a-fan-is-added",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1798804800000
+  },
+  {
    "t": "Let's Make It Fund Toast 2026: A Year Measured in Makers",
    "l": "https://blog.bambulab.com/lets-make-it-fund-toast-2026-a-year-measured-in-makers/",
    "s": "Bambu Lab",
@@ -43,13 +71,6 @@
    "ts": 1798644991000
   },
   {
-   "t": "SwitchBot’s new AI Art Frame made me rethink color E Ink",
-   "l": "https://www.theverge.com/tech/1056125/switchbot-e-ink-ai-art-frame-2-hands-on",
-   "s": "The Verge",
-   "c": "Hem",
-   "ts": 1798639200000
-  },
-  {
    "t": "Modder uses two RTX 5090 cards in 'SLI' to nearly top the 3DMark Fire Strike Extreme leaderboards",
    "l": "https://www.tomshardware.com/pc-components/gpus/modder-uses-two-rtx-5090-cards-in-sli-to-nearly-top-the-3dmark-fire-strike-extreme-leaderboards-modded-setup-leverages-a-pair-of-gpus-for-a-world-first",
    "s": "Tom's Hardware",
@@ -62,20 +83,6 @@
    "s": "Tom's Hardware",
    "c": "Dator",
    "ts": 1798574386000
-  },
-  {
-   "t": "LG teases 3.46-pound, 17-inch RTX 5060 laptop — ‘world’s lightest 17-inch Aerominum laptop with GeForce RTX 5060 graphics’ weighs less than the 14-inch Razer Bl",
-   "l": "https://www.tomshardware.com/laptops/gaming-laptops/lg-teases-the-worlds-lightest-3-46-pound-17-inch-rtx-5060-laptop-it-weighs-less-than-a-14-inch-razer-blade",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1798557941000
-  },
-  {
-   "t": "South Korea emerges as a new route for RTX 5090 smuggling into China, triples prices to $12,000",
-   "l": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers",
-   "s": "Tom's Hardware",
-   "c": "Dator",
-   "ts": 1798545600000
   },
   {
    "t": "Bästa elbil: Stort test av 50+ eldrivna modeller",
@@ -107,5 +114,5 @@
   }
  ],
  "errors": [],
- "updated": 1798742695871
+ "updated": 1798824255178
 }
