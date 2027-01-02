@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "t": "Intel patents new way to reduce coil whine in laptops, and it works like ANC in headphones — adds up to 30 minutes of battery life and cuts noise by 4dB",
+   "l": "https://www.tomshardware.com/laptops/intel-patents-new-way-to-reduce-coil-whine-in-laptops-and-it-works-like-anc-in-headphones-adds-up-to-30-minutes-of-battery-life-and-cuts-noise-by-4db",
+   "s": "Tom's Hardware",
+   "c": "Ljud",
+   "ts": 1798891200000
+  },
+  {
+   "t": "Smarta AI-hörlurar som ska hjälpa dig att sova bättre",
+   "l": "https://www.m3.se/article/3322143/smarta-ai-horlurar-synavelle.html",
+   "s": "M3",
+   "c": "Ljud",
+   "ts": 1798881161000
+  },
+  {
    "t": "Enthusiast mods $310 auction-junk RTX 2080 Ti to have more VRAM than an RTX 5080 and as many CUDA cores as an RTX 5060 Ti",
    "l": "https://www.tomshardware.com/pc-components/gpus/modded-rtx-2080-ti-gets-more-vram-than-an-rtx-5080-and-as-many-cuda-cores-as-an-rtx-5060-ti-22gb-gpu-still-games-like-an-rtx-5060-owner-says",
    "s": "Tom's Hardware",
@@ -50,7 +64,7 @@
    "ts": 1798722000000
   },
   {
-   "t": "Same Sky, Different Blueprints: When Three Makers Took Their Wildest Builds Offline",
+   "t": "Same sky, different blueprints - when three makers took their wildest builds offline",
    "l": "https://blog.bambulab.com/same-sky-different-blueprints-when-three-makers-took-their-wildest-builds-offline/",
    "s": "Bambu Lab",
    "c": "3D",
@@ -90,15 +104,8 @@
    "s": "SweClockers",
    "c": "Dator",
    "ts": 1798480800000
-  },
-  {
-   "t": "Så mycket räckvidd förlorar elbilarna i kylan",
-   "l": "https://www.m3.se/article/3321395/elbilar-tappar-rackvidd.html",
-   "s": "M3",
-   "c": "Elbil",
-   "ts": 1798448069000
   }
  ],
  "errors": [],
- "updated": 1798846590829
+ "updated": 1798897386481
 }
