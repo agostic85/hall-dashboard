@@ -1,7 +1,21 @@
 {
  "items": [
   {
-   "t": "Intel patents new way to reduce coil whine in laptops, and it works like ANC in headphones — adds up to 30 minutes of battery life and cuts noise by 4dB",
+   "t": "Nvidia’s RTX 5090 leads 2026’s 16-pin meltdown tally with 144 of nearly 300 reported cases — most listed no warning signs before things got heated",
+   "l": "https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-leads-2026s-16-pin-meltdown-tally-with-144-of-nearly-300-reported-cases-most-listed-no-warning-signs-before-things-got-heated",
+   "s": "Tom's Hardware",
+   "c": "Dator",
+   "ts": 1798912116000
+  },
+  {
+   "t": "Classic GTA trilogy runs on a 3D printer’s built-in screen with no PC streaming involved",
+   "l": "https://www.tomshardware.com/3d-printing/classic-gta-trilogy-runs-on-a-3d-printers-built-in-screen-with-no-pc-streaming-involved-vice-city-hits-44-75-fps-on-the-snapmaker-u1s-arm-gpu",
+   "s": "Tom's Hardware",
+   "c": "3D",
+   "ts": 1798898400000
+  },
+  {
+   "t": "Intel patents new way to reduce coil whine in laptops, and it works like ANC in headphones",
    "l": "https://www.tomshardware.com/laptops/intel-patents-new-way-to-reduce-coil-whine-in-laptops-and-it-works-like-anc-in-headphones-adds-up-to-30-minutes-of-battery-life-and-cuts-noise-by-4db",
    "s": "Tom's Hardware",
    "c": "Ljud",
@@ -71,13 +85,6 @@
    "ts": 1798722000000
   },
   {
-   "t": "Australian engineer takes 451 MPH drone speed world record with 3D-printed, bullet-shaped quadcopter",
-   "l": "https://www.tomshardware.com/tech-industry/drones/australian-engineer-takes-451-mph-drone-speed-world-record-with-3d-printed-bullet-shaped-quadcopter-acclaimed-drone-pilot-teamed-up-with-bambu-lab-to-secure-the-printers-and-funding-needed-to-realize-his-winning-design",
-   "s": "Tom's Hardware",
-   "c": "3D",
-   "ts": 1798650588000
-  },
-  {
    "t": "Hyundai’s next IONIQ electric SUV is almost ready for its debut",
    "l": "https://electrek.co/2026/12/30/hyundais-next-ioniq-electric-suv-debut/",
    "s": "Electrek",
@@ -90,22 +97,8 @@
    "s": "M3",
    "c": "Elbil",
    "ts": 1798524420000
-  },
-  {
-   "t": "The Hyundai IONIQ 9 keeps its $60K starting price, but its fanciest trim costs less",
-   "l": "https://electrek.co/2026/12/28/hyundai-ioniq-9-60k-starting-price-fanciest-trim-costs-less/",
-   "s": "Electrek",
-   "c": "Elbil",
-   "ts": 1798483325000
-  },
-  {
-   "t": "POST Nyårskrönikan 2026: X3D, DLSS 5 och dyra minnen",
-   "l": "https://www.sweclockers.com/artikel/43615-post-nyarskronikan-2026-x3d-dlss-5-och-dyra-minnen",
-   "s": "SweClockers",
-   "c": "Dator",
-   "ts": 1798480800000
   }
  ],
  "errors": [],
- "updated": 1798897386481
+ "updated": 1798917990179
 }
